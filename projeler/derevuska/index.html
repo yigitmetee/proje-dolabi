@@ -860,6 +860,9 @@ const afford=c=>Object.keys(c).every(k=>S.res[k]>=c[k]);
 function pay(c){for(const k in c){S.res[k]-=c[k];led(k,-c[k])}hud()}
 function gain(r,n,x,y){S.res[r]+=n;led(r,n);hud(r);if(x!==undefined)FT.push({x,y,txt:`+${n} ${RN[r]}`,t:0,col:'#fff4d0'})}
 function unlock(t){S.unl[t]=1;sfx('unlock');toast('Yeni yapı: '+BD[t].n)}
+// what each finished chapter unlocks (S.q >= key). Applied at completion and on load, so a reload mid-dialog never loses them
+const QUNL={1:['campfire'],2:['hut'],3:['farm'],4:['lumber'],5:['well','quarry'],6:['sawmill'],7:['storehouse','path','clearer','mark'],8:['bridge','kiln'],9:['mine','smithy'],10:['market','lantern','flowers'],14:['hall']};
+function syncUnl(){for(const k in QUNL)if(S.q>=+k)for(const t of QUNL[k])S.unl[t]=1;S.unl.demolish=1;if(S.q>=3)S.flags.named=1;if(S.q>=6&&!S.flags.wanderers){S.flags.wanderers=1;S.wt=Math.min(S.wt||8,8)}for(const z of ZONES)if(S.zones[z.id])for(const t of z.unl)S.unl[t]=1}
 function toast(m){const d=document.createElement('div');d.className='toast pp';d.textContent=m;$('toasts').appendChild(d);setTimeout(()=>d.remove(),3700)}
 function objText(o){const lbl=o.d;switch(o.k){case'res':return`${lbl||o.n+' '+RN[o.r].toLowerCase()+' topla'} (${Math.min(S.res[o.r],o.n)}/${o.n})`;case'b':return`${lbl||BD[o.b].n+' kur'}${o.n>1||lbl?` (${Math.min(countB(o.b),o.n)}/${o.n})`:''}`;case'pop':return`Nüfus ${popN()}/${o.n}`;case'tier':return`${lbl} (${Math.min(tierN(o.tr),o.n)}/${o.n})`;case'zone':return`${lbl} (${Math.min(zonesN(),o.n)}/${o.n})`;case'path':return`${lbl} (${Math.min(S.paths,o.n)}/${o.n})`;default:return lbl}}
 function objMet(o){switch(o.k){case'res':return S.res[o.r]>=o.n;case'b':return countB(o.b)>=o.n;case'pop':return popN()>=o.n;case'path':return S.paths>=o.n;case'flag':return!!S.flags[o.f];case'tier':return tierN(o.tr)>=o.n;case'zone':return zonesN()>=o.n}return false}
@@ -868,7 +871,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const msTxt=m=>m.pop?`Nüfus ${popN()}/${m.pop}`:`Konak ${tierN(3)}/${m.man}`;
 function milestones(){const m=MS[S.ms];if(!m)return;if((m.pop&&popN()>=m.pop)||(m.man&&tierN(3)>=m.man)){S.ms++;S.res.gold+=m.g;S.known.gold=1;hud('gold');sfx('quest');setTimeout(()=>sfx('fanfare'),300);bannerTxt('Kilometre taşı',m.pop?`${m.pop} köylü!`:`${m.man} konak!`);toast(`Ödül: ${m.g} altın`);renderQuest();save()}}
 function checkQuest(){const q=Q[S.q];if(q&&q.free){milestones();return}if(!q)return;let all=true;q.o.forEach((o,k)=>{if(!S.od[k]&&objMet(o)){S.od[k]=1;sfx('pick')}if(!S.od[k])all=false});if(all&&q.o.length)completeQuest()}
-function completeQuest(){const q=Q[S.q];sfx('quest');setTimeout(()=>sfx('fanfare'),350);{const px=isoX(pl.x,pl.y),py=isoY(pl.x,pl.y)-30;for(let k=0;k<36;k++){const a=k/36*6.283,s=mr(40,110);parts.push({ty:'spark',x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.6-40,l:0,m:mr(1,1.8)})}}S.q++;S.od=[];q.done();const nq=Q[S.q];if(nq&&!nq.free)after(()=>{banner(nq);if(nq.start)say(nq.start)});renderQuest();save()}
+function completeQuest(){const q=Q[S.q];sfx('quest');setTimeout(()=>sfx('fanfare'),350);{const px=isoX(pl.x,pl.y),py=isoY(pl.x,pl.y)-30;for(let k=0;k<36;k++){const a=k/36*6.283,s=mr(40,110);parts.push({ty:'spark',x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.6-40,l:0,m:mr(1,1.8)})}}S.q++;S.od=[];q.done();syncUnl();const nq=Q[S.q];if(nq&&!nq.free)after(()=>{banner(nq);if(nq.start)say(nq.start)});renderQuest();save()}
 function banner(q){$('bsm').textContent=`Bölüm ${ROM[S.q]}`;$('bbig').textContent=q.t;const b=$('banner');b.classList.add('on');sfx('chime');setTimeout(()=>b.classList.remove('on'),3400)}
 // dialog
 let dlgQ=[],dlgOn=false,dl=null;const pg=$('por').getContext('2d');
@@ -1014,7 +1017,7 @@ function updNPC(n,dt){n.think-=dt;if(n.think<=0){n.think=n.act==='idle'||n.act==
     if(d<=sp){n.x=tx;n.y=ty;n.path.shift()}else{n.x+=dx/d*sp;n.y+=dy/d*sp}n.moving=true;n.walk+=dt*10;const sx=dx-dy,sy=dx+dy;if(Math.abs(sx)>.01)n.fx=Math.sign(sx);n.fy=sy>=0?1:-1}
   else{n.moving=false;if(n.task){if(n.task.k==='clear'&&objs.includes(n.task.o)&&(n.task.tt+=dt)<1.6){n.chopping=1;const o=n.task.o,sx=o.i+.5-o.j-.5-(n.x-n.y);if(Math.abs(sx)>.1)n.fx=Math.sign(sx);if(Math.random()<dt*2.5)chips(isoX(o.i+.5,o.j+.5),isoY(o.i+.5,o.j+.5)-12,o.t==='tree'?'#c9a676':'#b8b4a8')}else{n.chopping=0;finishTask(n)}}else{if(n.goal&&n.act==='sleep'){n.inside=true}if(n.act==='work'){n.working=true;jobTick(n)}}}
   turnUpd(n,dt);n.bub-=dt;if(n.bub<-(songNow()?mr(1,3):mr(8,20))){n.bub=2.5;n.bubT=S.hungry?'…':songNow()?'♪':reqList().some(q=>q.who===n.id)?'✉':(n.home&&n.home.happy===false)?mpick(['☁','…']):mpick(['♪','♪','♥','✿'])}}
-function talkNPC(n){if(n.id==='kaya'&&n.wait){say([['kaya','Bir insan! Kaç kış geçti, bilmiyorum...'],['kaya','Ben Kaya. Bu ocak bir zamanlar bütün vadiye demir verirdi.'],['kaya','Solgunluk buraya çok yakın; örsüm yıllardır sustu.'],['deniz','Derevuşka’da sana yer var. Gel, örsünü yeniden çınlat.'],['kaya','Derevuşka mı? O köy yeniden mi kuruluyor? Bir zamanlar baltalarını ben dövüyordum!'],['kaya','O hâlde yolu göster, Kubilay. Bu ayakların hâlâ yürüyecek gücü var.']],()=>{n.wait=false;S.flags.talk_kaya=1;assignJobs();sfx('arrive');toast('Kaya Derevuşka’ya katıldı!')});return}
+function talkNPC(n){if(n.id==='kaya'&&n.wait){say([['kaya','Bir insan! Kaç kış geçti, bilmiyorum...'],['kaya','Ben Kaya. Bu ocak bir zamanlar bütün vadiye demir verirdi.'],['kaya','Solgunluk buraya çok yakın; örsüm yıllardır sustu.'],['deniz','Derevuşka’da sana yer var. Gel, örsünü yeniden çınlat.'],['kaya','Derevuşka mı? O köy yeniden mi kuruluyor? Bir zamanlar baltalarını ben dövüyordum!'],['kaya','O hâlde yolu göster, Kubilay. Bu ayakların hâlâ yürüyecek gücü var.']],()=>{n.wait=false;S.flags.talk_kaya=1;assignJobs();sfx('arrive');toast('Kaya Derevuşka’ya katıldı!');checkQuest();save()});return}
   const rq=reqList().find(q=>q.who===n.id);if(rq&&!n.wait){say([[n,rq.line],[n,'Köy Panosu’na yazdım, bir ara bakarsın.']]);return}
   const pool=[...(n.story?LINES[n.story]:LINES.gen)];if(S.hungry)pool.push('Karnım zil çalıyor... Tarlalar yetmiyor galiba.');if(n.job)pool.push(`Bugün ${JOB[n.job.def.job].n} olarak çalışıyorum. Elimden geleni yapıyorum!`);if(!n.home&&!n.wait)pool.push('Bir evim olsa geceleri ateşin başında üşümezdim.');
   n.fx=Math.sign(pl.x-pl.y-(n.x-n.y))||1;say([[n,mpick(pool)]])}
@@ -1154,15 +1157,15 @@ function drawCard(b){const J=jobOf(b);if(!J)return;const[cx,cy]=ctr(b),x=isoX(cx
 function actable(o){switch(o.t){case'tree':case'rock':case'ore':return o.fall===undefined&&(o.st!==0||o.hp>0);case'bush':return o.b;case'oak':case'sign':case'rune':case'ruin':case'sister':case'cache':return true}return false}
 let lastTgt=null;
 function findTarget(){const px=pl.x,py=pl.y,R0=1.75;let best=null,bs=1e9;
-  const score=(cx,cy,ref)=>{const dx=cx-px,dy=cy-py,d=Math.hypot(dx,dy);if(d>R0)return 1e9;const dot=d>.01?(dx*pl.wx+dy*pl.wy)/d:1;return d-dot*.55-(lastTgt&&ref===lastTgt?.3:0)};
+  const score=(cx,cy,ref)=>{const dx=cx-px,dy=cy-py,d=Math.hypot(dx,dy);if(d>R0)return Infinity;const dot=d>.01?(dx*pl.wx+dy*pl.wy)/d:1;return d-dot*.55-(lastTgt&&ref===lastTgt?.3:0)};
   for(const n of vil){if(n.inside)continue;const s=score(n.x,n.y,n)-.25;if(s<bs){bs=s;best={k:'npc',n}}}
   const seen=new Set();for(let j=Math.floor(py)-2;j<=Math.floor(py)+2;j++)for(let i=Math.floor(px)-2;i<=Math.floor(px)+2;i++){if(!inb(i,j))continue;const o=grid[idx(i,j)];if(!o||seen.has(o))continue;seen.add(o);let cx,cy;
     if(o.kind==='bld'){if(o.def.walk&&!o.def.job)continue;cx=clamp(px,o.i,o.i+o.w);cy=clamp(py,o.j,o.j+o.h)}else if(o.t==='oak'){cx=clamp(px,24,26);cy=clamp(py,28,30)}else if(o.t==='sister'){cx=clamp(px,o.i,o.i+2);cy=clamp(py,o.j,o.j+2)}else{if(!actable(o))continue;cx=i+.5;cy=j+.5}
-    const s=score(cx,cy,o)+(o.kind==='bld'?.35:0)-(o.t==='rune'||o.t==='sign'?.2:0);if(s<bs){bs=s;best={k:o.kind,o}}}
+    const s=score(cx,cy,o)+(o.kind==='bld'?.35:0)-(o.t==='rune'||o.t==='sign'?.2:0)-(o.t==='oak'&&(S.q===0||S.q===14&&countB('hall')>=1&&popN()>=24)?.5:0);if(s<bs){bs=s;best={k:o.kind,o}}}
   lastTgt=best?(best.n||best.o):null;return best}
 function tgtPos(t){if(t.k==='npc')return[t.n.x,t.n.y];const o=t.o;if(o.kind==='bld')return[o.i+o.w/2,o.j+o.h/2];if(o.t==='oak')return[LC.x,LC.y];if(o.t==='sister')return[o.i+1,o.j+1];return[o.i+.5,o.j+.5]}
 function faceTo(t){if(!t||t.k==='fish')return;const[x,y]=tgtPos(t),dx=x-pl.x,dy=y-pl.y,l=Math.hypot(dx,dy);if(l<.05)return;pl.wx=dx/l;pl.wy=dy/l;const sx=dx-dy,sy=dx+dy;if(Math.abs(sx)>.15)pl.fx=Math.sign(sx);pl.fy=sy<-.2?-1:1}
-function label(t){if(t.k==='npc')return t.n.name+' · Konuş';if(t.k==='fish')return 'Balık tut';const o=t.o;if(o.kind==='bld')return o.def.n+' · İncele';if(o.t==='sister')return'Kardeş Meşe · '+(S.zones[o.z]?'Dinle':'Uyandır');if(o.t==='cache')return'Eski Sandık · Aç';if(o.t==='tree'&&o.st!==0)return o.st===1?'Kütüğü sök':'Fidanı sök';if((o.t==='rock'||o.t==='ore')&&o.st!==0)return'Taşları temizle';return{tree:'Kes',rock:'Kır',ore:'Kaz',bush:'Topla',oak:'Ulu Meşe · Dinle',sign:'Tabela · Oku',rune:'Şarkı Taşı · İncele',ruin:'Yıkıntı · İncele'}[o.t]}
+function label(t){if(t.k==='npc')return t.n.name+' · Konuş';if(t.k==='fish')return 'Balık tut';const o=t.o;if(o.kind==='bld')return o.def.n+' · İncele';if(o.t==='sister')return'Kardeş Meşe · '+(S.zones[o.z]?'Dinle':'Uyandır');if(o.t==='cache')return'Eski Sandık · Aç';if(o.t==='tree'&&o.st!==0)return o.st===1?'Kütüğü sök':'Fidanı sök';if((o.t==='rock'||o.t==='ore')&&o.st!==0)return'Taşları temizle';return{tree:'Kes',rock:'Kır',ore:'Kaz',bush:'Topla',oak:'Ulu Meşe · Dinle',sign:S.unl.bridge&&!S.flags.bridge?'Tabela · Köprü kur':'Tabela · Oku',rune:'Şarkı Taşı · İncele',ruin:'Yıkıntı · İncele'}[o.t]}
 function harvestable(t){return t&&t.k==='obj'&&['tree','rock','ore','bush'].includes(t.o.t)&&(t.o.t==='bush'||t.o.st===0)}
 function interact(t){if(!t)return;faceTo(t);if(t.k==='npc'){talkNPC(t.n);return}if(t.k==='fish'){castLine();return}const o=t.o;const sx=isoX(o.i+.5,o.j+.5),sy=isoY(o.i+.5,o.j+.5);const m=S.tools;
   if(o.kind==='bld'){openPanel(o);pl.cd=.4;return}
@@ -1215,7 +1218,7 @@ function talkOak(){if(S.q===0){say([['kok','Nihayet... Uzun zamandır bir kıvı
   say([['kok',Q[S.q].hint]])}
 function signAct(){if(S.flags.bridge){say([['nar',"Tabelada solmuş harflerle: 'Doğu Ocağı →'. Köprü sağlam duruyor."]]);return}
   if(!S.unl.bridge){say([['nar',"Eski bir tabela: 'Doğu Ocağı →'. Köprü çoktan çökmüş. Şimdilik karşıya geçmenin yolu yok."]]);return}
-  const cost={plank:16,stone:12};if(!afford(cost)){sfx('err');toast('Köprü için 16 kalas ve 12 taş gerekiyor');return}
+  const cost={plank:16,stone:12};if(!afford(cost)){sfx('err');toast(`Köprü için 16 kalas ve 12 taş gerekiyor (sandıkta ${S.res.plank} kalas, ${S.res.stone} taş)`);return}
   pay(cost);for(const[i,j]of bridgeTiles)ground[idx(i,j)]=9;const xs=bridgeTiles.map(t=>t[0]);repaint(Math.min(...xs),30,Math.max(...xs),31);sfx('build');S.flags.bridge=1;S.life=34;S.st.built++;
   const k=mkNPC('kaya','Kaya',STORY.kaya.look,'smith',54.5,30.5);k.wait=true;k.hx=54.5;k.hy=30.5;vil.push(k);
   say([['kok','Köprü iki kıyıyı birleştirdi. Solgunluk geriliyor, ama ötede hâlâ kalın.'],['kok','Yıkıntının orada biri var. Kalbi hâlâ sıcak; gidip onunla konuş.']]);checkQuest();save()}
@@ -1232,7 +1235,7 @@ function hasSave(){try{return!!localStorage.getItem(SK)}catch(e){return false}}
 function load(){const o=JSON.parse(localStorage.getItem(SK));genMap();S=Object.assign(newState(),o.S);for(let k=0;k<MW*MH;k++)ground[k]=o.g.charCodeAt(k)-65;
   for(const x of objs.filter(x=>['tree','rock','ore','bush'].includes(x.t)))remObj(x);
   for(const[t,i,j,k,v,st,hp,tm,b]of o.ob){if(grid[idx(i,j)])continue;addObj(t,i,j,{k:k||'oak',v,st,hp,tm,b:!!b})}
-  for(const[t,i,j,v,id,mi,x]of o.bl){const bb=placeBld(t,i,j,v,id,mi,true);if(bb&&x){bb.inb=x.ib||{};bb.outb=x.ob||{};bb.route=x.r||0;bb.pull=x.p!==0;bb.tin=x.ti||{};bb.tout=x.to||{};bb.prog=x.pr||0;bb.ct=x.ct||0}}seenLoad(o.seen);marks=new Set(o.mk||[]);S.unl.demolish=1;if(S.q>=7){S.unl.clearer=1;S.unl.mark=1}for(const z of ZONES)if(S.zones[z.id])zr[z.id]=z.r;for(const id in S.caches){const c=objs.find(q=>q.t==='cache'&&q.id==+id);if(c)remObj(c)}
+  for(const[t,i,j,v,id,mi,x]of o.bl){const bb=placeBld(t,i,j,v,id,mi,true);if(bb&&x){bb.inb=x.ib||{};bb.outb=x.ob||{};bb.route=x.r||0;bb.pull=x.p!==0;bb.tin=x.ti||{};bb.tout=x.to||{};bb.prog=x.pr||0;bb.ct=x.ct||0}}seenLoad(o.seen);marks=new Set(o.mk||[]);syncUnl();for(const z of ZONES)if(S.zones[z.id])zr[z.id]=z.r;for(const id in S.caches){const c=objs.find(q=>q.t==='cache'&&q.id==+id);if(c)remObj(c)}
   vil=o.vl.map(n=>{const x=mkNPC(n.id,n.name,n.look,n.pref,n.x,n.y);x.wait=n.wait;x.hx=n.hx;x.hy=n.hy;x.home=blds.find(b=>b.id===n.home)||null;return x});assignJobs();
   updDwell();
   pl.x=o.px;pl.y=o.py;lifeR=S.life;paintGround()}
