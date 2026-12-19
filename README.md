@@ -23,8 +23,12 @@ Kendi yaptığım oyunlar, uygulamalar ve tarayıcı eklentileri. Oyunlar ve uyg
 | Proje | Ne? | İndir |
 |---|---|---|
 | **livepaper** | Chrome yeni sekmesine hareketli video/GIF arka plan. 7 tema, renk uyumu, canlı önizlemeli yönetim ekranı. | [livepaper.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/livepaper.zip) |
+| **snatris** | Her sayfanın üstünde açılan, taşınıp boyutlandırılabilen mini oyun penceresi: blok düşürme, yılan ve tuğla kırma. Kısayol: `Alt+Shift+G`. | [snatris.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/snatris.zip) |
+| **yt-grab** | Açık YouTube videosunu MP4 ya da MP3 olarak indirir. Bilgisayarda çalışan küçük bir köprü programı ve birkaç kurulum gerektirir. **[Kurulum rehberi →](projeler/yt-grab/README.md)** | [yt-grab.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/yt-grab.zip) |
 
-**livepaper kurulumu:** zip'i bir klasöre çıkar → `chrome://extensions` → sağ üstte **Geliştirici modu** → **Paketlenmemiş öğe yükle** → `livepaper` klasörünü seç. Güncellerken dosyaları aynı klasöre kopyalayıp eklentideki **↻** düğmesine bas.
+**livepaper ve snatris kurulumu:** zip'i bir klasöre çıkar → `chrome://extensions` → sağ üstte **Geliştirici modu** → **Paketlenmemiş öğe yükle** → eklentinin klasörünü seç. Güncellerken dosyaları aynı klasöre kopyalayıp eklentideki **↻** düğmesine bas.
+
+**yt-grab** ise Python, yt-dlp ve ffmpeg kurulumu ister; adım adım anlatım [kendi sayfasında](projeler/yt-grab/README.md).
 
 ---
 
