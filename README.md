@@ -17,7 +17,7 @@ Kendi yaptığım oyunlar, uygulamalar ve tarayıcı eklentileri. Oyunlar ve uyg
 
 | Proje | Ne? | Aç | İndir |
 |---|---|---|---|
-| **slovo** |![Önemli](https://shields.io) Rusça–Türkçe kişisel kelime kartları; kart ekle, desteyle çalış, seriyi takip et. | [aç ↗](https://slovoapp.netlify.app/) | [slovo.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/slovo.zip) |
+| **slovo** |${\color{#8957e5}\textsf{\textbf{[ÖNEMLİ]}}}$ Rusça–Türkçe kişisel kelime kartları; kart ekle, desteyle çalış, seriyi takip et. | [aç ↗](https://slovoapp.netlify.app/) | [slovo.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/slovo.zip) |
 
 ## Eklentiler
 
@@ -25,7 +25,7 @@ Kendi yaptığım oyunlar, uygulamalar ve tarayıcı eklentileri. Oyunlar ve uyg
 |---|---|---|
 | **livepaper** | Chrome yeni sekmesine hareketli video/GIF arka plan. 7 tema, renk uyumu, canlı önizlemeli yönetim ekranı. | [livepaper.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/livepaper.zip) |
 | **snatris** | Her sayfanın üstünde açılan, taşınıp boyutlandırılabilen mini oyun penceresi: blok düşürme, yılan ve tuğla kırma. Kısayol: `Alt+Shift+G`. | [snatris.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/snatris.zip) |
-| **yt-grab** | ![Uyarı](https://shields.io) Açık YouTube videosunu MP4 ya da MP3 olarak indirir. Bilgisayarda çalışan küçük bir köprü programı ve birkaç kurulum gerektirir. **[Kurulum rehberi →](projeler/yt-grab/README.md)** | [yt-grab.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/yt-grab.zip) |
+| **yt-grab** | ${\color{#d29922}\textsf{\textbf{[UYARI]}}}$ Açık YouTube videosunu MP4 ya da MP3 olarak indirir. Bilgisayarda çalışan küçük bir köprü programı ve birkaç kurulum gerektirir. **[Kurulum rehberi →](projeler/yt-grab/README.md)** | [yt-grab.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/yt-grab.zip) |
 
 **livepaper ve snatris kurulumu:** zip'i bir klasöre çıkar → `chrome://extensions` → sağ üstte **Geliştirici modu** → **Paketlenmemiş öğe yükle** → eklentinin klasörünü seç. Güncellerken dosyaları aynı klasöre kopyalayıp eklentideki **↻** düğmesine bas.
 
