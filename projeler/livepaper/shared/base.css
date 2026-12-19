@@ -1,0 +1,75 @@
+@font-face {
+  font-family: 'Piksel5';
+  src: url('../fonts/piksel5.ttf') format('truetype');
+  font-display: block;
+}
+
+:root {
+  --bg: #120c26;
+  --panel: #1c1440;
+  --panel-2: #251a52;
+  --line: #3a2a73;
+  --ink: #f1ecff;
+  --mute: #9a8fc7;
+  --pink: #ff4f9a;
+  --cyan: #3df2ff;
+  --yellow: #ffd640;
+  --dark: #0b0718;
+  --px: 4px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: 'Piksel5', ui-monospace, monospace;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+}
+
+button, input { font: inherit; color: inherit; }
+
+/* Basamaklı köşeli piksel çerçeve */
+.px-frame {
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--frame, var(--line)),
+    0 var(--px) 0 0 var(--frame, var(--line)),
+    calc(var(--px) * -1) 0 0 0 var(--frame, var(--line)),
+    var(--px) 0 0 0 var(--frame, var(--line));
+}
+
+.btn {
+  --frame: var(--dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 0;
+  margin: var(--px);
+  background: var(--yellow);
+  color: var(--dark);
+  cursor: pointer;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--frame),
+    0 var(--px) 0 0 var(--frame),
+    calc(var(--px) * -1) 0 0 0 var(--frame),
+    var(--px) 0 0 0 var(--frame),
+    inset 0 calc(var(--px) * -1) 0 0 rgba(0, 0, 0, .25);
+}
+.btn:hover { background: #ffe373; }
+.btn:active { transform: translateY(var(--px)); box-shadow: 0 calc(var(--px) * -1) 0 0 var(--frame), 0 var(--px) 0 0 var(--frame), calc(var(--px) * -1) 0 0 0 var(--frame), var(--px) 0 0 0 var(--frame); }
+.btn:focus-visible { outline: var(--px) solid var(--cyan); outline-offset: 8px; }
+.btn.ghost { background: var(--panel-2); color: var(--ink); --frame: var(--line); }
+.btn.ghost:hover { background: #30226a; }
+.btn.danger:hover { background: var(--pink); color: var(--dark); }
+
+.mute { color: var(--mute); }
+.small { font-size: 16px; }
+
+::selection { background: var(--pink); color: var(--dark); }

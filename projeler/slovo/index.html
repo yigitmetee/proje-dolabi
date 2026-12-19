@@ -1,0 +1,3521 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Слово • Rusça Kelime</title>
+    
+    <!-- iOS PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Слово">
+    <meta name="theme-color" content="#050507">
+
+    <!-- Apple Touch Icon (Önce kullanıcının icon.png dosyasını kullanır) -->
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="icon" type="image/png" href="icon-removebg-preview.png">
+
+    <!-- Google Fonts: Six Caps, Antonio, Oswald & Plus Jakarta Sans (Extenda 20 Micro uyumu için) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Oswald:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Six+Caps&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'sans-serif'],
+                        display: ['"Extenda 20 Micro"', '"Six Caps"', '"Antonio"', 'sans-serif'],
+                    },
+                    colors: {
+                        ios: {
+                            bg: '#050507',
+                            card: 'rgba(28, 28, 32, 0.72)',
+                            border: 'rgba(255, 255, 255, 0.09)',
+                            accent: '#6366F1',
+                            success: '#34D399',
+                            warning: '#FBBF24',
+                            danger: '#F87171'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Yerel Extenda 20 Micro Font Desteği */
+        @font-face {
+            font-family: 'Extenda 20 Micro';
+            src: local('Extenda 20 Micro'), local('Extenda-20Micro'), url('Extenda-20Micro.woff2') format('woff2'), url('Extenda-20Micro.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* "Слово" yazı logosu: Extenda 20 Micro, yüklenemezse Kiril destekli Oswald */
+        @font-face {
+            font-family: 'Slovo Wordmark';
+            src: local('Extenda 20 Micro'), local('Extenda-20Micro'), url('Extenda-20Micro.woff2') format('woff2'), url('Extenda-20Micro.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+        }
+
+        .brand-wordmark {
+            font-family: 'Slovo Wordmark', 'Oswald', 'Antonio', sans-serif;
+            font-weight: 700;
+            font-size: 2.9rem;
+            line-height: 1;
+            letter-spacing: 0.01em;
+            color: #fff;
+            white-space: nowrap;
+            flex-shrink: 0;
+            text-shadow: 0 2px 12px rgba(255, 255, 255, 0.14);
+        }
+
+        /* Netlify Rozetini ve Araç Çubuğunu Kesin Olarak Gizle */
+        div[class*="netlify"],
+        iframe[src*="netlify"],
+        a[href*="netlify.com"],
+        #netlify-identity-widget {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        /* Apple Design Awards Aesthetic & Custom Utilities */
+        :root {
+            --safe-top: env(safe-area-inset-top, 20px);
+            --safe-bottom: env(safe-area-inset-bottom, 20px);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Metin seçimini kapat — ama yazı kutusu içeren ekranların (Kart Ekle / Liste)
+           ata elemanlarına (html, body, main, section, div) UYGULAMA.
+           iOS ana ekran (PWA) modunda atalardaki user-select:none klavyeyi engelliyor. */
+        #screen-home, #screen-home *,
+        #screen-study, #screen-study *,
+        #backup-modal, #backup-modal *,
+        #help-modal, #help-modal *,
+        #srs-modal, #srs-modal *,
+        #welcome-modal, #welcome-modal *,
+        #patch-modal, #patch-modal *,
+        #slovo-egg, #slovo-egg *,
+        #toast, #toast *,
+        #screen-add :is(button, span, h1, h2, h3, p, i, svg, img),
+        #screen-list :is(button, span, h1, h2, h3, p, i, svg, img) {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        input, textarea {
+            user-select: text !important;
+            -webkit-user-select: text !important;
+            -webkit-touch-callout: default !important;
+            pointer-events: auto !important;
+            touch-action: manipulation;
+            position: relative;
+            z-index: 10;
+        }
+
+        html, body {
+            background-color: #050507;
+            color: #F5F5F7;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            overflow: hidden;
+            overscroll-behavior: none;
+            height: 100dvh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Arka plan katmanları (aurora, kaydırma ışıkları) body'nin zemininin ÜSTÜNDE çizilsin diye
+           body'yi kendi yığın bağlamına al (position: fixed kullanmadan). */
+        body {
+            isolation: isolate;
+        }
+
+        /* Ambient Background Glow */
+        .ambient-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.10) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Canlı Akışkan Arka Plan (aşırı flu, yavaş akan ışık kütleleri) */
+        .aurora-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.9;
+            transition: opacity 1.8s ease;
+        }
+
+        .aurora-stage {
+            animation: aurora-sway 38s ease-in-out infinite alternate;
+            position: absolute;
+            inset: -30%;
+            transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .aurora-blob {
+            position: absolute;
+            width: var(--s);
+            height: var(--s);
+            left: calc(var(--x) - var(--s) / 2);
+            top: calc(var(--y) - var(--s) / 2);
+            border-radius: 50%;
+            background: radial-gradient(circle at center, rgba(var(--c), var(--a)) 0%, rgba(var(--c), calc(var(--a) * 0.45)) 38%, rgba(var(--c), 0) 70%);
+            will-change: transform, translate, scale, opacity;
+            animation: aurora-drift var(--d) ease-in-out infinite alternate;
+            /* translate/scale: dokunuşlara tepki (animasyonun transform'u ile çakışmaz) */
+            transition: translate 1.1s cubic-bezier(0.22, 1, 0.36, 1), scale 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 2.2s ease;
+        }
+
+        /* Parmak kalkınca ışıklar yavaşça yerine süzülür */
+        .aurora-bg.is-releasing .aurora-blob {
+            transition-duration: 2.8s, 2.8s, 2.2s;
+            transition-timing-function: cubic-bezier(0.25, 0.8, 0.3, 1), cubic-bezier(0.25, 0.8, 0.3, 1), ease;
+        }
+
+        .aurora-blob.b1 { --s: 85vmax; --x: 30%; --y: 28%; --c: 99, 102, 241;  --a: 0.31; --d: 19s; --dx: 24vmin;  --dy: 16vmin; }
+        .aurora-blob.b2 { --s: 70vmax; --x: 72%; --y: 38%; --c: 56, 189, 248;  --a: 0.22; --d: 23s; --dx: -20vmin; --dy: 22vmin; }
+        .aurora-blob.b3 { --s: 80vmax; --x: 50%; --y: 74%; --c: 139, 92, 246;  --a: 0.26; --d: 27s; --dx: 16vmin;  --dy: -20vmin; }
+        .aurora-blob.b4 { --s: 65vmax; --x: 50%; --y: 50%; --c: 129, 140, 248; --a: 0.28; --d: 21s; --dx: -15vmin; --dy: -15vmin;
+            opacity: 0;
+        }
+
+        @keyframes aurora-sway {
+            from { rotate: -7deg; }
+            to   { rotate: 7deg; }
+        }
+
+        @keyframes aurora-drift {
+            0%   { transform: translate3d(0, 0, 0) scale(1); }
+            50%  { transform: translate3d(calc(var(--dx) * 0.6), calc(var(--dy) * 1.2), 0) scale(1.14); }
+            100% { transform: translate3d(var(--dx), var(--dy), 0) scale(0.90); }
+        }
+
+        /* Desteyi aç: akış biraz daha canlanır ve yön değiştirir */
+        body[data-screen="screen-study"] .aurora-bg { opacity: 1; }
+        body[data-screen="screen-study"] .aurora-stage { transform: rotate(24deg) scale(1.08); }
+        body[data-screen="screen-study"] .aurora-blob.b4 { opacity: 1; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aurora-blob { animation: none; }
+            .aurora-stage { transition: none; animation: none; }
+        }
+
+        /* Dinamik Kaydırma ve Çevirme Arka Plan Işıkları */
+        .dynamic-ambient-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        #ambient-swipe-right {
+            background: radial-gradient(circle at 82% 50%, rgba(16, 185, 129, 0.34) 0%, rgba(5, 150, 105, 0.12) 42%, transparent 72%);
+            opacity: 0;
+        }
+
+        #ambient-swipe-left {
+            background: radial-gradient(circle at 18% 50%, rgba(245, 158, 11, 0.32) 0%, rgba(225, 29, 72, 0.12) 42%, transparent 72%);
+            opacity: 0;
+        }
+
+        #ambient-flip-pulse {
+            background: radial-gradient(circle at 50% 48%, rgba(129, 140, 248, 0.26) 0%, rgba(168, 85, 247, 0.10) 45%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Glassmorphism */
+        .ios-glass {
+            background: rgba(28, 28, 34, 0.65);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .ios-glass-light {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-card-gradient {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(168, 85, 247, 0.15) 50%, rgba(28, 28, 34, 0.8) 100%);
+            border: 1px solid rgba(129, 140, 248, 0.28);
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* 3D Flashcard Flip Architecture */
+        .perspective-container {
+            perspective: 1400px;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .flashcard-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+            overflow: hidden;
+            background: linear-gradient(165deg, rgba(38, 38, 46, 0.92) 0%, rgba(20, 20, 25, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+            transition: visibility 0s linear 0.08s;
+        }
+
+        /* Görünmeyen yüzü çevirmenin ortasında (≈90°) kesin olarak gizle */
+        .flashcard-inner:not(.is-flipped) .flashcard-back,
+        .flashcard-inner.is-flipped .flashcard-face:not(.flashcard-back) {
+            visibility: hidden;
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(165deg, rgba(32, 36, 52, 0.95) 0%, rgba(18, 20, 28, 0.98) 100%);
+            border: 1px solid rgba(129, 140, 248, 0.22);
+        }
+
+        /* Kart Çevirme Cam Yansıması (Flip Sheen) */
+        .flip-sheen {
+            position: absolute;
+            inset: -40%;
+            background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+            transform: translateX(-120%) rotate(12deg);
+            pointer-events: none;
+            z-index: 25;
+        }
+
+        .flip-sheen.animate-sheen {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateX(120%) rotate(12deg);
+        }
+
+        /* Kaydırma Sırasında Kart Metnini Bulanıklaştıran Buzlu Cam Katmanı */
+        .swipe-scrim-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: 2rem;
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0;
+            background: rgba(10, 10, 14, 0.42);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            transition: opacity 0.2s ease, backdrop-filter 0.2s ease;
+        }
+
+        /* View Transitions — iOS Standalone modda gizli ekranların input odaklarını bozmaması için visibility kontrolü */
+        .screen-view {
+            position: absolute;
+            inset: 0;
+            padding-top: calc(var(--safe-top) + 12px);
+            padding-bottom: calc(var(--safe-bottom) + 14px);
+            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(0.96) translateY(10px);
+        }
+
+        .screen-view.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: none;
+            z-index: 5;
+        }
+
+        /* iOS: buzlu cam (backdrop-filter) içindeki girdi alanları klavyeyi açmayabiliyor.
+           Kart Ekle ve Liste arama alanı için düz yarı saydam zemin kullan. */
+        #screen-add .ios-glass,
+        #screen-list #search-input {
+            background: rgba(24, 24, 30, 0.86);
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+
+        /* Açılış Bilgilendirme Kutusu */
+        .welcome-overlay {
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+        .welcome-overlay.is-open {
+            opacity: 1;
+        }
+        .welcome-card {
+            transform: translateY(22px) scale(0.94);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .welcome-overlay.is-open .welcome-card {
+            transform: none;
+        }
+        .welcome-row {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .welcome-overlay.is-open .welcome-row {
+            opacity: 1;
+            transform: none;
+        }
+        .welcome-overlay.is-open .welcome-row:nth-child(1) { transition-delay: 0.20s; }
+        .welcome-overlay.is-open .welcome-row:nth-child(2) { transition-delay: 0.30s; }
+        .welcome-overlay.is-open .welcome-row:nth-child(3) { transition-delay: 0.40s; }
+
+        /* Yardım ekranı: aşağıda daha fazlası olduğunu gösteren silinme efekti + işaret */
+        .help-scroll.has-more {
+            -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent 100%);
+        }
+        #help-scroll-hint {
+            position: absolute;
+            left: 50%;
+            bottom: 4px;
+            transform: translateX(-50%);
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        #help-scroll-hint.is-hidden { opacity: 0; }
+        .hint-chevron { animation: hint-bounce 1.3s ease-in-out infinite; }
+        @keyframes hint-bounce {
+            0%, 100% { transform: translateY(-2px); opacity: 0.55; }
+            50%      { transform: translateY(3px);  opacity: 1; }
+        }
+
+        /* Слово easter egg */
+        .brand-wordmark { cursor: pointer; }
+        .brand-wordmark.is-pop { animation: slovo-pop 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: left center; }
+        @keyframes slovo-pop {
+            0%   { transform: scale(1); }
+            35%  { transform: scale(1.1) rotate(-1.5deg); text-shadow: 0 0 22px rgba(165, 180, 252, 0.75); }
+            70%  { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+        .slovo-egg {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-8px) scale(0.94);
+            transform-origin: top left;
+            transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .slovo-egg.is-open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: none;
+        }
+        .slovo-dot {
+            width: 5px; height: 5px; border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .slovo-dot.on { background: #a5b4fc; transform: scale(1.35); }
+
+        /* Yama Notları */
+        .patch-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .patch-overlay { opacity: 0; transition: opacity 0.45s ease; }
+        .patch-overlay.is-open { opacity: 1; }
+        .patch-card {
+            transform: translateY(26px) scale(0.95);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .patch-overlay.is-open .patch-card { transform: none; }
+        .patch-row {
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: calc(var(--i, 0) * 0.055s + 0.2s);
+        }
+        .patch-overlay.is-open .patch-row { opacity: 1; transform: none; }
+        .patch-scroll.has-more {
+            -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%);
+        }
+        #patch-scroll-hint {
+            position: absolute;
+            left: 50%;
+            bottom: 2px;
+            transform: translateX(-50%);
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        #patch-scroll-hint.is-hidden { opacity: 0; }
+
+        /* Ayar anahtarı (açma/kapama) */
+        .tilt-switch {
+            position: relative;
+            width: 40px;
+            height: 24px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.15);
+            transition: background 0.25s ease;
+            flex-shrink: 0;
+        }
+        .tilt-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tilt-switch.is-on { background: rgba(52, 211, 153, 0.75); }
+        .tilt-switch.is-on::after { transform: translateX(16px); }
+
+        /* Günlük Seri Kartı */
+        .streak-card {
+            transition: background-color 0.3s ease;
+        }
+        .streak-card.is-active {
+            background-image: radial-gradient(130% 170% at 0% 0%, rgba(251, 146, 60, 0.14), transparent 58%);
+        }
+        .streak-flame {
+            width: 38px; height: 38px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: #71717a;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: color 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+        }
+        .streak-card.is-active .streak-flame {
+            color: #fbbf24;
+            background: rgba(251, 146, 60, 0.12);
+            border-color: rgba(251, 146, 60, 0.25);
+        }
+        .streak-card.is-active:not(.is-pending) .streak-flame {
+            color: #fb923c;
+            background: rgba(251, 146, 60, 0.18);
+            border-color: rgba(251, 146, 60, 0.35);
+            box-shadow: 0 0 18px rgba(251, 146, 60, 0.22);
+        }
+        .streak-card.is-active:not(.is-pending) .streak-flame svg {
+            animation: flame-flicker 2.6s ease-in-out infinite;
+            transform-origin: 50% 85%;
+        }
+        @keyframes flame-flicker {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+            30%      { transform: scale(1.07) rotate(-2deg); filter: brightness(1.18); }
+            60%      { transform: scale(0.97) rotate(1.5deg); filter: brightness(1.05); }
+        }
+        .streak-slot {
+            width: 14px; height: 14px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .streak-dot {
+            width: 10px; height: 10px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+        }
+        .streak-dot.future { transform: scale(0.75); background: rgba(255, 255, 255, 0.07); }
+        .streak-dot.missed { background: rgba(255, 255, 255, 0.07); }
+        .streak-dot.done {
+            background: linear-gradient(135deg, #fbbf24, #fb923c);
+            box-shadow: 0 0 9px rgba(251, 146, 60, 0.55);
+        }
+        .streak-dot.today {
+            width: 13px; height: 13px;
+            background: conic-gradient(#fbbf24 calc(var(--p, 0) * 1%), rgba(255, 255, 255, 0.16) 0);
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+        }
+        .streak-dot.done.is-today { transform: scale(1.18); }
+        .streak-dot.pop { animation: streak-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes streak-pop {
+            0%   { transform: scale(0.4); box-shadow: 0 0 0 rgba(251, 146, 60, 0); }
+            45%  { transform: scale(1.7); box-shadow: 0 0 16px rgba(251, 146, 60, 0.85); }
+            100% { transform: scale(1.18); box-shadow: 0 0 9px rgba(251, 146, 60, 0.55); }
+        }
+
+        /* Kısa ekranlı telefonlarda ana ekran sığsın diye hafif sıkıştır */
+        @media (max-height: 740px) {
+            #screen-home footer p:first-child { display: none; }
+            #screen-home .h-36 { height: 7.25rem; }
+        }
+
+        /* iPhone ana ekran uygulamasında sayfa yüksekliği ekrandan kısa hesaplanabiliyor;
+           alttaki boşluğu (--vh-extra, JS ölçer) arka plan katmanları ve modal perdeleri kapatır.
+           Boşluk yoksa değer 0'dır ve hiçbir şey değişmez. */
+        :root { --vh-extra: 0px; }
+        .ambient-mesh, .aurora-bg, .dynamic-ambient-layer {
+            bottom: calc(-1 * var(--vh-extra, 0px));
+        }
+        .fixed.inset-0 {
+            bottom: calc(-1 * var(--vh-extra, 0px));
+            padding-bottom: calc(1.25rem + var(--vh-extra, 0px));
+        }
+
+        /* Tactile Button Press */
+        .btn-press {
+            transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+        }
+        .btn-press:active {
+            transform: scale(0.96);
+            opacity: 0.85;
+        }
+
+        /* Custom Scrollbar Removal */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body data-screen="screen-home" class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Ambient iOS Dark Mesh Background & Dynamic Interactive Aurora Glow Layers -->
+    <div class="ambient-mesh"></div>
+    <div class="aurora-bg" aria-hidden="true">
+        <div class="aurora-stage">
+            <div class="aurora-blob b1"></div>
+            <div class="aurora-blob b2"></div>
+            <div class="aurora-blob b3"></div>
+            <div class="aurora-blob b4"></div>
+        </div>
+    </div>
+    <div id="ambient-swipe-right" class="dynamic-ambient-layer"></div>
+    <div id="ambient-swipe-left" class="dynamic-ambient-layer"></div>
+    <div id="ambient-flip-pulse" class="dynamic-ambient-layer"></div>
+
+    <!-- Main App Container (Centered on Desktop, Full on iPhone) -->
+    <main class="relative w-full max-w-md mx-auto h-full overflow-hidden">
+
+        <!-- ==========================================
+             1. HOME SCREEN (GİRİŞ EKRANI)
+             ========================================== -->
+        <section id="screen-home" class="screen-view active flex flex-col justify-between px-5">
+            
+            <!-- Top Header & Stats -->
+            <header class="space-y-4 mt-1">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <!-- "Слово" Yazı Logosu (arka plansız, Extenda 20 Micro) -->
+                        <div class="flex items-center">
+                            <span id="brand-logo" class="brand-wordmark select-none" role="button" tabindex="0" aria-label="Слово hakkında">Слово</span>
+                        </div>
+
+                        <div class="h-7 w-[1px] bg-white/10 mt-3"></div>
+
+                        <div class="mt-3">
+                            <div class="flex items-center gap-1.5">
+                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                                <span class="text-[8px] font-bold uppercase tracking-widest text-indigo-300/90">Rusça-Türkçe </span>
+                            </div>
+                            <p class="text-[11px] font-medium text-zinc-400 mt-0.5">Kişisel Kelime Kartları</p>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Üst Butonlar: Nasıl Kullanılır (?) & Ayarlar/Yedekleme -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="openHelpModal()" class="w-10 h-10 rounded-full ios-glass-light flex items-center justify-center text-indigo-300 hover:text-white btn-press" title="Nasıl Kullanılır?" aria-label="Nasıl Kullanılır">
+                            <i data-lucide="help-circle" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openBackupModal()" class="w-10 h-10 rounded-full ios-glass-light flex items-center justify-center text-zinc-400 hover:text-white btn-press" title="Yedekleme & Ayarlar" aria-label="Yedekleme ve Ayarlar">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mini Bento Stats Pill -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="ios-glass rounded-2xl p-3.5 text-center">
+                        <p class="text-[11px] font-medium text-zinc-400 uppercase tracking-wider">Toplam</p>
+                        <p id="stat-total" class="text-2xl font-bold text-white mt-0.5">0</p>
+                    </div>
+                    <div class="ios-glass rounded-2xl p-3.5 text-center">
+                        <p class="text-[11px] font-medium text-emerald-400/80 uppercase tracking-wider">Öğrenilen</p>
+                        <p id="stat-mastered" class="text-2xl font-bold text-emerald-400 mt-0.5">0</p>
+                    </div>
+                    <div class="ios-glass rounded-2xl p-3.5 text-center">
+                        <p class="text-[11px] font-medium text-amber-400/80 uppercase tracking-wider">Çalışılan</p>
+                        <p id="stat-learning" class="text-2xl font-bold text-amber-400 mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <!-- Günlük Seri Kartı -->
+                <button type="button" id="streak-card" onclick="showStreakInfo()" class="streak-card ios-glass rounded-2xl pl-3.5 pr-4 py-3 w-full flex items-center gap-3.5 text-left btn-press" aria-label="Günlük seri">
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <div class="streak-flame"><i data-lucide="flame" class="w-[18px] h-[18px]"></i></div>
+                        <div>
+                            <p class="leading-none"><span id="streak-count" class="text-xl font-bold text-white">0</span><span class="text-[11px] font-medium text-zinc-400 ml-1">gün</span></p>
+                            <p id="streak-label" class="text-[10px] font-semibold text-zinc-500 mt-1 whitespace-nowrap">seriye başla</p>
+                        </div>
+                    </div>
+                    <div class="h-8 w-px bg-white/10 shrink-0"></div>
+                    <div id="streak-week" class="flex-1 grid grid-cols-7 gap-0.5 min-w-0"></div>
+                </button>
+            </header>
+
+            <!-- Middle Section: Study Mode Segmented Control & Action Bento -->
+            <div class="my-auto space-y-4 py-4">
+                
+                <!-- Mode Selector -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <label class="text-xs font-medium text-zinc-400">Kart Ön Yüzü (Çalışma Yönü)</label>
+                        <span id="mode-helper-text" class="text-[11px] text-indigo-400 font-medium">Rusça gör, Türkçe tahmin et</span>
+                    </div>
+                    <div class="ios-glass p-1 rounded-2xl grid grid-cols-3 gap-1">
+                        <button onclick="setStudyMode('ru-tr')" id="mode-btn-ru-tr" class="mode-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all duration-200 bg-white/12 text-white shadow-sm">
+                            🇷🇺 Rusça
+                        </button>
+                        <button onclick="setStudyMode('tr-ru')" id="mode-btn-tr-ru" class="mode-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all duration-200 text-zinc-400 hover:text-white">
+                            🇹🇷 Türkçe
+                        </button>
+                        <button onclick="setStudyMode('random')" id="mode-btn-random" class="mode-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all duration-200 text-zinc-400 hover:text-white">
+                            🎲 Karışık
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Primary Action 1: Desteyi Aç (Hero Card) -->
+                <button onclick="startStudySession()" class="w-full hero-card-gradient rounded-3xl p-6 text-left relative overflow-hidden group btn-press">
+                    <div class="absolute -right-8 -top-8 w-36 h-36 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="flex items-start justify-between relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/25 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <span id="home-deck-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-indigo-200 border border-white/10">
+                            12 Kart Hazır
+                        </span>
+                    </div>
+                    <div class="mt-6 relative z-10 flex items-end justify-between">
+                        <div>
+                            <h2 class="text-2xl font-bold text-white tracking-tight">Desteyi Aç</h2>
+                            <p id="home-hero-sub" class="text-sm text-zinc-300/80 mt-1">Flashcard ile kelime pratiğine başla</p>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center shadow-lg">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Secondary Actions Row: Kart Ekle & Desteyi Görüntüle -->
+                <div class="grid grid-cols-2 gap-3.5">
+                    <!-- Desteye Kart Ekle -->
+                    <button onclick="navigateTo('screen-add')" class="ios-glass rounded-3xl p-5 text-left flex flex-col justify-between h-36 btn-press group">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">Kart Ekle</h3>
+                            <p class="text-xs text-zinc-400 mt-0.5">Yeni kelime kaydet</p>
+                        </div>
+                    </button>
+
+                    <!-- Desteyi Görüntüle -->
+                    <button onclick="navigateTo('screen-list')" class="ios-glass rounded-3xl p-5 text-left flex flex-col justify-between h-36 btn-press group">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-2xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                            <span id="list-count-pill" class="text-xs font-semibold text-zinc-400 ml-3">0 kelime</span>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">Desteyi Gör</h3>
+                            <p class="text-xs text-zinc-400 mt-0.5">Listele ve düzenle</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Tip & Minimal Developer Signature -->
+            <footer class="text-center space-y-1 pb-0.5">
+                <p class="text-[11px] text-zinc-400 flex items-center justify-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3 h-3 text-indigo-400"></i>
+                    <span>Verileriniz iPhone hafızasında güvenle saklanır</span>
+                </p>
+                <p class="text-[9.5px] text-zinc-600 font-medium tracking-wide">
+                    Yiğit Mete Alkaya tarafından AI⯑ kullanılarak üretilmiştir.
+                </p>
+            </footer>
+        </section>
+
+
+        <!-- ==========================================
+             2. STUDY SCREEN (DESTEYİ AÇ - FLASHCARD)
+             ========================================== -->
+        <section id="screen-study" class="screen-view flex flex-col justify-between px-5">
+            
+            <!-- Study Header -->
+            <header class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <button onclick="navigateTo('screen-home')" class="px-3.5 py-2 rounded-full ios-glass-light text-xs font-semibold text-zinc-300 flex items-center gap-1.5 btn-press">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span>Bitti</span>
+                    </button>
+
+                    <div class="text-center relative">
+                        <span id="study-progress-text" class="text-sm font-bold text-white">1 / 12</span>
+                        <div id="study-level-row" class="absolute left-1/2 -translate-x-1/2 top-full flex items-center gap-1.5 whitespace-nowrap pointer-events-none"></div>
+                    </div>
+
+                    <button onclick="shuffleCurrentSession()" class="w-9 h-9 rounded-full ios-glass-light flex items-center justify-center text-zinc-300 btn-press" title="Desteyi Karıştır">
+                        <i data-lucide="shuffle" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Sleek Progress Bar -->
+                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div id="study-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </header>
+
+            <!-- Active Flashcard Stack Area -->
+            <div id="study-card-stage" class="relative w-full my-auto py-4 flex items-center justify-center">
+                
+                <!-- Background Depth Stack Card -->
+                <div id="stack-shadow-card" class="absolute w-[90%] h-[360px] sm:h-[390px] rounded-[2rem] bg-zinc-900/70 border border-white/5 translate-y-4 scale-95 pointer-events-none transition-transform duration-300"></div>
+
+                <!-- Interactive 3D Card Wrapper -->
+                <div id="draggable-card" class="perspective-container w-full h-[370px] sm:h-[400px] cursor-pointer relative select-none touch-none">
+                    
+                    <!-- Dynamic Swipe Status Pill Overlays (Buzlu Cam & Çakışma Önleyici Merkez Üst Konum) -->
+                    <div id="swipe-badge-right" class="
+                        absolute top-7 left-1/2 -translate-x-1/2 z-40 px-5 py-2 rounded-full bg-zinc-950/80 backdrop-blur-xl border border-emerald-400/60 text-emerald-300 font-extrabold text-xs uppercase tracking-widest opacity-0 pointer-events-none transition-opacity shadow-2xl shadow-emerald-950/80 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>BİLDİM ✓</span>
+                    </div>
+                    <div id="swipe-badge-left" class="
+                        absolute top-7 left-1/2 -translate-x-1/2 z-40 px-5 py-2 rounded-full bg-zinc-950/80 backdrop-blur-xl border border-amber-400/60 text-amber-300 font-extrabold text-xs uppercase tracking-widest opacity-0 pointer-events-none transition-opacity shadow-2xl shadow-amber-950/80 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        <span>TEKRAR ET ↺</span>
+                    </div>
+
+                    <div id="flashcard-inner" class="flashcard-inner" onclick="flipCard(event)">
+                        
+                        <!-- FRONT FACE -->
+                        <div class="flashcard-face">
+                            <!-- Çevirme Işık Yansıması -->
+                            <div class="flip-sheen"></div>
+
+                            <div class="flex items-center justify-between relative z-10">
+                                <span id="card-front-lang" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/8 text-zinc-300 border border-white/10">
+                                    🇷🇺 RUSÇA
+                                </span>
+                                <button id="card-front-tts" onclick="speakCurrentRussian(event)" class="w-10 h-10 rounded-full bg-white/8 hover:bg-white/15 flex items-center justify-center text-indigo-300 transition active:scale-90" title="Sesli Dinle">
+                                    <i data-lucide="volume-2" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+
+                            <div class="my-auto text-center px-2 relative z-10">
+                                <h2 id="card-front-word" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white break-words leading-tight">
+                                    Привет
+                                </h2>
+                                <p id="card-front-hint" class="text-sm text-zinc-400 mt-3 font-medium"></p>
+                            </div>
+
+                            <div class="text-center relative z-10">
+                                <span class="inline-flex items-center gap-1.5 text-xs text-zinc-500 font-medium">
+                                    <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                                    Çevirmek için karta dokun
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- BACK FACE -->
+                        <div class="flashcard-face flashcard-back">
+                            <!-- Çevirme Işık Yansıması -->
+                            <div class="flip-sheen"></div>
+
+                            <div class="flex items-center justify-between relative z-10">
+                                <span id="card-back-lang" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                                    🇹🇷 TÜRKÇE
+                                </span>
+                                <button onclick="speakCurrentRussian(event)" class="w-10 h-10 rounded-full bg-white/8 hover:bg-white/15 flex items-center justify-center text-indigo-300 transition active:scale-90" title="Rusça Telaffuzu Dinle">
+                                    <i data-lucide="volume-2" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+
+                            <div class="my-auto text-center px-2 relative z-10">
+                                <p id="card-back-subword" class="text-sm text-indigo-300/75 font-medium mb-1">Привет</p>
+                                <h2 id="card-back-word" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white break-words leading-tight">
+                                    Merhaba
+                                </h2>
+                                <p id="card-back-note" class="text-sm text-zinc-400 mt-4 italic"></p>
+                            </div>
+
+                            <div class="text-center relative z-10">
+                                <span class="inline-flex items-center gap-1.5 text-xs text-indigo-300/60 font-medium">
+                                    Sağa kaydır: Bildim • Sola kaydır: Tekrar
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Kaydırma Bulanıklık Katmanı (3D çevirmeden bağımsız, kartın üstünde) -->
+                    <div class="swipe-scrim-overlay"></div>
+                </div>
+            </div>
+
+            <!-- Session Complete Celebration State (Hidden during normal study) -->
+            <div id="study-complete-state" class="hidden my-auto ios-glass rounded-3xl p-7 text-center space-y-6">
+                <div class="w-16 h-16 rounded-3xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mx-auto">
+                    <i data-lucide="award" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Tebrikler, Tur Bitti!</h2>
+                    <p id="session-summary-text" class="text-sm text-zinc-400 mt-1">Bu turdaki tüm kelimeleri tamamladın.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <div class="ios-glass-light rounded-2xl p-3">
+                        <span class="text-xs text-zinc-400">Doğruluk</span>
+                        <p id="session-accuracy" class="text-xl font-bold text-emerald-400 mt-0.5">%100</p>
+                    </div>
+                    <div class="ios-glass-light rounded-2xl p-3">
+                        <span class="text-xs text-zinc-400">Tekrar Edilecek</span>
+                        <p id="session-retry-count" class="text-xl font-bold text-amber-400 mt-0.5">0</p>
+                    </div>
+                </div>
+                <div class="space-y-2.5 pt-2">
+                    <button id="btn-retry-missed" onclick="startRetrySession()" class="hidden w-full py-3.5 rounded-2xl bg-amber-500 text-black font-bold text-sm btn-press">
+                        Sadece Bilemediklerimi Çalış
+                    </button>
+                    <button id="btn-restart-session" onclick="startStudySession()" class="w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm btn-press">
+                        Desteyi Baştan Çalış
+                    </button>
+                    <button onclick="navigateTo('screen-home')" class="w-full py-3.5 rounded-2xl ios-glass-light text-zinc-300 font-semibold text-sm btn-press">
+                        Ana Ekrana Dön
+                    </button>
+                </div>
+            </div>
+
+            <!-- Study Bottom Controls (Tekrar Et / Bildim) -->
+            <footer id="study-controls-footer" class="grid grid-cols-2 gap-4 pt-2">
+                <button onclick="handleCardAnswer(false)" class="py-4 rounded-2xl ios-glass border border-amber-500/25 flex items-center justify-center gap-2.5 text-amber-300 font-semibold text-sm btn-press">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Tekrar Et</span>
+                </button>
+                <button onclick="handleCardAnswer(true)" class="py-4 rounded-2xl bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center gap-2.5 text-emerald-300 font-semibold text-sm btn-press shadow-lg shadow-emerald-950/30">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    <span>Bildim</span>
+                </button>
+            </footer>
+        </section>
+
+
+        <!-- ==========================================
+             3. ADD CARD SCREEN (DESTEYE KART EKLE)
+             ========================================== -->
+        <section id="screen-add" class="screen-view flex flex-col justify-between px-5">
+            
+            <header class="flex items-center justify-between">
+                <button onclick="navigateTo('screen-home')" class="px-3.5 py-2 rounded-full ios-glass-light text-xs font-semibold text-zinc-300 flex items-center gap-1.5 btn-press">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    <span>Geri</span>
+                </button>
+                <h2 class="text-base font-bold text-white">Desteye Kart Ekle</h2>
+                <div class="w-16"></div>
+            </header>
+
+            <div class="my-auto space-y-4 overflow-y-auto no-scrollbar py-4">
+                
+                <!-- Form Card -->
+                <div class="ios-glass rounded-3xl p-5 space-y-4">
+                    
+                    <!-- Russian Word Input -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <label for="input-ru" class="text-xs font-semibold text-indigo-300 uppercase tracking-wider">🇷🇺 Rusça Kelime</label>
+                            <button type="button" onclick="toggleCyrillicBar()" class="text-[11px] font-medium text-indigo-400 hover:underline flex items-center gap-1">
+                                <i data-lucide="keyboard" class="w-3.5 h-3.5"></i>
+                                <span>Kiril Harfleri</span>
+                            </button>
+                        </div>
+                        <input id="input-ru" type="text" inputmode="text" enterkeyhint="next" placeholder="Örn: Свобода" autocomplete="off" autocorrect="off" spellcheck="false"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-zinc-600 text-lg font-semibold focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+
+                    <!-- Optional Mini Virtual Cyrillic Keyboard -->
+                    <div id="cyrillic-helper" class="hidden pt-1">
+                        <div class="p-2.5 rounded-2xl bg-black/50 border border-white/10">
+                            <div class="flex items-center justify-between mb-1.5 px-1">
+                                <span class="text-[10px] text-zinc-400">Harfe dokunarak ekle:</span>
+                                <button type="button" onclick="backspaceRussianInput()" class="text-xs text-rose-400 font-semibold px-2 py-0.5 rounded bg-rose-500/10">⌫ Sil</button>
+                            </div>
+                            <div id="cyrillic-keys" class="grid grid-cols-11 gap-1 text-center">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Turkish Meaning Input -->
+                    <div class="space-y-1.5">
+                        <label for="input-tr" class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">🇹🇷 Türkçe Anlamı</label>
+                        <input id="input-tr" type="text" inputmode="text" enterkeyhint="next" placeholder="Örn: Özgürlük" autocomplete="off"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-zinc-600 text-lg font-semibold focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+
+                    <!-- Optional Pronunciation / Note -->
+                    <div class="space-y-1.5">
+                        <label for="input-note" class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Okunuş veya İpucu (İsteğe Bağlı)</label>
+                        <input id="input-note" type="text" inputmode="text" enterkeyhint="done" placeholder="Örn: Svoboda" autocomplete="off"
+                            class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-zinc-200 placeholder-zinc-600 text-sm focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+
+                </div>
+
+                <!-- Save Button -->
+                <button onclick="saveNewCard()" class="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 btn-press">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    <span>Desteye Kaydet</span>
+                </button>
+            </div>
+
+            <footer class="text-center">
+                <p class="text-xs text-zinc-500">Kaydettikten sonra ara vermeden yeni kelime yazabilirsin.</p>
+            </footer>
+        </section>
+
+
+        <!-- ==========================================
+             4. VIEW DECK SCREEN (DESTEYİ GÖRÜNTÜLE)
+             ========================================== -->
+        <section id="screen-list" class="screen-view flex flex-col justify-between px-5">
+            
+            <!-- Header & Search -->
+            <header class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <button onclick="navigateTo('screen-home')" class="px-3.5 py-2 rounded-full ios-glass-light text-xs font-semibold text-zinc-300 flex items-center gap-1.5 btn-press">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span>Geri</span>
+                    </button>
+                    <h2 class="text-base font-bold text-white">Kelime Destesi</h2>
+                    <button onclick="navigateTo('screen-add')" class="w-9 h-9 rounded-full bg-indigo-600/25 border border-indigo-400/30 flex items-center justify-center text-indigo-300 btn-press" title="Yeni Ekle">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-20"></i>
+                    <input id="search-input" oninput="renderDeckList()" type="text" inputmode="search" enterkeyhint="search" placeholder="Rusça veya Türkçe kelime ara..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-2xl ios-glass text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-2">
+                    <button onclick="setListFilter('all')" id="filter-all" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition">
+                        Tümü
+                    </button>
+                    <button onclick="setListFilter('learning')" id="filter-learning" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold ios-glass-light text-zinc-400 transition">
+                        Çalışılanlar
+                    </button>
+                    <button onclick="setListFilter('mastered')" id="filter-mastered" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold ios-glass-light text-zinc-400 transition">
+                        Öğrenilenler
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Word List -->
+            <div id="deck-list-container" class="my-3 flex-1 overflow-y-auto no-scrollbar space-y-2.5 pr-0.5">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             5. BACKUP / SETTINGS MODAL
+             ========================================== -->
+        <div id="backup-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-5">
+            <div class="ios-glass w-full max-w-sm rounded-3xl p-6 space-y-5 border border-white/15">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-white">Ayarlar & Yedekleme</h3>
+                    <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-zinc-400">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-zinc-400 leading-relaxed">
+                    Kelimeleriniz telefonunuzun hafızasında (Local Storage) saklanır. Kelimelerinizi dosya olarak yedekleyebilir veya başlangıç paketini sıfırlayabilirsiniz.
+                </p>
+                <div class="space-y-2.5">
+                    <button onclick="openSrsModal()" class="w-full py-3 px-4 rounded-2xl ios-glass-light text-left flex items-center justify-between text-sm font-semibold text-white btn-press">
+                        <span>Tekrar Ayarları</span>
+                        <i data-lucide="repeat" class="w-4 h-4 text-sky-400"></i>
+                    </button>
+
+                    <button type="button" onclick="toggleFingerTilt()" class="w-full py-3 px-4 rounded-2xl ios-glass-light text-left flex items-center justify-between gap-3 text-sm font-semibold text-white btn-press" aria-label="Dokunma efekti">
+                        <span class="min-w-0">
+                            <span class="block">Dokunma Efekti</span>
+                            <span class="block text-[11px] font-medium text-zinc-400 mt-0.5">Karta dokununca kart parmağına doğru eğilir</span>
+                        </span>
+                        <span id="finger-tilt-switch" class="tilt-switch is-on" role="switch" aria-checked="true"></span>
+                    </button>
+
+                    <button onclick="exportDeckJSON()" class="w-full py-3 px-4 rounded-2xl ios-glass-light text-left flex items-center justify-between text-sm font-semibold text-white btn-press">
+                        <span>Desteyi Yedekle (.json İndir)</span>
+                        <i data-lucide="download" class="w-4 h-4 text-indigo-400"></i>
+                    </button>
+
+                    <label class="w-full py-3 px-4 rounded-2xl ios-glass-light text-left flex items-center justify-between text-sm font-semibold text-white btn-press cursor-pointer">
+                        <span>Yedek Dosyası Yükle</span>
+                        <i data-lucide="upload" class="w-4 h-4 text-emerald-400"></i>
+                        <input type="file" accept=".json" onchange="importDeckJSON(event)" class="hidden">
+                    </label>
+
+                    <button onclick="resetMasteryProgress()" class="w-full py-3 px-4 rounded-2xl ios-glass-light text-left flex items-center justify-between text-sm font-semibold text-amber-300 btn-press">
+                        <span>Öğrenilme İlerlemesini Sıfırla</span>
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             5.2 TEKRAR AYARLARI (ARALIKLI TEKRAR)
+             ========================================== -->
+        <div id="srs-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-5">
+            <div class="ios-glass w-full max-w-sm max-h-[88dvh] overflow-y-auto no-scrollbar rounded-3xl p-6 space-y-5 border border-white/15">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300">
+                            <i data-lucide="repeat" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Tekrar Ayarları</h3>
+                    </div>
+                    <button onclick="closeSrsModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-zinc-400" aria-label="Kapat">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <p class="text-xs text-zinc-400 leading-relaxed">
+                    <strong class="text-emerald-300">Bildim</strong> dedikçe kelimenin seviyesi artar ve sana daha geç döner. <strong class="text-amber-300">Tekrar Et</strong> dersen seviye sıfırlanır ve kelime yine bugün gelir.
+                </p>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <label class="text-xs font-medium text-zinc-400">Tekrar Sıklığı</label>
+                        <span id="srs-preset-hint" class="text-[11px] text-indigo-400 font-medium">Önerilen denge</span>
+                    </div>
+                    <div class="ios-glass p-1 rounded-2xl grid grid-cols-3 gap-1">
+                        <button onclick="setSrsPreset('frequent')" id="srs-preset-frequent" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-zinc-400">Sık</button>
+                        <button onclick="setSrsPreset('balanced')" id="srs-preset-balanced" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-zinc-400">Dengeli</button>
+                        <button onclick="setSrsPreset('rare')" id="srs-preset-rare" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-zinc-400">Seyrek</button>
+                    </div>
+                    <div id="srs-schedule" class="ios-glass-light rounded-2xl py-3 px-2 grid grid-cols-5 gap-1"></div>
+                    <p class="text-[10.5px] text-zinc-500 text-center">Her seviyeye çıkınca kelime kaç gün sonra geri gelir. Değişiklik sonraki cevaplardan itibaren geçerli olur.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <label class="text-xs font-medium text-zinc-400">Tur Başına Kart</label>
+                        <span class="text-[11px] text-indigo-400 font-medium">Bir turda en fazla</span>
+                    </div>
+                    <div class="ios-glass p-1 rounded-2xl grid grid-cols-4 gap-1">
+                        <button onclick="setSrsCap(10)" id="srs-cap-10" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-zinc-400">10</button>
+                        <button onclick="setSrsCap(20)" id="srs-cap-20" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-zinc-400">20</button>
+                        <button onclick="setSrsCap(30)" id="srs-cap-30" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-zinc-400">30</button>
+                        <button onclick="setSrsCap(0)" id="srs-cap-0" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-zinc-400">Sınırsız</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <button onclick="practiceFromSettings()" class="w-full py-3 px-4 rounded-2xl ios-glass-light text-left flex items-center justify-between text-sm font-semibold text-white btn-press">
+                        <span>Tüm Desteyi Serbest Çalış</span>
+                        <i data-lucide="shuffle" class="w-4 h-4 text-indigo-400"></i>
+                    </button>
+                    <p class="text-[10.5px] text-zinc-500 leading-relaxed px-1">Serbest çalışmada zamanı gelmemiş kartlarda “Bildim” seviyeyi artırmaz; “Tekrar Et” ise sıfırlar.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             5.6 YAMA NOTLARI
+             ========================================== -->
+        <div id="patch-modal" role="dialog" aria-modal="true" aria-labelledby="patch-title" class="patch-overlay fixed inset-0 z-[60] bg-black/75 backdrop-blur-md hidden items-center justify-center p-5">
+            <div class="patch-card ios-glass w-full max-w-sm max-h-[88dvh] rounded-[28px] flex flex-col overflow-hidden border border-white/15">
+
+                <div class="relative overflow-hidden px-6 pt-5 pb-4 bg-gradient-to-br from-sky-500/25 via-indigo-500/15 to-violet-500/25 border-b border-white/10 shrink-0">
+                    <div class="absolute -right-10 -top-12 w-36 h-36 rounded-full bg-sky-400/20 blur-2xl pointer-events-none"></div>
+                    <div class="absolute -left-8 -bottom-12 w-28 h-28 rounded-full bg-violet-400/15 blur-2xl pointer-events-none"></div>
+                    <div class="relative flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-black/30 border border-sky-300/30 text-[10px] font-bold tracking-[0.18em] text-sky-200 uppercase patch-mono">Yama Notları</span>
+                        <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold text-white patch-mono">v2.0</span>
+                    </div>
+                    <h3 id="patch-title" class="relative text-xl font-bold text-white tracking-tight mt-3">Neler Yeni?</h3>
+                    <p class="relative text-xs text-zinc-300/80 mt-0.5 leading-relaxed">Son güncellemelerde değişenler ve nerelere bakman gerektiği</p>
+                </div>
+
+                <div class="relative min-h-0 flex-1 flex flex-col pt-4">
+                    <div id="patch-scroll" class="patch-scroll flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-3.5 px-5 pb-3">
+
+                    <div class="flex items-center gap-2 pt-1">
+                        <span class="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/25 text-[10px] font-bold tracking-[0.16em] text-sky-300 patch-mono">YENİ</span>
+                        <div class="h-px flex-1 bg-white/10"></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-sky-400/40" style="--i:0">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0">
+                                <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Aralıklı tekrar sistemi</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Bildim dedikçe kelimenin seviyesi artar ve sana daha geç döner (1, 3, 7, 16, 35 gün). Tekrar Et dersen seviye sıfırlanır ve kelime yine bugün gelir. Desteyi Aç artık yalnızca bugün çalışman gereken kartları açar.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Ana ekran › Desteyi Aç</span></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-sky-400/40" style="--i:1">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0">
+                                <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Seviye noktaları</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Her kelimenin yanındaki 5 minik nokta öğrenme seviyesini gösterir. Noktalara dokunursan kelimenin bir sonraki tekrar günü görünür. Çalışma ekranında da kartın seviyesi üstte yer alır.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Desteyi Gör › kelime listesi</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Çalışma ekranı › üst orta</span></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-sky-400/40" style="--i:2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0">
+                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Tekrar ayarları</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Tekrar sıklığını (Sık / Dengeli / Seyrek) ve bir turdaki kart sayısını sen belirlersin. İstediğin zaman tüm desteyi serbest çalışabilirsin.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Sağ üst ayar simgesi › Tekrar Ayarları</span></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-sky-400/40" style="--i:2.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0">
+                                <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Günlük seri</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Haftanın günlerini ve kaç gün üst üste çalıştığını gösteren seri kartı. Günde en az 5 kart cevaplayınca o gün yanar. Seri verin yedeğe de dahil edildi.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Ana ekran › seri kartı</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Ayar simgesi › Yedekle</span></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-sky-400/40" style="--i:3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0">
+                                <i data-lucide="wind" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Canlı arka plan</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Arka plan yavaşça akıyor, dokunuşlarına ve Rusça / Türkçe / Karışık tuşlarına tepki veriyor. Desteyi açınca biraz daha canlanıyor.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Tüm ekranlar</span></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-sky-400/40" style="--i:4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0">
+                                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Ses efektleri</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Desteyi açarken ve kartı sağa ya da sola kaydırırken çok hafif, minimal sesler çalar. Telefon sessiz moddaysa ses çalmaz.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Desteyi Aç › kartı kaydır</span></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-sky-400/40" style="--i:4.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0">
+                                <i data-lucide="hand" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Dokunma efekti</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Karta parmağını bastığında kart bastığın noktaya doğru eğilir, kaldırınca yaylanarak yerine döner. İstersen kapatabilirsin.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Desteyi Aç › karta dokun</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Ayar simgesi › Dokunma Efekti</span></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-sky-400/40" style="--i:5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0">
+                                <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Küçük bir sürpriz</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Sol üstteki logoya dokunmayı dene 👀</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-[10px] font-semibold text-sky-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Ana ekran › sol üst</span></div>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-1">
+                        <span class="px-2 py-0.5 rounded-md bg-violet-500/15 border border-violet-400/25 text-[10px] font-bold tracking-[0.16em] text-violet-300 patch-mono">İYİLEŞTİRME</span>
+                        <div class="h-px flex-1 bg-white/10"></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-violet-400/40" style="--i:6">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-violet-300 shrink-0">
+                                <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Rehber ve bilgilendirme</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Açılışta karşılama notu geliyor. Nasıl Kullanılır ekranına kaydırma göstergesi, sessiz mod bilgisi ve aralıklı tekrar anlatımı eklendi.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-500/10 border border-violet-400/20 text-[10px] font-semibold text-violet-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Sağ üst ? simgesi</span></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-violet-400/40" style="--i:7">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-violet-300 shrink-0">
+                                <i data-lucide="type" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Yazı logosu</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Sol üstteki logo artık arka plansız, sadece yazıdan oluşuyor ve biraz daha büyük.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-500/10 border border-violet-400/20 text-[10px] font-semibold text-violet-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Ana ekran › sol üst</span></div>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-1">
+                        <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/25 text-[10px] font-bold tracking-[0.16em] text-amber-300 patch-mono">DÜZELTME</span>
+                        <div class="h-px flex-1 bg-white/10"></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-amber-400/40" style="--i:8">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-amber-300 shrink-0">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">Kart çevirme</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Kartı çevirince Rusça ve Türkçe yazıların üst üste binip okunmaması giderildi.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/20 text-[10px] font-semibold text-amber-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Desteyi Aç › karta dokun</span></div>
+                    </div>
+
+                    <div class="patch-row pl-3.5 border-l-2 border-amber-400/40" style="--i:9">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-amber-300 shrink-0">
+                                <i data-lucide="keyboard" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <p class="font-bold text-white text-[13px] leading-tight">iPhone klavyesi</p>
+                        </div>
+                        <p class="text-zinc-400 mt-1 text-xs leading-relaxed">Ana ekrana eklenen uygulamada yazı kutularına dokununca klavyenin açılmaması düzeltildi.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/20 text-[10px] font-semibold text-amber-300"><i data-lucide="map-pin" class="w-2.5 h-2.5"></i>Kart Ekle ekranı</span></div>
+                    </div>
+
+                        <div class="rounded-2xl ios-glass-light p-3 flex items-start gap-2.5 text-xs leading-relaxed">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <p class="text-zinc-400"><strong class="text-zinc-200">Kelimelerin güvende.</strong> Kayıtlı kelimelerin ve eski ilerlemen yeni seviye sistemine otomatik uyarlandı. İlk gün tüm kartlar “bugün çalışılacak” olarak görünebilir.</p>
+                        </div>
+                    </div>
+                    <div id="patch-scroll-hint" class="is-hidden" aria-hidden="true">
+                        <div class="ios-glass-light rounded-full pl-2.5 pr-3 py-1 flex items-center gap-1 text-[10px] font-semibold text-zinc-200 border border-white/15 shadow-lg shadow-black/40">
+                            <i data-lucide="chevron-down" class="hint-chevron w-3.5 h-3.5 text-sky-300"></i>
+                            <span>Daha fazlası aşağıda</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 pt-3 pb-5 space-y-2 border-t border-white/10 shrink-0">
+                    <button type="button" onclick="closePatchNotes(false)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white font-bold text-sm btn-press shadow-lg shadow-sky-950/40">
+                        Tamam
+                    </button>
+                    <button type="button" onclick="closePatchNotes(true)" class="w-full py-2.5 rounded-2xl ios-glass-light text-zinc-300 font-semibold text-xs btn-press">
+                        Bir daha gösterme
+                    </button>
+                    <p class="text-[10px] text-zinc-500 text-center font-medium pt-0.5">“Tamam” dersen notlar bir sonraki açılışta yine görünür. Notlara istediğin zaman <strong class="text-zinc-400">Nasıl Kullanılır?</strong> ekranından ulaşabilirsin.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             5.5 AÇILIŞ BİLGİLENDİRME KUTUSU
+             ========================================== -->
+        <div id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title" class="welcome-overlay fixed inset-0 z-[60] bg-black/70 backdrop-blur-md hidden items-center justify-center p-5">
+            <div class="welcome-card ios-glass w-full max-w-sm max-h-[88dvh] rounded-[28px] p-6 flex flex-col border border-white/15">
+
+                <div class="flex flex-col items-center text-center pb-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/40 to-violet-500/20 border border-indigo-300/30 flex items-center justify-center text-indigo-200 shadow-lg shadow-indigo-950/40">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 id="welcome-title" class="text-xl font-bold text-white tracking-tight mt-3.5">Hoş Geldin</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Başlamadan önce kısa bir not</p>
+                </div>
+
+                <div class="overflow-y-auto no-scrollbar space-y-2.5 text-xs leading-relaxed">
+                    <div class="welcome-row p-3.5 rounded-2xl ios-glass-light flex items-start gap-3">
+                        <div class="w-8 h-8 shrink-0 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+                            <i data-lucide="help-circle" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-[13px]">Tüm bilgiler tek yerde</p>
+                            <p class="text-zinc-400 mt-0.5">Uygulamayı nasıl kullanacağını, sağ üstteki <strong class="text-indigo-300">?</strong> simgesine dokunarak her an öğrenebilirsin.</p>
+                        </div>
+                    </div>
+
+                    <div class="welcome-row p-3.5 rounded-2xl ios-glass-light flex items-start gap-3">
+                        <div class="w-8 h-8 shrink-0 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-[13px]">12 hazır kelime</p>
+                            <p class="text-zinc-400 mt-0.5">Uygulama içinde hazır gelen 12 temel Rusça kelimeyle açılır. <strong class="text-emerald-300">Desteyi Aç</strong> diyerek hemen çalışmaya başlayabilirsin.</p>
+                        </div>
+                    </div>
+
+                    <div class="welcome-row p-3.5 rounded-2xl ios-glass-light flex items-start gap-3">
+                        <div class="w-8 h-8 shrink-0 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-[13px]">İstediğin zaman kaldır</p>
+                            <p class="text-zinc-400 mt-0.5">Bu kelimeleri <strong class="text-amber-300">Desteyi Gör</strong> ekranında, kartların yanındaki çöp kutusu simgesiyle dilediğin an silebilirsin.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 space-y-2">
+                    <button type="button" onclick="closeWelcomeModal(false)" class="w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm btn-press shadow-lg shadow-indigo-950/40">
+                        Tamam
+                    </button>
+                    <button type="button" onclick="closeWelcomeModal(true)" class="w-full py-2.5 rounded-2xl ios-glass-light text-zinc-300 font-semibold text-xs btn-press">
+                        Bir daha gösterme
+                    </button>
+                    <p class="text-[10px] text-zinc-500 text-center font-medium pt-0.5">“Tamam” dersen bu not bir sonraki açılışta yine görünür.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             6. HOW TO USE (NASIL KULLANILIR?) MODAL
+             ========================================== -->
+        <div id="help-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-5">
+            <div class="ios-glass w-full max-w-sm max-h-[85dvh] rounded-3xl p-6 flex flex-col justify-between border border-white/15">
+                
+                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+                            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Nasıl Kullanılır?</h3>
+                    </div>
+                    <button onclick="closeHelpModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="relative min-h-0 flex flex-col my-4">
+                <div id="help-scroll" class="help-scroll flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-4 pr-1 text-xs text-zinc-300 leading-relaxed">
+                    <div class="p-3.5 rounded-2xl ios-glass-light space-y-1">
+                        <p class="font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-400"></i>
+                            <span>1. Flashcard & Kaydırma Mekaniği</span>
+                        </p>
+                        <p class="text-zinc-400">
+                            <strong>Desteyi Aç</strong> butonuna bastığında kelimeler kart olarak karşına gelir. Karta dokunarak arka yüzünü çevirebilirsin. Kelimeyi bildiysen <strong>sağa kaydır</strong> (yeşil ışık), tekrar çalışmak istiyorsan <strong>sola kaydır</strong> (kehribar ışık).
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl ios-glass-light space-y-1">
+                        <p class="font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            <span>2. Çalışma Yönü Seçimi</span>
+                        </p>
+                        <p class="text-zinc-400">
+                            Ana ekrandaki <strong>Rusça / Türkçe / Karışık</strong> seçici ile kartların ön yüzünde hangi dilin geleceğini dilediğin an değiştirebilirsin.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl ios-glass-light space-y-1">
+                        <p class="font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sky-400"></i>
+                            <span>3. Sesli Telaffuz & Kiril Klavye</span>
+                        </p>
+                        <p class="text-zinc-400">
+                            Kartların üzerindeki hoparlör ikonuna dokunarak Rusça kelimenin doğru okunuşunu dinleyebilirsin. <strong>Kart Ekle</strong> ekranında ise telefonunda Rusça klavye olmasa bile <em>"Kiril Harfleri"</em> butonuna dokunarak kolayca yazabilirsin.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl ios-glass-light space-y-1">
+                        <p class="font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span>4. Yedekleme & iPhone Ana Ekran</span>
+                        </p>
+                        <p class="text-zinc-400">
+                            Eklediğin tüm kelimeler telefonunun kendi hafızasına kaydedilir. Sağ üstteki ayarlar ikonundan kelimelerini <strong>.json</strong> dosyası olarak yedekleyebilirsin. Safari'de <em>Paylaş &rarr; Ana Ekrana Ekle</em> diyerek tam ekran uygulama olarak kullanabilirsin.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl ios-glass-light space-y-1">
+                        <p class="font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="volume-x" class="w-3.5 h-3.5 text-rose-400"></i>
+                            <span>5. Ses Efektleri & Sessiz Mod</span>
+                        </p>
+                        <p class="text-zinc-400">
+                            Desteyi açarken ve kartları kaydırırken çok hafif, minimal ses efektleri çalar. <strong>Telefon sessiz moddayken (yan sessiz düğmesi açıkken) bu ses efektleri çalışmaz.</strong> Sesleri duymak için telefonunu sessiz moddan çıkarıp ses seviyesini açman yeterli.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl ios-glass-light space-y-1">
+                        <p class="font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 text-sky-400"></i>
+                            <span>6. Aralıklı Tekrar & Seviye Noktaları</span>
+                        </p>
+                        <p class="text-zinc-400">
+                            Her kelimenin yanındaki 5 minik nokta öğrenme seviyesini gösterir. Kartı sağa kaydırdıkça (<strong>Bildim</strong>) seviye artar ve kelime sana daha geç (1 gün, 3 gün, 1 hafta…) geri gelir; sola kaydırırsan (<strong>Tekrar Et</strong>) seviye sıfırlanır ve kelime yine bugün çalışılır. Ana ekrandaki <strong>Desteyi Aç</strong> sadece bugün çalışman gereken kartları getirir. Sıklığı ve tur başına kart sayısını sağ üstteki ayar simgesinden <strong>Tekrar Ayarları</strong>'ndan değiştirebilir, istediğin zaman tüm desteyi serbest çalışabilirsin.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl ios-glass-light space-y-1">
+                        <p class="font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="hand" class="w-3.5 h-3.5 text-violet-400"></i>
+                            <span>7. Dokunma Efekti</span>
+                        </p>
+                        <p class="text-zinc-400">
+                            Karta parmağını bastığında kart, bastığın noktaya doğru eğilir; parmağını kaldırınca yaylanarak yerine döner. Kartı kaydırırken de parmağını takip eder. İstersen sağ üstteki ayar simgesinden <strong>Dokunma Efekti</strong>'ni kapatabilirsin.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl ios-glass-light space-y-1">
+                        <p class="font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span>8. Günlük Seri</span>
+                        </p>
+                        <p class="text-zinc-400">
+                            Ana ekrandaki seri kartı haftanın günlerini (P S Ç P C C P) ve kaç gün üst üste çalıştığını gösterir. Bir günün sayılması için o gün en az <strong>5 kart</strong> cevaplaman yeterli (destede 5'ten az kart varsa kart sayısı kadar). Bugünün noktası kartlarla dolar, hedef tamamlanınca yanar. Bir gün atlarsan seri sıfırlanır. Seri verin yedeğe dahildir; yedeği yüklerken mevcut serinle birleştirilir.
+                        </p>
+                    </div>
+
+                    <button type="button" onclick="closeHelpModal(); setTimeout(function () { if (window.PatchNotes) window.PatchNotes.open(); }, 200);" class="w-full py-3 px-4 rounded-2xl ios-glass-light text-left flex items-center justify-between text-xs font-semibold text-white btn-press border border-sky-400/20">
+                        <span class="flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-300"></i>
+                            Yama Notlarını Gör
+                        </span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+                    </button>
+                </div>
+
+                <div id="help-scroll-hint" class="is-hidden" aria-hidden="true">
+                    <div class="ios-glass-light rounded-full pl-2.5 pr-3 py-1 flex items-center gap-1 text-[10px] font-semibold text-zinc-200 border border-white/15 shadow-lg shadow-black/40">
+                        <i data-lucide="chevron-down" class="hint-chevron w-3.5 h-3.5 text-indigo-300"></i>
+                        <span>Daha fazlası aşağıda</span>
+                    </div>
+                </div>
+                </div>
+
+                <div class="pt-3 border-t border-white/10 space-y-2.5 text-center">
+                    <button onclick="closeHelpModal()" class="w-full py-3 rounded-2xl bg-indigo-600 text-white font-bold text-xs btn-press">
+                        Anladım, Başlayalım
+                    </button>
+                    <p class="text-[9.5px] text-zinc-500 font-medium">
+                        Yiğit Mete Alkaya tarafından Gemini Argon ve CLAUDE Sonnet 5.5 modeli kullanılarak üretilmiştir.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Toast Notification -->
+        <div id="toast" class="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full ios-glass border border-emerald-400/30 text-xs font-semibold text-white shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-message">Kart eklendi</span>
+        </div>
+
+    </main>
+
+    <script>
+        /* ==========================================
+           STATE & STARTER VOCABULARY DATA
+           ========================================== */
+        const STORAGE_KEY = 'slovo_russian_cards_v1';
+        const MODE_KEY = 'slovo_study_mode_v1';
+        const SRS_SETTINGS_KEY = 'slovo_srs_settings_v1';
+
+        /* Aralıklı tekrar (SRS): 5 seviye. Seviye 0 = yeni / başa döndü.
+           'days[n-1]' = n. seviyeye çıkınca kelimenin kaç gün sonra tekrar geleceği. */
+        const SRS_MAX_LEVEL = 5;
+        const SRS_MASTERED_LEVEL = 4; // bu seviye ve üstü "Öğrenilen" sayılır
+        const SRS_PRESETS = {
+            frequent: { label: 'Sık',      days: [1, 2, 4, 9, 20],   hint: 'Daha sık tekrar, daha hızlı pekişme' },
+            balanced: { label: 'Dengeli',  days: [1, 3, 7, 16, 35],  hint: 'Önerilen denge' },
+            rare:     { label: 'Seyrek',   days: [2, 5, 12, 28, 60], hint: 'Daha seyrek tekrar, daha az yük' }
+        };
+        const SRS_CAPS = [10, 20, 30, 0]; // 0 = sınırsız
+        const SRS_LEVEL_COLORS = ['', '#fb7185', '#fbbf24', '#fde047', '#34d399', '#6ee7b7'];
+        let srsSettings = { preset: 'balanced', cap: 20 };
+
+        const STARTER_CARDS = [
+            { id: '1', ru: 'Привет', tr: 'Merhaba', note: 'Privyet', mastered: false },
+            { id: '2', ru: 'Спасибо', tr: 'Teşekkürler', note: 'Spasiba', mastered: false },
+            { id: '3', ru: 'Время', tr: 'Zaman', note: 'Vremya', mastered: false },
+            { id: '4', ru: 'Жизнь', tr: 'Hayat', note: 'Jizn', mastered: false },
+            { id: '5', ru: 'Друг', tr: 'Arkadaş', note: 'Drug', mastered: false },
+            { id: '6', ru: 'Город', tr: 'Şehir', note: 'Gorod', mastered: false },
+            { id: '7', ru: 'Вода', tr: 'Su', note: 'Vada', mastered: false },
+            { id: '8', ru: 'Книга', tr: 'Kitap', note: 'Kniga', mastered: false },
+            { id: '9', ru: 'Работа', tr: 'İş', note: 'Rabota', mastered: false },
+            { id: '10', ru: 'Дом', tr: 'Ev', note: 'Dom', mastered: false },
+            { id: '11', ru: 'Любовь', tr: 'Aşk / Sevgi', note: 'Lyubov', mastered: false },
+            { id: '12', ru: 'День', tr: 'Gün', note: 'Den', mastered: false }
+        ];
+
+        let cards = [];
+        let studyMode = 'ru-tr'; // 'ru-tr' | 'tr-ru' | 'random'
+        let listFilter = 'all';  // 'all' | 'learning' | 'mastered'
+        let sessionKind = 'due'; // 'due' (bugünkü kartlar) | 'practice' (serbest çalışma)
+        let sessionStats = { up: 0, reset: 0, goal: false };
+
+        // Active Study Session State
+        let studyQueue = [];
+        let missedQueue = [];
+        let currentIndex = 0;
+        let currentCardFrontIsRu = true;
+        let isCardFlipped = false;
+
+        // Russian TTS Voice Cache
+        let cachedRussianVoice = null;
+        let currentTtsAudio = null;
+
+        /* ==========================================
+           INITIALIZATION
+           ========================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            initRussianVoices();
+            initCyrillicKeyboard();
+            initSwipeGestures();
+            initFormEnterNavigation();
+            updateHomeUI();
+            if (window.lucide) lucide.createIcons();
+
+            // Uygulama ertesi gün tekrar açıldığında bugünkü kart sayısı güncellensin
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) updateHomeUI();
+            });
+        });
+
+        /* ==========================================
+           SRS ÇEKİRDEĞİ
+           ========================================== */
+        // Yerel saate göre "gün numarası" (gece yarısı değişir)
+        function todayDay() {
+            const d = new Date();
+            return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+        }
+
+        // Eski kayıtları / yedekleri yeni yapıya çevirir (geriye dönük uyumlu)
+        function normalizeCard(c) {
+            const card = Object.assign({}, c);
+            card.id = (card.id !== undefined && card.id !== null) ? String(card.id) : (Date.now().toString() + Math.floor(Math.random() * 1000));
+            card.ru = String(card.ru === undefined || card.ru === null ? '' : card.ru);
+            card.tr = String(card.tr === undefined || card.tr === null ? '' : card.tr);
+            card.note = card.note ? String(card.note) : '';
+            let lvl = Number.isFinite(card.level) ? Math.round(card.level) : (card.mastered ? 2 : 0);
+            lvl = Math.max(0, Math.min(SRS_MAX_LEVEL, lvl));
+            card.level = lvl;
+            card.due = Number.isFinite(card.due) ? Math.floor(card.due) : todayDay();
+            card.mastered = lvl >= SRS_MASTERED_LEVEL;
+            return card;
+        }
+
+        function srsIntervalDays(level) {
+            const days = (SRS_PRESETS[srsSettings.preset] || SRS_PRESETS.balanced).days;
+            return days[Math.max(1, Math.min(SRS_MAX_LEVEL, level)) - 1];
+        }
+
+        // Cevaba göre seviyeyi ve bir sonraki tekrar gününü günceller
+        function srsApplyAnswer(card, knewIt) {
+            const today = todayDay();
+            const before = card.level;
+            if (!knewIt) {
+                // Sola kaydır: başa dön, kelime bugün yine çalışılacak
+                card.level = 0;
+                card.due = today;
+                if (before > 0) sessionStats.reset++;
+            } else if (card.due <= today) {
+                // Sağa kaydır (zamanı gelmiş kart): seviye artar, tekrar süresi uzar
+                card.level = Math.min(SRS_MAX_LEVEL, before + 1);
+                card.due = today + srsIntervalDays(card.level);
+                if (card.level > before) sessionStats.up++;
+            }
+            // Zamanı gelmemiş kartta "Bildim": serbest çalışma, program değişmez
+            card.mastered = card.level >= SRS_MASTERED_LEVEL;
+        }
+
+        function getDueCards() {
+            const today = todayDay();
+            return cards.filter(c => c.due <= today);
+        }
+
+        function srsDueText(card) {
+            const diff = card.due - todayDay();
+            if (diff <= 0) return 'bugün';
+            if (diff === 1) return 'yarın';
+            return `${diff} gün sonra`;
+        }
+
+        function describeNextReview() {
+            const today = todayDay();
+            const dueNow = cards.filter(c => c.due <= today).length;
+            if (dueNow > 0) return `Bugün hâlâ ${dueNow} kart seni bekliyor.`;
+            const future = cards.filter(c => c.due > today);
+            if (future.length === 0) return '';
+            const next = Math.min(...future.map(c => c.due));
+            const n = future.filter(c => c.due === next).length;
+            const d = next - today;
+            return `Sıradaki tekrar: ${d === 1 ? 'yarın' : d + ' gün sonra'} (${n} kart).`;
+        }
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Seviye göstergesi: pil/sinyal gibi 5 minik nokta
+        function levelDotsHTML(level, px) {
+            const size = px || 5;
+            const color = SRS_LEVEL_COLORS[level] || 'transparent';
+            let html = `<span class="inline-flex items-center" style="gap:${Math.max(2, Math.round(size * 0.6))}px" aria-hidden="true">`;
+            for (let i = 1; i <= SRS_MAX_LEVEL; i++) {
+                const on = i <= level;
+                const glow = (on && level === SRS_MAX_LEVEL) ? `box-shadow:0 0 6px ${color}99;` : '';
+                html += `<span style="width:${size}px;height:${size}px;border-radius:9999px;background:${on ? color : 'rgba(255,255,255,0.14)'};${glow}"></span>`;
+            }
+            return html + '</span>';
+        }
+
+        function showCardLevelInfo(id) {
+            const c = cards.find(x => x.id === id);
+            if (!c) return;
+            const when = srsDueText(c);
+            showToast(c.level === 0 ? `Yeni kelime · ${when} çalışılacak` : `Seviye ${c.level}/${SRS_MAX_LEVEL} · ${when} tekrar`);
+        }
+
+        function loadSrsSettings() {
+            try {
+                const raw = localStorage.getItem(SRS_SETTINGS_KEY);
+                if (!raw) return;
+                const st = JSON.parse(raw);
+                if (st && SRS_PRESETS[st.preset]) srsSettings.preset = st.preset;
+                if (st && SRS_CAPS.indexOf(st.cap) !== -1) srsSettings.cap = st.cap;
+            } catch (e) {}
+        }
+
+        function saveSrsSettings() {
+            try { localStorage.setItem(SRS_SETTINGS_KEY, JSON.stringify(srsSettings)); } catch (e) {}
+        }
+
+        /* ==========================================
+           GÜNLÜK SERİ
+           ========================================== */
+        const STREAK_KEY = 'slovo_streak_v1';
+        const STREAK_LETTERS = ['P', 'S', 'Ç', 'P', 'C', 'C', 'P'];
+        const STREAK_DAYNAMES = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+        // counts: gün -> o gün cevaplanan kart sayısı | done: günün hedefi tamamlandı mı | best: en uzun seri
+        let streakData = { counts: {}, done: {}, best: 0 };
+        let streakPopPending = false;
+
+        function streakGoal() {
+            return Math.max(1, Math.min(5, cards.length));
+        }
+
+        function toDayInt(v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? Math.floor(n) : null;
+        }
+
+        // Dışarıdan gelen veriyi (hafıza / yedek) mevcut seriyle birleştirir
+        function applyStreakInput(inc) {
+            if (!inc || typeof inc !== 'object') return;
+            const maxDay = todayDay() + 1;
+            if (inc.counts && typeof inc.counts === 'object') {
+                Object.keys(inc.counts).forEach(k => {
+                    const d = toDayInt(k), n = toDayInt(inc.counts[k]);
+                    if (d !== null && n !== null && n > 0 && d > 10000 && d <= maxDay) {
+                        streakData.counts[d] = Math.max(streakData.counts[d] || 0, n);
+                    }
+                });
+            }
+            if (inc.done && typeof inc.done === 'object') {
+                Object.keys(inc.done).forEach(k => {
+                    const d = toDayInt(k);
+                    if (d !== null && inc.done[k] && d > 10000 && d <= maxDay) streakData.done[d] = 1;
+                });
+            }
+            const b = toDayInt(inc.best);
+            streakData.best = Math.max(streakData.best, b && b > 0 ? b : 0, longestStreakRun());
+        }
+
+        function longestStreakRun() {
+            const days = Object.keys(streakData.done).map(Number).sort((a, b) => a - b);
+            let best = 0, run = 0, prev = null;
+            days.forEach(d => {
+                run = (prev !== null && d === prev + 1) ? run + 1 : 1;
+                if (run > best) best = run;
+                prev = d;
+            });
+            return best;
+        }
+
+        function computeStreak() {
+            const today = todayDay();
+            let d = streakData.done[today] ? today : today - 1;
+            let n = 0;
+            while (streakData.done[d]) { n++; d--; }
+            return n;
+        }
+
+        function pruneStreak() {
+            const limit = todayDay() - 400;
+            ['counts', 'done'].forEach(key => {
+                Object.keys(streakData[key]).forEach(k => { if (Number(k) < limit) delete streakData[key][k]; });
+            });
+        }
+
+        function saveStreak() {
+            try {
+                pruneStreak();
+                localStorage.setItem(STREAK_KEY, JSON.stringify(streakData));
+            } catch (e) {}
+        }
+
+        function loadStreak() {
+            streakData = { counts: {}, done: {}, best: 0 };
+            try {
+                const raw = localStorage.getItem(STREAK_KEY);
+                if (raw) applyStreakInput(JSON.parse(raw));
+            } catch (e) {}
+        }
+
+        function streakExport() {
+            pruneStreak();
+            return {
+                counts: Object.assign({}, streakData.counts),
+                done: Object.assign({}, streakData.done),
+                best: Math.max(streakData.best, longestStreakRun())
+            };
+        }
+
+        // Her cevaplanan kart bugünün sayacını artırır; hedefe ulaşınca gün "yanar"
+        function streakRecordAnswer() {
+            const t = todayDay();
+            streakData.counts[t] = (streakData.counts[t] || 0) + 1;
+
+            let justCompleted = false;
+            if (!streakData.done[t] && streakData.counts[t] >= streakGoal()) {
+                streakData.done[t] = 1;
+                justCompleted = true;
+                streakData.best = Math.max(streakData.best, computeStreak());
+                streakPopPending = true;
+                sessionStats.goal = true;
+            }
+            saveStreak();
+            renderStreak();
+
+            if (justCompleted) {
+                const n = computeStreak();
+                showToast(n > 1 ? `Bugünün hedefi tamam · ${n} günlük seri 🔥` : 'Bugünün hedefi tamam · seri başladı 🔥');
+                setTimeout(() => { if (window.SwipeSound && window.SwipeSound.egg) window.SwipeSound.egg(4); }, 320);
+            }
+        }
+
+        function renderStreak() {
+            const wrap = document.getElementById('streak-week');
+            if (!wrap) return;
+            const today = todayDay();
+            const wd = (((today % 7) + 7) + 3) % 7;   // 1 Ocak 1970 Perşembe: Pazartesi=0
+            const start = today - wd;
+            const goal = streakGoal();
+            const todayCount = streakData.counts[today] || 0;
+
+            let html = '';
+            for (let i = 0; i < 7; i++) {
+                const d = start + i;
+                const isToday = d === today;
+                let state = 'future';
+                if (streakData.done[d]) state = 'done';
+                else if (isToday) state = 'today';
+                else if (d < today) state = 'missed';
+                const p = state === 'today' ? Math.min(100, Math.round(todayCount / goal * 100)) : 0;
+                const desc = STREAK_DAYNAMES[i] + (state === 'done' ? ' · çalışıldı' : (isToday ? ` · ${Math.min(todayCount, goal)}/${goal}` : ''));
+                html += `<div class="flex flex-col items-center gap-1.5" title="${desc}" aria-label="${desc}">
+                    <span class="text-[10px] font-semibold ${isToday ? 'text-white' : 'text-zinc-500'}">${STREAK_LETTERS[i]}</span>
+                    <span class="streak-slot"><span class="streak-dot ${state}${isToday && state === 'done' ? ' is-today' : ''}" style="--p:${p}"></span></span>
+                </div>`;
+            }
+            wrap.innerHTML = html;
+
+            streakData.best = Math.max(streakData.best, longestStreakRun());
+            const n = computeStreak();
+            const doneToday = !!streakData.done[today];
+            const card = document.getElementById('streak-card');
+            const label = document.getElementById('streak-label');
+            document.getElementById('streak-count').textContent = n;
+            if (card) {
+                card.classList.toggle('is-active', n > 0);
+                card.classList.toggle('is-pending', n > 0 && !doneToday);
+            }
+            if (label) {
+                if (n === 0) { label.textContent = doneToday ? 'seri başladı' : 'seriye başla'; label.className = 'text-[10px] font-semibold text-zinc-500 mt-1 whitespace-nowrap'; }
+                else if (doneToday) { label.textContent = 'günlük seri'; label.className = 'text-[10px] font-semibold text-amber-300/90 mt-1 whitespace-nowrap'; }
+                else { label.textContent = 'bugün devam et'; label.className = 'text-[10px] font-semibold text-amber-400 mt-1 whitespace-nowrap'; }
+            }
+
+            // Hedef tamamlandıysa, ana ekran görünür olunca bugünün noktası "pat" diye yansın
+            if (streakPopPending && document.body.dataset.screen === 'screen-home') {
+                streakPopPending = false;
+                setTimeout(() => {
+                    const dot = wrap.querySelector('.streak-dot.done.is-today');
+                    if (dot) { dot.classList.remove('pop'); void dot.offsetWidth; dot.classList.add('pop'); }
+                }, 350);
+            }
+        }
+
+        function showStreakInfo() {
+            const today = todayDay();
+            const goal = streakGoal();
+            const c = streakData.counts[today] || 0;
+            const best = Math.max(streakData.best, longestStreakRun());
+            const todayText = streakData.done[today] ? 'Bugünün hedefi tamam ✓' : `Bugün ${Math.min(c, goal)}/${goal} kart`;
+            showToast(`${todayText} · En uzun seri: ${best} gün`);
+        }
+
+        function loadData() {
+            loadSrsSettings();
+            loadStreak();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (Array.isArray(parsed)) {
+                    const needsSave = parsed.some(c => !Number.isFinite(c.level) || !Number.isFinite(c.due));
+                    cards = parsed.map(normalizeCard);
+                    if (needsSave) saveData();
+                } else {
+                    cards = STARTER_CARDS.map(normalizeCard);
+                    saveData();
+                }
+
+                const savedMode = localStorage.getItem(MODE_KEY);
+                if (savedMode) {
+                    setStudyMode(savedMode, false);
+                }
+            } catch (e) {
+                cards = STARTER_CARDS.map(normalizeCard);
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+                updateHomeUI();
+            } catch (e) {
+                showToast('Hafıza kaydedilemedi!');
+            }
+        }
+
+        /* ==========================================
+           NAVIGATION & HOME UI
+           ========================================== */
+        function navigateTo(screenId) {
+            if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
+                document.activeElement.blur();
+            }
+
+            document.querySelectorAll('.screen-view').forEach(el => {
+                el.classList.remove('active');
+            });
+            const target = document.getElementById(screenId);
+            if (target) target.classList.add('active');
+            document.body.dataset.screen = screenId;
+            if (window.Aurora) window.Aurora.screenChanged();
+
+            resetSwipeVisuals();
+
+            if (screenId === 'screen-home') {
+                updateHomeUI();
+            } else if (screenId === 'screen-list') {
+                renderDeckList();
+            }
+        }
+
+        function updateHomeUI() {
+            const total = cards.length;
+            const mastered = cards.filter(c => c.mastered).length;
+            const learning = total - mastered;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-mastered').textContent = mastered;
+            document.getElementById('stat-learning').textContent = learning;
+
+            const dueCount = getDueCards().length;
+            document.getElementById('home-deck-badge').textContent =
+                total === 0 ? 'Deste Boş' : (dueCount > 0 ? `Bugün ${dueCount} Kart` : 'Bugün Tamam ✓');
+            const heroSub = document.getElementById('home-hero-sub');
+            if (heroSub) {
+                heroSub.textContent = (total > 0 && dueCount === 0)
+                    ? 'Bugünlük bitti · dokun, serbest çalış'
+                    : 'Flashcard ile kelime pratiğine başla';
+            }
+            document.getElementById('list-count-pill').textContent = `${total} kelime`;
+            renderStreak();
+        }
+
+        function setStudyMode(mode, persist = true) {
+            studyMode = mode;
+            if (persist) localStorage.setItem(MODE_KEY, mode);
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.className = 'mode-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all duration-200 text-zinc-400 hover:text-white';
+            });
+
+            const activeBtn = document.getElementById(`mode-btn-${mode}`);
+            if (activeBtn) {
+                activeBtn.className = 'mode-btn py-2.5 px-3 rounded-xl text-xs font-semibold transition-all duration-200 bg-white/15 text-white shadow-sm';
+            }
+
+            const helper = document.getElementById('mode-helper-text');
+            if (mode === 'ru-tr') helper.textContent = 'Rusça gör, Türkçe tahmin et';
+            else if (mode === 'tr-ru') helper.textContent = 'Türkçe gör, Rusça tahmin et';
+            else helper.textContent = 'Her kartta rastgele yön gelir';
+        }
+
+        /* ==========================================
+           STUDY SESSION & FLASHCARD ENGINE
+           ========================================== */
+        function startStudySession() {
+            if (cards.length === 0) {
+                showToast('Önce desteye birkaç kelime ekleyin');
+                navigateTo('screen-add');
+                return;
+            }
+
+            const due = getDueCards().sort((a, b) => (a.due - b.due) || (a.level - b.level));
+            if (due.length === 0) {
+                // Bugünlük kart yok: serbest çalışma (program değişmez, sadece pekiştirme)
+                showToast('Bugünlük bitti · serbest çalışma');
+                beginSession(shuffleArray([...cards]), 'practice');
+                return;
+            }
+            const picked = srsSettings.cap > 0 ? due.slice(0, srsSettings.cap) : due;
+            beginSession(shuffleArray(picked), 'due');
+        }
+
+        function startPracticeSession() {
+            if (cards.length === 0) {
+                showToast('Önce desteye birkaç kelime ekleyin');
+                navigateTo('screen-add');
+                return;
+            }
+            beginSession(shuffleArray([...cards]), 'practice');
+        }
+
+        function beginSession(queue, kind) {
+            sessionKind = kind;
+            sessionStats = { up: 0, reset: 0, goal: false };
+            studyQueue = queue;
+            missedQueue = [];
+            currentIndex = 0;
+
+            showStudyStage(true);
+            navigateTo('screen-study');
+            renderCurrentStudyCard();
+            if (window.DeckOpenFx) window.DeckOpenFx.play();
+        }
+
+        function startRetrySession() {
+            if (missedQueue.length === 0) return;
+            studyQueue = [...missedQueue];
+            missedQueue = [];
+            currentIndex = 0;
+            sessionStats = { up: 0, reset: 0, goal: false };
+
+            showStudyStage(true);
+            renderCurrentStudyCard();
+        }
+
+        function shuffleCurrentSession() {
+            if (studyQueue.length <= 1) return;
+            for (let i = studyQueue.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [studyQueue[i], studyQueue[j]] = [studyQueue[j], studyQueue[i]];
+            }
+            currentIndex = 0;
+            showStudyStage(true);
+            renderCurrentStudyCard();
+            showToast('Deste karıştırıldı 🎲');
+        }
+
+        function showStudyStage(isStudying) {
+            const stage = document.getElementById('study-card-stage');
+            const controls = document.getElementById('study-controls-footer');
+            const complete = document.getElementById('study-complete-state');
+
+            if (isStudying) {
+                stage.classList.remove('hidden');
+                controls.classList.remove('hidden');
+                complete.classList.add('hidden');
+            } else {
+                stage.classList.add('hidden');
+                controls.classList.add('hidden');
+                complete.classList.remove('hidden');
+            }
+        }
+
+        function renderCurrentStudyCard() {
+            if (window.FingerTilt) window.FingerTilt.reset();
+            const inner = document.getElementById('flashcard-inner');
+            isCardFlipped = false;
+            inner.classList.remove('is-flipped');
+            resetSwipeVisuals();
+
+            const total = studyQueue.length;
+            if (currentIndex >= total) {
+                finishStudySession();
+                return;
+            }
+
+            const card = studyQueue[currentIndex];
+
+            document.getElementById('study-progress-text').textContent = `${currentIndex + 1} / ${total}`;
+            const pct = ((currentIndex + 1) / total) * 100;
+            document.getElementById('study-progress-bar').style.width = `${pct}%`;
+
+            const lvlRow = document.getElementById('study-level-row');
+            if (lvlRow) {
+                lvlRow.innerHTML = levelDotsHTML(card.level, 6) +
+                    `<span class="text-[10px] font-medium text-zinc-500">${card.level === 0 ? 'Yeni' : 'Seviye ' + card.level}${sessionKind === 'practice' ? ' · serbest' : ''}</span>`;
+            }
+
+            const stackShadow = document.getElementById('stack-shadow-card');
+            stackShadow.style.opacity = (currentIndex + 1 < total) ? '1' : '0';
+
+            if (studyMode === 'ru-tr') currentCardFrontIsRu = true;
+            else if (studyMode === 'tr-ru') currentCardFrontIsRu = false;
+            else currentCardFrontIsRu = Math.random() < 0.5;
+
+            const frontLang = document.getElementById('card-front-lang');
+            const frontWord = document.getElementById('card-front-word');
+            const frontHint = document.getElementById('card-front-hint');
+            const frontTts = document.getElementById('card-front-tts');
+
+            const backLang = document.getElementById('card-back-lang');
+            const backSub = document.getElementById('card-back-subword');
+            const backWord = document.getElementById('card-back-word');
+            const backNote = document.getElementById('card-back-note');
+
+            if (currentCardFrontIsRu) {
+                frontLang.textContent = '🇷🇺 RUSÇA';
+                frontWord.textContent = card.ru;
+                frontHint.textContent = card.note ? `[ ${card.note} ]` : '';
+                frontTts.classList.remove('hidden');
+
+                backLang.textContent = '🇹🇷 TÜRKÇE';
+                backSub.textContent = card.ru;
+                backWord.textContent = card.tr;
+                backNote.textContent = card.note ? `Okunuş: ${card.note}` : '';
+            } else {
+                frontLang.textContent = '🇹🇷 TÜRKÇE';
+                frontWord.textContent = card.tr;
+                frontHint.textContent = '';
+                frontTts.classList.add('hidden');
+
+                backLang.textContent = '🇷🇺 RUSÇA';
+                backSub.textContent = card.tr;
+                backWord.textContent = card.ru;
+                backNote.textContent = card.note ? `Okunuş: [ ${card.note} ]` : '';
+            }
+        }
+
+        function flipCard(e) {
+            if (e && e.target.closest('button')) return;
+            const inner = document.getElementById('flashcard-inner');
+            isCardFlipped = !isCardFlipped;
+            inner.classList.toggle('is-flipped', isCardFlipped);
+
+            const flipPulse = document.getElementById('ambient-flip-pulse');
+            if (flipPulse) {
+                flipPulse.style.opacity = '1';
+                clearTimeout(window._flipPulseTimer);
+                window._flipPulseTimer = setTimeout(() => {
+                    flipPulse.style.opacity = '0';
+                }, 420);
+            }
+
+            document.querySelectorAll('.flip-sheen').forEach(sheen => {
+                sheen.classList.remove('animate-sheen');
+                void sheen.offsetWidth;
+                sheen.classList.add('animate-sheen');
+            });
+        }
+
+        function resetSwipeVisuals() {
+            const rightGlow = document.getElementById('ambient-swipe-right');
+            const leftGlow = document.getElementById('ambient-swipe-left');
+            if (rightGlow) rightGlow.style.opacity = '0';
+            if (leftGlow) leftGlow.style.opacity = '0';
+
+            document.querySelectorAll('.swipe-scrim-overlay').forEach(scrim => {
+                scrim.style.opacity = '0';
+                scrim.style.backdropFilter = 'blur(0px)';
+                scrim.style.webkitBackdropFilter = 'blur(0px)';
+            });
+        }
+
+        function handleCardAnswer(knewIt) {
+            if (currentIndex >= studyQueue.length) return;
+            if (window.SwipeSound) window.SwipeSound.play(knewIt);
+            const currentCard = studyQueue[currentIndex];
+            const cardEl = document.getElementById('draggable-card');
+
+            const activeGlow = document.getElementById(knewIt ? 'ambient-swipe-right' : 'ambient-swipe-left');
+            if (activeGlow) {
+                activeGlow.style.opacity = '0.85';
+                setTimeout(() => { activeGlow.style.opacity = '0'; }, 320);
+            }
+
+            streakRecordAnswer();
+            const target = cards.find(c => c.id === currentCard.id);
+            if (target) {
+                srsApplyAnswer(target, knewIt);
+                saveData();
+            }
+
+            if (!knewIt) {
+                missedQueue.push(currentCard);
+            }
+
+            const direction = knewIt ? 1 : -1;
+            cardEl.style.transition = 'transform 0.26s ease-out, opacity 0.26s ease-out';
+            cardEl.style.transform = `translateX(${direction * 140}px) rotate(${direction * 12}deg)`;
+            cardEl.style.opacity = '0';
+
+            setTimeout(() => {
+                currentIndex++;
+                cardEl.style.transition = 'none';
+                cardEl.style.transform = 'translateX(0) rotate(0)';
+                renderCurrentStudyCard();
+                requestAnimationFrame(() => {
+                    cardEl.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
+                    cardEl.style.opacity = '1';
+                });
+            }, 240);
+        }
+
+        function finishStudySession() {
+            showStudyStage(false);
+            const total = studyQueue.length;
+            const missed = missedQueue.length;
+            const correct = total - missed;
+            const accuracy = total > 0 ? Math.round((correct / total) * 100) : 100;
+
+            document.getElementById('session-accuracy').textContent = `%${accuracy}`;
+            document.getElementById('session-retry-count').textContent = missed;
+
+            const parts = [];
+            if (sessionStats.up > 0) parts.push(`${sessionStats.up} kelime seviye atladı`);
+            if (sessionStats.reset > 0) parts.push(`${sessionStats.reset} kelime başa döndü`);
+            let headline = parts.length ? parts.join(' · ') + '.' : 'Bu turdaki tüm kelimeleri tamamladın.';
+            if (sessionStats.goal) headline += ` Bugünün hedefi tamam · ${computeStreak()} günlük seri.`;
+            const summaryEl = document.getElementById('session-summary-text');
+            if (summaryEl) summaryEl.textContent = `${headline} ${describeNextReview()}`.trim();
+
+            const restartBtn = document.getElementById('btn-restart-session');
+            if (restartBtn) {
+                const dueNow = getDueCards().length;
+                restartBtn.textContent = dueNow > 0
+                    ? `Kalan ${srsSettings.cap > 0 ? Math.min(dueNow, srsSettings.cap) : dueNow} Kartı Çalış`
+                    : 'Serbest Çalış (Tüm Deste)';
+            }
+
+            const retryBtn = document.getElementById('btn-retry-missed');
+            if (missed > 0) {
+                retryBtn.classList.remove('hidden');
+                retryBtn.textContent = `Tekrar Bekleyen ${missed} Kartı Çalış`;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+        }
+
+        /* ==========================================
+           TOUCH & MOUSE SWIPE PHYSICS ON CARD
+           ========================================== */
+        function initSwipeGestures() {
+            const cardEl = document.getElementById('draggable-card');
+            const badgeRight = document.getElementById('swipe-badge-right');
+            const badgeLeft = document.getElementById('swipe-badge-left');
+            const rightGlow = document.getElementById('ambient-swipe-right');
+            const leftGlow = document.getElementById('ambient-swipe-left');
+
+            let startX = 0;
+            let currentX = 0;
+            let isDragging = false;
+
+            const updateScrimBlur = (progress, isRight) => {
+                const blurPx = (progress * 10).toFixed(1);
+                const tint = isRight 
+                    ? `rgba(6, 48, 36, ${(progress * 0.55).toFixed(2)})` 
+                    : `rgba(56, 32, 10, ${(progress * 0.55).toFixed(2)})`;
+                document.querySelectorAll('.swipe-scrim-overlay').forEach(scrim => {
+                    scrim.style.transition = 'none';
+                    scrim.style.opacity = progress > 0.05 ? '1' : '0';
+                    scrim.style.background = tint;
+                    scrim.style.backdropFilter = `blur(${blurPx}px)`;
+                    scrim.style.webkitBackdropFilter = `blur(${blurPx}px)`;
+                });
+            };
+
+            const onStart = (clientX) => {
+                startX = clientX;
+                currentX = 0;
+                isDragging = true;
+                cardEl.style.transition = 'none';
+                if (rightGlow) rightGlow.style.transition = 'none';
+                if (leftGlow) leftGlow.style.transition = 'none';
+            };
+
+            const onMove = (clientX) => {
+                if (!isDragging) return;
+                currentX = clientX - startX;
+                const rotate = currentX * 0.05;
+                cardEl.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+
+                const distance = Math.abs(currentX);
+                const progress = Math.min(distance / 110, 1);
+
+                if (currentX > 20) {
+                    const badgeAlpha = Math.min((currentX - 20) / 65, 1);
+                    badgeRight.style.opacity = badgeAlpha;
+                    badgeLeft.style.opacity = '0';
+                    if (rightGlow) rightGlow.style.opacity = (progress * 0.95).toFixed(2);
+                    if (leftGlow) leftGlow.style.opacity = '0';
+                    updateScrimBlur(badgeAlpha, true);
+                } else if (currentX < -20) {
+                    const badgeAlpha = Math.min((Math.abs(currentX) - 20) / 65, 1);
+                    badgeLeft.style.opacity = badgeAlpha;
+                    badgeRight.style.opacity = '0';
+                    if (leftGlow) leftGlow.style.opacity = (progress * 0.95).toFixed(2);
+                    if (rightGlow) rightGlow.style.opacity = '0';
+                    updateScrimBlur(badgeAlpha, false);
+                } else {
+                    badgeRight.style.opacity = '0';
+                    badgeLeft.style.opacity = '0';
+                    if (rightGlow) rightGlow.style.opacity = '0';
+                    if (leftGlow) leftGlow.style.opacity = '0';
+                    updateScrimBlur(0, true);
+                }
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                badgeRight.style.opacity = '0';
+                badgeLeft.style.opacity = '0';
+
+                if (rightGlow) rightGlow.style.transition = 'opacity 0.3s ease';
+                if (leftGlow) leftGlow.style.transition = 'opacity 0.3s ease';
+
+                if (currentX > 95) {
+                    handleCardAnswer(true);
+                } else if (currentX < -95) {
+                    handleCardAnswer(false);
+                } else {
+                    cardEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+                    cardEl.style.transform = 'translateX(0) rotate(0)';
+                    resetSwipeVisuals();
+                }
+            };
+
+            cardEl.addEventListener('touchstart', e => onStart(e.touches[0].clientX), { passive: true });
+            cardEl.addEventListener('touchmove', e => onMove(e.touches[0].clientX), { passive: true });
+            cardEl.addEventListener('touchend', onEnd);
+
+            cardEl.addEventListener('mousedown', e => onStart(e.clientX));
+            window.addEventListener('mousemove', e => onMove(e.clientX));
+            window.addEventListener('mouseup', onEnd);
+        }
+
+        /* ==========================================
+           AUTHENTIC RUSSIAN TEXT-TO-SPEECH (TTS)
+           ========================================== */
+        function initRussianVoices() {
+            if (!('speechSynthesis' in window)) return;
+
+            const pickRussianVoice = () => {
+                const voices = window.speechSynthesis.getVoices() || [];
+                if (!voices.length) return;
+
+                // 1. Öncelik: iOS/macOS Milena veya Yuri ya da Google/Samsung yüksek kaliteli Rusça sesleri
+                const preferredNames = ['milena', 'yuri', 'katya', 'google русский', 'russian', 'русский'];
+                const ruVoices = voices.filter(v => 
+                    (v.lang && v.lang.toLowerCase().startsWith('ru')) ||
+                    preferredNames.some(name => v.name && v.name.toLowerCase().includes(name))
+                );
+
+                if (ruVoices.length > 0) {
+                    const premium = ruVoices.find(v => preferredNames.some(n => v.name.toLowerCase().includes(n)));
+                    cachedRussianVoice = premium || ruVoices[0];
+                }
+            };
+
+            pickRussianVoice();
+            if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+                window.speechSynthesis.onvoiceschanged = pickRussianVoice;
+            }
+        }
+
+        function playCloudRussianAudio(text) {
+            try {
+                if (currentTtsAudio) {
+                    currentTtsAudio.pause();
+                    currentTtsAudio = null;
+                }
+                const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=ru&client=tw-ob`;
+                const audio = new Audio(url);
+                audio.playbackRate = 0.95;
+                currentTtsAudio = audio;
+                audio.play().catch(() => {
+                    showToast('Ses çalınamadı, cihazınızın sesini kontrol edin');
+                });
+            } catch (e) {
+                showToast('Sesli okuma başlatılamadı');
+            }
+        }
+
+        function speakRussianWord(text) {
+            if (!text) return;
+
+            if ('speechSynthesis' in window) {
+                // Henüz ses listesi yüklenmediyse tekrar kontrol et
+                if (!cachedRussianVoice) {
+                    const voices = window.speechSynthesis.getVoices() || [];
+                    const ruVoices = voices.filter(v => 
+                        (v.lang && v.lang.toLowerCase().startsWith('ru')) ||
+                        (v.name && /milena|yuri|katya|russian|русский/i.test(v.name))
+                    );
+                    if (ruVoices.length > 0) {
+                        cachedRussianVoice = ruVoices[0];
+                    }
+                }
+
+                // Cihazda gerçek bir Rusça ses motoru varsa onu kullan (İngilizce sesle okumasını engeller)
+                if (cachedRussianVoice) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.voice = cachedRussianVoice;
+                    utter.lang = cachedRussianVoice.lang || 'ru-RU';
+                    utter.rate = 0.9;
+                    utter.onerror = () => playCloudRussianAudio(text);
+                    window.speechSynthesis.speak(utter);
+                    return;
+                }
+            }
+
+            // Cihazda Rusça ses paketi kurulu değilse İngilizce telaffuz etmemesi için doğrudan Rusça ses akışını çal
+            playCloudRussianAudio(text);
+        }
+
+        function speakCurrentRussian(e) {
+            if (e) e.stopPropagation();
+            if (currentIndex < studyQueue.length) {
+                speakRussianWord(studyQueue[currentIndex].ru);
+            }
+        }
+
+        /* ==========================================
+           ADD CARD & VIRTUAL CYRILLIC HELPER
+           ========================================== */
+        function initCyrillicKeyboard() {
+            const letters = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'.split('');
+            const container = document.getElementById('cyrillic-keys');
+            container.innerHTML = letters.map(l => `
+                <button type="button" onclick="insertCyrillic('${l}')"
+                    class="py-1.5 rounded-lg bg-white/8 hover:bg-white/20 text-white font-medium text-sm active:scale-90 transition">
+                    ${l}
+                </button>
+            `).join('');
+        }
+
+        function initFormEnterNavigation() {
+            const ruInput = document.getElementById('input-ru');
+            const trInput = document.getElementById('input-tr');
+            const noteInput = document.getElementById('input-note');
+
+            if (ruInput && trInput) {
+                ruInput.addEventListener('keydown', e => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        trInput.focus();
+                    }
+                });
+            }
+            if (trInput && noteInput) {
+                trInput.addEventListener('keydown', e => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        noteInput.focus();
+                    }
+                });
+            }
+            if (noteInput) {
+                noteInput.addEventListener('keydown', e => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        saveNewCard();
+                    }
+                });
+            }
+        }
+
+        function toggleCyrillicBar() {
+            const bar = document.getElementById('cyrillic-helper');
+            bar.classList.toggle('hidden');
+        }
+
+        function insertCyrillic(char) {
+            const input = document.getElementById('input-ru');
+            const toInsert = input.value.length === 0 ? char.toUpperCase() : char;
+            input.value += toInsert;
+        }
+
+        function backspaceRussianInput() {
+            const input = document.getElementById('input-ru');
+            input.value = input.value.slice(0, -1);
+        }
+
+        function saveNewCard() {
+            const ruInput = document.getElementById('input-ru');
+            const trInput = document.getElementById('input-tr');
+            const noteInput = document.getElementById('input-note');
+
+            const ru = ruInput.value.trim();
+            const tr = trInput.value.trim();
+            const note = noteInput.value.trim();
+
+            if (!ru || !tr) {
+                showToast('Lütfen Rusça ve Türkçe alanlarını doldurun');
+                return;
+            }
+
+            const newCard = {
+                id: Date.now().toString(),
+                ru,
+                tr,
+                note,
+                mastered: false,
+                level: 0,
+                due: todayDay()
+            };
+
+            cards.unshift(newCard);
+            saveData();
+
+            ruInput.value = '';
+            trInput.value = '';
+            noteInput.value = '';
+
+            showToast('Kart desteye eklendi ✓');
+        }
+
+        /* ==========================================
+           VIEW DECK LIST & DELETE
+           ========================================== */
+        function setListFilter(filter) {
+            listFilter = filter;
+            ['all', 'learning', 'mastered'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === filter) {
+                    btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition';
+                } else {
+                    btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold ios-glass-light text-zinc-400 transition';
+                }
+            });
+            renderDeckList();
+        }
+
+        function renderDeckList() {
+            const container = document.getElementById('deck-list-container');
+            const query = (document.getElementById('search-input').value || '').toLowerCase().trim();
+
+            const filtered = cards.filter(card => {
+                const matchesSearch = card.ru.toLowerCase().includes(query) ||
+                                      card.tr.toLowerCase().includes(query) ||
+                                      (card.note && card.note.toLowerCase().includes(query));
+                if (!matchesSearch) return false;
+                if (listFilter === 'learning') return !card.mastered;
+                if (listFilter === 'mastered') return card.mastered;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="ios-glass rounded-3xl p-8 text-center my-6">
+                        <p class="text-sm text-zinc-400 font-medium">Bu görünümde kelime bulunamadı.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(card => `
+                <div class="ios-glass rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button onclick="speakRussianWord('${card.ru.replace(/'/g, "\\'")}')"
+                            class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-400/20 flex items-center justify-center text-indigo-300 shrink-0 active:scale-90 transition">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        </button>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <p class="text-base font-bold text-white truncate">${escapeHTML(card.ru)}</p>
+                                <button type="button" onclick="showCardLevelInfo('${card.id}')" class="shrink-0 p-1.5 -m-1.5" title="Seviye ${card.level}/${SRS_MAX_LEVEL}" aria-label="Öğrenme seviyesi ${card.level} / ${SRS_MAX_LEVEL}">${levelDotsHTML(card.level, 5)}</button>
+                            </div>
+                            <p class="text-xs text-zinc-400 truncate">${escapeHTML(card.tr)} ${card.note ? `<span class="text-zinc-500">• ${escapeHTML(card.note)}</span>` : ''}</p>
+                        </div>
+                    </div>
+                    <button onclick="deleteCard('${card.id}')" class="w-9 h-9 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 active:scale-90 transition" title="Sil">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function deleteCard(id) {
+            cards = cards.filter(c => c.id !== id);
+            saveData();
+            renderDeckList();
+            showToast('Kelime silindi');
+        }
+
+        /* ==========================================
+           BACKUP / RESTORE MODAL & HELPERS
+           ========================================== */
+        function openBackupModal() {
+            const modal = document.getElementById('backup-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBackupModal() {
+            const modal = document.getElementById('backup-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ==========================================
+           TEKRAR AYARLARI PANELİ
+           ========================================== */
+        const SEG_BASE = 'py-2.5 px-2 rounded-xl text-xs font-semibold transition-all duration-200 ';
+        const SEG_ON = 'bg-white/15 text-white shadow-sm';
+        const SEG_OFF = 'text-zinc-400 hover:text-white';
+
+        function renderSrsSettings() {
+            Object.keys(SRS_PRESETS).forEach(k => {
+                const b = document.getElementById(`srs-preset-${k}`);
+                if (b) b.className = SEG_BASE + (k === srsSettings.preset ? SEG_ON : SEG_OFF);
+            });
+            SRS_CAPS.forEach(n => {
+                const b = document.getElementById(`srs-cap-${n}`);
+                if (b) b.className = SEG_BASE + (n === srsSettings.cap ? SEG_ON : SEG_OFF);
+            });
+
+            const preset = SRS_PRESETS[srsSettings.preset];
+            const hint = document.getElementById('srs-preset-hint');
+            if (hint) hint.textContent = preset.hint;
+
+            const sched = document.getElementById('srs-schedule');
+            if (sched) {
+                sched.innerHTML = preset.days.map((d, i) => `
+                    <div class="flex flex-col items-center gap-1.5">
+                        ${levelDotsHTML(i + 1, 4)}
+                        <span class="text-[10px] font-semibold text-zinc-300">${d} gün</span>
+                    </div>`).join('');
+            }
+        }
+
+        function setSrsPreset(key) {
+            if (!SRS_PRESETS[key]) return;
+            srsSettings.preset = key;
+            saveSrsSettings();
+            renderSrsSettings();
+        }
+
+        function setSrsCap(n) {
+            if (SRS_CAPS.indexOf(n) === -1) return;
+            srsSettings.cap = n;
+            saveSrsSettings();
+            renderSrsSettings();
+        }
+
+        function openSrsModal() {
+            closeBackupModal();
+            renderSrsSettings();
+            const modal = document.getElementById('srs-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSrsModal() {
+            const modal = document.getElementById('srs-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function practiceFromSettings() {
+            closeSrsModal();
+            startPracticeSession();
+        }
+
+        function openHelpModal() {
+            const modal = document.getElementById('help-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.HelpScrollHint) window.HelpScrollHint.onOpen();
+        }
+
+        function closeHelpModal() {
+            const modal = document.getElementById('help-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function exportDeckJSON() {
+            // Yedek: kelimeler + günlük seri verisi
+            const payload = {
+                app: 'slovo',
+                format: 2,
+                exportedAt: new Date().toISOString(),
+                cards: cards,
+                streak: streakExport()
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const anchor = document.createElement('a');
+            anchor.setAttribute("href", dataStr);
+            anchor.setAttribute("download", `slovo_yedek_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(anchor);
+            anchor.click();
+            anchor.remove();
+            showToast('Yedek dosyası indirildi');
+        }
+
+        function importDeckJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    let list = null;
+                    let streakIn = null;
+                    if (Array.isArray(parsed)) {            // eski yedek biçimi (sadece kelimeler)
+                        list = parsed;
+                    } else if (parsed && Array.isArray(parsed.cards)) {  // yeni biçim (kelimeler + seri)
+                        list = parsed.cards;
+                        streakIn = parsed.streak || null;
+                    }
+                    if (!list) { showToast('Geçersiz yedek dosyası'); return; }
+
+                    cards = list.filter(c => c && typeof c === 'object').map(normalizeCard);
+                    if (streakIn) {
+                        applyStreakInput(streakIn);   // mevcut seriyle birleştir, hiçbir günü silmez
+                        saveStreak();
+                    }
+                    saveData();
+                    closeBackupModal();
+                    showToast(`${cards.length} kelime${streakIn ? ' ve seri verisi' : ''} başarıyla yüklendi ✓`);
+                } catch (err) {
+                    showToast('Geçersiz yedek dosyası');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function resetMasteryProgress() {
+            const today = todayDay();
+            cards.forEach(c => { c.mastered = false; c.level = 0; c.due = today; });
+            saveData();
+            closeBackupModal();
+            showToast('Tüm ilerleme sıfırlandı');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-3');
+            }, 2200);
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+    </script>
+
+
+    <!-- Слово easter egg paneli -->
+    <div id="slovo-egg" class="slovo-egg fixed z-[55] ios-glass rounded-2xl p-4 border border-white/15" role="status" aria-live="polite" style="top:90px; left:16px; width:min(320px, calc(100vw - 32px));">
+        <div class="flex items-baseline gap-2.5">
+            <span class="brand-wordmark" style="font-size:2rem; cursor:default;">Слово</span>
+            <span class="text-[11px] text-zinc-400 font-medium">slóvo · Rusça</span>
+        </div>
+        <p class="text-sm font-bold text-white mt-2">Söz, kelime.</p>
+        <p id="slovo-egg-fact" class="text-xs text-zinc-300 leading-relaxed mt-1.5" style="min-height:4.2em;"></p>
+        <div class="flex items-center justify-between mt-3">
+            <div id="slovo-dots" class="flex items-center gap-1.5"></div>
+            <span class="text-[10px] text-zinc-500 font-medium">Dokun: sıradaki bilgi</span>
+        </div>
+    </div>
+
+    <!-- Açılış bilgilendirme kutusu -->
+    <script>
+        (function () {
+            const WELCOME_KEY = 'slovo_welcome_hidden_v1';
+            const modal = document.getElementById('welcome-modal');
+            if (!modal) return;
+
+            function isHidden() {
+                try { return localStorage.getItem(WELCOME_KEY) === '1'; } catch (e) { return false; }
+            }
+
+            function open() {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                // display değiştikten sonra bir kare bekle ki geçiş animasyonu çalışsın
+                requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('is-open')));
+            }
+
+            window.closeWelcomeModal = function (dontShowAgain) {
+                if (dontShowAgain) {
+                    try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
+                    if (typeof showToast === 'function') showToast('Bu bilgilendirme bir daha gösterilmeyecek');
+                }
+                modal.classList.remove('is-open');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    // Karşılama kapandıktan sonra yama notları açılır
+                    if (window.PatchNotes) window.PatchNotes.maybeOpen(150);
+                }, 450);
+            };
+
+            if (!isHidden()) {
+                setTimeout(open, 500);
+            } else {
+                // Karşılama kutusu kalıcı olarak gizlendiyse yama notları doğrudan açılır
+                setTimeout(() => { if (window.PatchNotes) window.PatchNotes.maybeOpen(0); }, 600);
+            }
+        })();
+    </script>
+
+    <!-- Ses efektleri: sentezlenmiş, dosyasız, gecikmesiz (Web Audio) -->
+    <script>
+        (function () {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) { window.SwipeSound = { play() {}, open() {}, egg() {} }; return; }
+
+            let ctx = null;
+            let noise = null;
+
+            function ensure() {
+                if (ctx) return ctx;
+                try { ctx = new AC({ latencyHint: 'interactive' }); }
+                catch (e) { try { ctx = new AC(); } catch (e2) { ctx = null; return null; } }
+                // Önceden hazırlanmış beyaz gürültü: ses çalarken hesaplama yapılmaz
+                const len = Math.floor(ctx.sampleRate * 0.5);
+                noise = ctx.createBuffer(1, len, ctx.sampleRate);
+                const d = noise.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+                return ctx;
+            }
+
+            // iOS / Android: ses motoru ilk dokunuşta (kullanıcı hareketi) uyandırılmalı
+            function unlock() {
+                const c = ensure();
+                if (!c) return;
+                if (c.state !== 'running') c.resume().catch(() => {});
+                try {
+                    const b = c.createBuffer(1, 1, 22050);
+                    const s = c.createBufferSource();
+                    s.buffer = b; s.connect(c.destination); s.start(0);
+                } catch (e) {}
+            }
+            ['touchstart', 'touchend', 'pointerdown', 'mousedown', 'click', 'keydown'].forEach(ev =>
+                document.addEventListener(ev, unlock, { capture: true, passive: true })
+            );
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+            });
+
+            // Motor henüz uyanmadıysa uyanınca çal (zaman akışı doğru kalsın); uyanıksa anında çal
+            function withCtx(fn) {
+                const c = ensure();
+                if (!c || !noise) return;
+                if (c.state === 'running') { fn(c); return; }
+                c.resume().then(() => fn(c)).catch(() => {});
+            }
+
+            // Yardımcılar
+            function noiseBurst(c, t, dur, type, f0, f1, q, peak, attack) {
+                const src = c.createBufferSource();
+                src.buffer = noise;
+                const flt = c.createBiquadFilter();
+                flt.type = type;
+                flt.Q.value = q;
+                flt.frequency.setValueAtTime(f0, t);
+                if (f1 !== f0) flt.frequency.exponentialRampToValueAtTime(f1, t + dur);
+                const g = c.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(peak, t + attack);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                src.connect(flt); flt.connect(g); g.connect(c.destination);
+                src.start(t, Math.random() * Math.max(0, 0.5 - dur - 0.03)); // gürültü tamponunun dışına taşma
+                src.stop(t + dur + 0.02);
+            }
+
+            function tone(c, t, f0, f1, dur, peak, attack) {
+                const osc = c.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f0, t);
+                if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.85);
+                const g = c.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(peak, t + attack);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                osc.connect(g); g.connect(c.destination);
+                osc.start(t);
+                osc.stop(t + dur + 0.02);
+            }
+
+            // Kart kaydırma: çok kısa, çok kısık "fiss". Sağa yukarı, sola aşağı süzülür.
+            function play(knewIt) {
+                withCtx(c => {
+                    const t = c.currentTime + 0.005;
+                    noiseBurst(c, t, 0.17, 'bandpass', knewIt ? 1300 : 2200, knewIt ? 3400 : 750, 0.9, 0.05, 0.02);
+                    tone(c, t, knewIt ? 620 : 420, knewIt ? 880 : 320, 0.15, 0.016, 0.015);
+                });
+            }
+
+            // Deste açılışı: hızlı kart karıştırma "frrt" + havadar yükseliş + yumuşak çan
+            function open() {
+                withCtx(c => {
+                    const t = c.currentTime + 0.005;
+                    for (let i = 0; i < 6; i++) {
+                        noiseBurst(c, t + i * 0.028, 0.024, 'bandpass', 3800 + i * 120, 3800 + i * 120, 1.2, 0.03 * (1 - i * 0.09), 0.004);
+                    }
+                    noiseBurst(c, t + 0.06, 0.42, 'bandpass', 500, 2600, 0.8, 0.035, 0.16);
+                    tone(c, t + 0.2, 784, 784, 0.55, 0.010, 0.025);
+                    tone(c, t + 0.24, 1175, 1175, 0.5, 0.007, 0.025);
+                });
+            }
+
+            // Слово easter egg: yumuşak, cam gibi üç notalık çan (her dokunuşta melodi değişir)
+            const PENTA = [587.33, 659.25, 739.99, 880.0, 987.77, 1174.66]; // D majör pentatonik
+            const MELODIES = [[0, 2, 3], [1, 3, 4], [2, 3, 5], [0, 3, 4], [2, 4, 5]];
+            function bell(c, t, f) {
+                tone(c, t, f, f, 1.1, 0.022, 0.008);
+                tone(c, t, f * 2, f * 2, 0.7, 0.008, 0.008);
+                tone(c, t, f * 2.76, f * 2.76, 0.3, 0.003, 0.005);
+            }
+            function egg(step) {
+                withCtx(c => {
+                    const t = c.currentTime + 0.005;
+                    MELODIES[(step || 0) % MELODIES.length].forEach((n, i) => bell(c, t + i * 0.11, PENTA[n]));
+                });
+            }
+
+            window.SwipeSound = { play, open, egg };
+        })();
+    </script>
+
+    <!-- Desteyi açma efekti: kart "dağıtılır", ışık dalgası yayılır -->
+    <script>
+        (function () {
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+            window.DeckOpenFx = {
+                play() {
+                    if (window.SwipeSound) window.SwipeSound.open();
+                    if (reduce) return;
+                    if (window.Aurora && window.Aurora.burst) window.Aurora.burst();
+
+                    // Üstteki kart aşağıdan süzülerek yerine oturur
+                    try {
+                        const card = document.getElementById('draggable-card');
+                        if (card && card.animate) {
+                            card.animate([
+                                { transform: 'translateY(54px) scale(0.9) rotate(-2.5deg)', opacity: 0 },
+                                { transform: 'translateY(-4px) scale(1.01) rotate(0deg)', opacity: 1, offset: 0.7 },
+                                { transform: 'translateY(0) scale(1) rotate(0deg)', opacity: 1 }
+                            ], { duration: 700, delay: 60, easing: ease, fill: 'backwards' });
+                        }
+                        // Arkadaki kart destesi sonradan açılır
+                        const shadow = document.getElementById('stack-shadow-card');
+                        if (shadow && shadow.animate) {
+                            shadow.animate([
+                                { transform: 'translateY(0px) scale(0.86)', opacity: 0 },
+                                { transform: 'translateY(16px) scale(0.95)' }
+                            ], { duration: 800, delay: 180, easing: ease, fill: 'backwards' });
+                        }
+                    } catch (e) {}
+
+                    // Arka planda kısa bir ışık dalgası
+                    const glow = document.getElementById('ambient-flip-pulse');
+                    if (glow) {
+                        glow.style.opacity = '0.95';
+                        setTimeout(() => { glow.style.opacity = '0'; }, 420);
+                    }
+                }
+            };
+        })();
+    </script>
+
+
+    <!-- Yardım ekranı kaydırma göstergesi -->
+    <script>
+        (function () {
+            const sc = document.getElementById('help-scroll');
+            const hint = document.getElementById('help-scroll-hint');
+            if (!sc || !hint) return;
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let touched = false;
+            let timers = [];
+
+            function update() {
+                const scrollable = sc.scrollHeight - sc.clientHeight > 8;
+                const more = sc.scrollHeight - sc.clientHeight - sc.scrollTop > 10;
+                sc.classList.toggle('has-more', scrollable && more);
+                hint.classList.toggle('is-hidden', !(scrollable && more));
+            }
+            function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+            sc.addEventListener('scroll', update, { passive: true });
+            ['touchstart', 'wheel', 'pointerdown'].forEach(ev =>
+                sc.addEventListener(ev, () => { touched = true; clearTimers(); }, { passive: true })
+            );
+            window.addEventListener('resize', update);
+
+            window.HelpScrollHint = {
+                onOpen() {
+                    touched = false;
+                    clearTimers();
+                    sc.scrollTop = 0;
+                    requestAnimationFrame(() => {
+                        update();
+                        if (reduce || sc.scrollHeight - sc.clientHeight <= 60) return;
+                        // Açılınca küçük bir "göz atma" hareketi: biraz aşağı iner, geri döner
+                        timers.push(setTimeout(() => {
+                            if (!touched) { try { sc.scrollTo({ top: 46, behavior: 'smooth' }); } catch (e) { sc.scrollTop = 46; } }
+                        }, 750));
+                        timers.push(setTimeout(() => {
+                            if (!touched && sc.scrollTop < 120) { try { sc.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { sc.scrollTop = 0; } }
+                        }, 1550));
+                    });
+                }
+            };
+        })();
+    </script>
+
+    <!-- Слово easter egg -->
+    <script>
+        (function () {
+            const logo = document.getElementById('brand-logo');
+            const panel = document.getElementById('slovo-egg');
+            const factEl = document.getElementById('slovo-egg-fact');
+            const dotsEl = document.getElementById('slovo-dots');
+            if (!logo || !panel || !factEl || !dotsEl) return;
+
+            const facts = [
+                'Rusça «слово» kelime, söz demektir. Bu uygulamanın adı da bu: her kart bir kelime.',
+                'Eski Kiril alfabesinde «С» harfinin adı da «слово» idi. Yani alfabenin harfleri bile kelimelerle anılırdı.',
+                '«В начале было Слово» — «Başlangıçta Söz vardı.» Yuhanna İncili Rusça’da bu cümleyle açılır.',
+                '«Слово о полку Игореве» (İgor’un Seferi Destanı), 12. yüzyıldan kalma Eski Rus edebiyatının en ünlü eseridir. Adı da aynı kelimeyle başlar.',
+                'Bir teoriye göre «славяне» (Slavlar) adı da bu kökten gelir: «sözü anlayanlar». Anlamayanlara ise «немцы» (dilsizler) denirmiş.'
+            ];
+
+            facts.forEach(() => {
+                const d = document.createElement('span');
+                d.className = 'slovo-dot';
+                dotsEl.appendChild(d);
+            });
+
+            let idx = -1, open = false, hideTimer = null;
+
+            function place() {
+                const r = logo.getBoundingClientRect();
+                const w = Math.min(320, window.innerWidth - 32);
+                const left = Math.max(16, Math.min(r.left - 4, window.innerWidth - w - 16));
+                panel.style.left = left + 'px';
+                panel.style.top = (r.bottom + 12) + 'px';
+            }
+
+            function render() {
+                factEl.textContent = facts[idx];
+                Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('on', i === idx));
+                try {
+                    factEl.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+                        { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+                } catch (e) {}
+            }
+
+            function hide() {
+                open = false;
+                panel.classList.remove('is-open');
+                clearTimeout(hideTimer);
+            }
+
+            function next() {
+                idx = open ? (idx + 1) % facts.length : 0;
+                place();
+                render();
+                open = true;
+                panel.classList.add('is-open');
+
+                logo.classList.remove('is-pop');
+                void logo.offsetWidth;
+                logo.classList.add('is-pop');
+
+                if (window.SwipeSound && window.SwipeSound.egg) window.SwipeSound.egg(idx);
+
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(hide, 8000);
+            }
+
+            logo.addEventListener('click', next);
+            logo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+            panel.addEventListener('click', next);
+
+            // Panelin ve logonun dışına dokununca kapat
+            document.addEventListener('pointerdown', e => {
+                if (!open) return;
+                if (panel.contains(e.target) || logo.contains(e.target)) return;
+                hide();
+            }, true);
+            window.addEventListener('resize', () => { if (open) place(); });
+        })();
+    </script>
+
+
+    <!-- Yama notları -->
+    <script>
+        (function () {
+            const VERSION = '2.0';
+            const KEY = 'slovo_patchnotes_hidden_v' + VERSION;
+            const modal = document.getElementById('patch-modal');
+            const sc = document.getElementById('patch-scroll');
+            const hint = document.getElementById('patch-scroll-hint');
+            if (!modal || !sc || !hint) { window.PatchNotes = { maybeOpen() {}, open() {} }; return; }
+
+            function isHidden() {
+                try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+            }
+
+            function update() {
+                const scrollable = sc.scrollHeight - sc.clientHeight > 8;
+                const more = sc.scrollHeight - sc.clientHeight - sc.scrollTop > 10;
+                sc.classList.toggle('has-more', scrollable && more);
+                hint.classList.toggle('is-hidden', !(scrollable && more));
+            }
+            sc.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+
+            function open() {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                sc.scrollTop = 0;
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    modal.classList.add('is-open');
+                    update();
+                }));
+            }
+
+            window.closePatchNotes = function (dontShowAgain) {
+                if (dontShowAgain) {
+                    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+                    if (typeof showToast === 'function') showToast('Yama notları gizlendi · Nasıl Kullanılır? ekranından açabilirsin');
+                }
+                modal.classList.remove('is-open');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 450);
+            };
+
+            window.PatchNotes = {
+                // Gizlenmediyse açar (karşılama kutusu kapandıktan sonra çağrılır)
+                maybeOpen(delay) {
+                    if (isHidden()) return;
+                    setTimeout(open, delay || 0);
+                },
+                // Yardım ekranından elle açma (gizlenmiş olsa da açılır)
+                open
+            };
+        })();
+    </script>
+
+
+    <!-- Dokunma efekti: karta dokununca kart parmağına doğru eğilir (izin gerektirmez) -->
+    <script>
+        (function () {
+            const KEY = 'slovo_finger_tilt_v1';
+            const MAX_DEG = 17;          // en fazla eğilme açısı
+            const PRESS_SCALE = 0.972;   // basılınca kart hafifçe içeri gider
+            const K = 0.16;              // yay sertliği
+            const D = 0.74;              // sönümleme (küçüldükçe daha az yaylanır)
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            let enabled = true;
+            try { enabled = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
+
+            const card = document.getElementById('draggable-card');
+            const inner = document.getElementById('flashcard-inner');
+            if (!card || !inner) {
+                window.FingerTilt = { reset() {} };
+                window.toggleFingerTilt = function () {};
+                return;
+            }
+
+            let pressed = false;
+            let tx = 0, ty = 0;                 // hedef (-1..1): parmağın kart merkezine göre konumu
+            let x = 0, y = 0, p = 0;            // şimdiki değerler
+            let vx = 0, vy = 0, vp = 0;         // hızlar (yay simülasyonu)
+            let raf = 0;
+
+            const clamp = v => Math.max(-1, Math.min(1, v));
+
+            function renderSwitch() {
+                const sw = document.getElementById('finger-tilt-switch');
+                if (!sw) return;
+                sw.classList.toggle('is-on', enabled);
+                sw.setAttribute('aria-checked', enabled ? 'true' : 'false');
+            }
+
+            function clearStyles() {
+                inner.style.rotate = '';
+                inner.style.scale = '';
+            }
+
+            function apply() {
+                // Basılan taraf kartın içine doğru gider (parmağın bastığı nokta çöker)
+                const rx = -y * MAX_DEG;
+                const ry = x * MAX_DEG;
+                const ang = Math.hypot(rx, ry);
+                inner.style.rotate = ang < 0.02 ? 'none' : (rx.toFixed(3) + ' ' + ry.toFixed(3) + ' 0 ' + ang.toFixed(2) + 'deg');
+                const sc = 1 - (1 - PRESS_SCALE) * p;
+                inner.style.scale = Math.abs(1 - sc) < 0.0005 ? 'none' : sc.toFixed(4);
+            }
+
+            function frame() {
+                raf = 0;
+                const on = enabled && pressed;
+                const gx = on ? tx : 0;
+                const gy = on ? ty : 0;
+                const gp = on ? 1 : 0;
+
+                vx = (vx + (gx - x) * K) * D; x += vx;
+                vy = (vy + (gy - y) * K) * D; y += vy;
+                vp = (vp + (gp - p) * K) * D; p += vp;
+
+                const settled = !on &&
+                    Math.abs(x) < 0.002 && Math.abs(y) < 0.002 && Math.abs(p) < 0.002 &&
+                    Math.abs(vx) < 0.002 && Math.abs(vy) < 0.002 && Math.abs(vp) < 0.002;
+                if (settled) {
+                    x = y = p = vx = vy = vp = 0;
+                    clearStyles();
+                    return;
+                }
+                apply();
+                raf = requestAnimationFrame(frame);
+            }
+            function ensure() { if (!raf) raf = requestAnimationFrame(frame); }
+
+            function updateTarget(e) {
+                const r = card.getBoundingClientRect();
+                if (!r.width || !r.height) return;
+                tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2));
+                ty = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2));
+            }
+
+            card.addEventListener('pointerdown', e => {
+                if (!enabled || reduce) return;
+                if (e.target.closest && e.target.closest('button')) return; // sesli dinle düğmesine basarken eğilme
+                pressed = true;
+                updateTarget(e);
+                ensure();
+            }, { passive: true });
+
+            window.addEventListener('pointermove', e => {
+                if (!pressed) return;
+                updateTarget(e);
+                ensure();
+            }, { passive: true });
+
+            const release = () => {
+                if (!pressed) return;
+                pressed = false;
+                ensure(); // yaylanarak yerine döner
+            };
+            window.addEventListener('pointerup', release, true);
+            window.addEventListener('pointercancel', release, true);
+            document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
+
+            // Yeni kart gösterilirken / ekran değişirken anında düz konuma al
+            function reset() {
+                pressed = false;
+                tx = ty = x = y = p = vx = vy = vp = 0;
+                if (raf) { cancelAnimationFrame(raf); raf = 0; }
+                clearStyles();
+            }
+
+            window.toggleFingerTilt = function () {
+                enabled = !enabled;
+                try { localStorage.setItem(KEY, enabled ? 'on' : 'off'); } catch (e) {}
+                renderSwitch();
+                if (!enabled) { pressed = false; ensure(); }
+                if (typeof showToast === 'function') showToast(enabled ? 'Dokunma efekti açık' : 'Dokunma efekti kapalı');
+            };
+
+            window.FingerTilt = { reset };
+            renderSwitch();
+        })();
+    </script>
+
+
+    <!-- iPhone ana ekran uygulaması: alt kenardaki boşluğu ölç, arka planı ekranın en altına uzat -->
+    <script>
+        (function () {
+            const root = document.documentElement;
+
+            function update() {
+                let extra = 0;
+                try {
+                    const standalone = window.navigator.standalone === true ||
+                        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+                    // Sadece ana ekran uygulamasında ve dikey konumda ölç
+                    if (standalone && window.innerHeight > window.innerWidth) {
+                        const diff = Math.round(window.screen.height - window.innerHeight);
+                        if (diff > 0 && diff <= 120) extra = diff;
+                    }
+                } catch (e) {}
+                root.style.setProperty('--vh-extra', extra + 'px');
+            }
+
+            update();
+            window.addEventListener('resize', update);
+            window.addEventListener('pageshow', update);
+            window.addEventListener('orientationchange', () => setTimeout(update, 300));
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+            // Açılışta iOS yüksekliği geç oturtabiliyor: birkaç kez yeniden ölç
+            setTimeout(update, 300);
+            setTimeout(update, 1200);
+        })();
+    </script>
+
+    <!-- Canlı arka plan: ekrandaki her dokunuşa ışıkların tepki vermesi -->
+    <script>
+        (function () {
+            const noop = () => {};
+            const bg = document.querySelector('.aurora-bg');
+            if (!bg || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                window.Aurora = { screenChanged: noop, burst: noop };
+                return;
+            }
+
+            const stage = bg.querySelector('.aurora-stage');
+            const blobs = Array.from(bg.querySelectorAll('.aurora-blob'));
+            const reach = [0.40, 0.30, 0.35, 0.26]; // her ışık farklı kapılır (derinlik hissi)
+            const BIAS_REST = 0.35;                 // mod tuşuna basınca ışıkların orada kalan payı
+
+            let centers = [];
+            let stageHalf = { w: 0, h: 0 };
+            let releaseTimer = null;
+            let bias = null;      // {x, y, strength} -> son seçilen mod tuşu
+            let pressed = false;
+            let rafId = 0;
+            let px = 0, py = 0;
+
+            function measure() {
+                stageHalf = { w: stage.offsetWidth / 2, h: stage.offsetHeight / 2 };
+                centers = blobs.map(b => ({
+                    x: b.offsetLeft + b.offsetWidth / 2 - stageHalf.w,
+                    y: b.offsetTop + b.offsetHeight / 2 - stageHalf.h
+                }));
+            }
+
+            // Yavaş salınım 'rotate' özelliğiyle yapıldığı için açıya ayrıca eklenir
+            function withSway(o) {
+                const r = getComputedStyle(stage).rotate;
+                if (!r || r === 'none') return o;
+                const deg = parseFloat(r.trim().split(/\s+/).pop());
+                if (isNaN(deg)) return o;
+                const a = Math.atan2(o.sin, o.cos) + deg * Math.PI / 180;
+                return { s: o.s, cos: Math.cos(a), sin: Math.sin(a) };
+            }
+
+            function stageTransform() {
+                const t = getComputedStyle(stage).transform;
+                const m = t && t.match(/matrix\(([^)]+)\)/);
+                if (!m) return withSway({ s: 1, cos: 1, sin: 0 });
+                const v = m[1].split(',').map(parseFloat);
+                const s = Math.hypot(v[0], v[1]) || 1;
+                return withSway({ s, cos: v[0] / s, sin: v[1] / s });
+            }
+
+            function pullTo(x, y, strength) {
+                const { s, cos, sin } = stageTransform();
+                const cx = window.innerWidth / 2;
+                const cy = window.innerHeight / 2;
+                const lim = Math.max(window.innerWidth, window.innerHeight) * 0.45;
+
+                blobs.forEach((blob, i) => {
+                    const c = centers[i];
+                    if (!c) return;
+                    // Işığın ekrandaki (hareketsiz) konumu
+                    const nx = cx + s * (cos * c.x - sin * c.y);
+                    const ny = cy + s * (sin * c.x + cos * c.y);
+                    let dx = (x - nx) * reach[i] * strength;
+                    let dy = (y - ny) * reach[i] * strength;
+                    const len = Math.hypot(dx, dy);
+                    if (len > lim) { dx *= lim / len; dy *= lim / len; }
+                    // Ekran vektörünü dönen katmanın yerel eksenine çevir
+                    const lx = (cos * dx + sin * dy) / s;
+                    const ly = (-sin * dx + cos * dy) / s;
+                    blob.style.translate = lx.toFixed(1) + 'px ' + ly.toFixed(1) + 'px';
+                    blob.style.scale = (1 + 0.1 * strength * (1 - i * 0.12)).toFixed(3);
+                });
+            }
+
+            function rest() {
+                bg.classList.add('is-releasing');
+                if (bias && document.body.dataset.screen === 'screen-home') {
+                    pullTo(bias.x, bias.y, bias.strength * BIAS_REST);
+                } else {
+                    blobs.forEach(b => { b.style.translate = '0px 0px'; b.style.scale = '1'; });
+                }
+            }
+
+            function scheduleRest(delay) {
+                clearTimeout(releaseTimer);
+                releaseTimer = setTimeout(rest, delay);
+            }
+
+            function pull(x, y, strength) {
+                clearTimeout(releaseTimer);
+                bg.classList.remove('is-releasing');
+                pullTo(x, y, strength);
+            }
+
+            document.addEventListener('pointerdown', e => {
+                // Sadece doğrudan yazı kutusuna dokunulduğunda iOS klavye odağını korumak için frame後に çalıştır
+                if (e.target && e.target.closest && e.target.closest('input, textarea')) {
+                    const tx = e.clientX, ty = e.clientY;
+                    setTimeout(() => {
+                        pull(tx, ty, 0.85);
+                        scheduleRest(700);
+                    }, 60);
+                    return;
+                }
+                pressed = true;
+                px = e.clientX; py = e.clientY;
+                const modeBtn = e.target.closest && e.target.closest('.mode-btn');
+                if (modeBtn) {
+                    // Rusça / Türkçe / Karışık: ışıklar doğrudan o tuşa akar ve orada kalır
+                    const r = modeBtn.getBoundingClientRect();
+                    bias = { x: r.left + r.width / 2, y: r.top + r.height / 2, strength: 1.6 };
+                    pull(bias.x, bias.y, bias.strength);
+                } else {
+                    pull(px, py, 1);
+                }
+            }, true);
+
+            document.addEventListener('pointermove', e => {
+                if (!pressed) return;
+                px = e.clientX; py = e.clientY;
+                if (rafId) return;
+                rafId = requestAnimationFrame(() => {
+                    rafId = 0;
+                    if (pressed) pull(px, py, 1);
+                });
+            }, true);
+
+            const release = () => {
+                if (!pressed) return;
+                pressed = false;
+                scheduleRest(bias && document.body.dataset.screen === 'screen-home' ? 1400 : 600);
+            };
+            document.addEventListener('pointerup', release, true);
+            document.addEventListener('pointercancel', release, true);
+
+            // Klavyeyle yazarken ışıklar yazılan alana doğru hafifçe akar
+            document.addEventListener('input', e => {
+                const t = e.target;
+                if (!t || !t.getBoundingClientRect) return;
+                const r = t.getBoundingClientRect();
+                pull(r.left + r.width / 2, r.top + r.height / 2, 0.7);
+                scheduleRest(700);
+            }, true);
+
+            window.addEventListener('resize', measure);
+            window.addEventListener('orientationchange', () => setTimeout(measure, 250));
+            measure();
+
+            window.Aurora = {
+                screenChanged() {
+                    if (document.body.dataset.screen !== 'screen-home') bias = null;
+                },
+                // Desteyi açarken: ışıklar ekranın ortasına doğru şişip yayılır, sonra yerine süzülür
+                burst() {
+                    pull(window.innerWidth / 2, window.innerHeight * 0.42, 1.6);
+                    scheduleRest(1000);
+                }
+            };
+        })();
+    </script>
+</body>
+</html>

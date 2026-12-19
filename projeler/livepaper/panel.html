@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>livepaper</title>
+  <link rel="icon" sizes="16x16" href="icons/lp-16-v3.png">
+  <link rel="icon" sizes="32x32" href="icons/lp-32-v3.png">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="mast">
+    <h1>livepaper<span class="dot">.</span></h1>
+    <p class="mono meta">
+      <span>kişisel hareketli web wallpaper aracı</span>
+      <span id="stamp"></span>
+    </p>
+  </header>
+
+  <main class="cols">
+    <!-- 01 + 02 -->
+    <section class="col a">
+      <h2 class="mono"><b>01</b> kaynak</h2>
+
+      <div id="drop" class="drop empty" tabindex="0" role="button" aria-label="Arka plan dosyası seç">
+        <div class="preview" id="preview"></div>
+        <span class="live">canlı önizleme</span>
+        <div class="drop-empty">
+          <p class="big">Bir video ya da GIF bırak</p>
+          <p class="mono small">ya da <button id="pick" class="txt" type="button">dosya seç</button></p>
+          <p class="mono tiny muted">mp4 / webm / gif / png / jpg / webp</p>
+        </div>
+        <div class="drop-over"><p class="big">Bırak.</p></div>
+        <div class="busy" id="busy"><p class="mono" id="busyText">işleniyor…</p><span class="bar"></span></div>
+        <i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i>
+        <input id="file" type="file" hidden
+               accept="video/mp4,video/webm,video/quicktime,.mp4,.m4v,.webm,.mov,image/gif,image/png,image/jpeg,image/webp,image/avif">
+      </div>
+
+      <div class="info mono" id="info" hidden>
+        <dl>
+          <dt>dosya</dt><dd id="metaName"></dd>
+          <dt>bilgi</dt><dd id="metaInfo"></dd>
+          <dt>renk</dt><dd><span class="swatches" id="swatches" hidden><i id="swBg"></i><i id="swAcc"></i></span></dd>
+        </dl>
+        <p id="warn" class="warn" hidden></p>
+        <div class="acts">
+          <button id="change" class="txt" type="button">değiştir</button>
+          <button id="remove" class="txt danger" type="button">kaldır</button>
+        </div>
+      </div>
+
+      <h2 class="mono sub"><b>02</b> görüntü</h2>
+      <div class="rows mono">
+        <div class="row">
+          <label for="dim">karartma</label>
+          <div class="range-wrap">
+            <input id="dim" type="range" min="0" max="80" step="5">
+            <output id="dimOut">20%</output>
+          </div>
+        </div>
+        <div class="row">
+          <span>yerleşim</span>
+          <div class="seg" data-key="fit">
+            <button type="button" data-v="cover">doldur</button>
+            <button type="button" data-v="contain">sığdır</button>
+          </div>
+        </div>
+        <div class="row">
+          <span>odak</span>
+          <div class="seg" data-key="pos">
+            <button type="button" data-v="top">üst</button>
+            <button type="button" data-v="center">orta</button>
+            <button type="button" data-v="bottom">alt</button>
+          </div>
+        </div>
+        <div class="row">
+          <span>hız</span>
+          <div class="seg" data-key="speed" data-num>
+            <button type="button" data-v="0.5">0.5</button>
+            <button type="button" data-v="0.75">0.75</button>
+            <button type="button" data-v="1">1</button>
+            <button type="button" data-v="1.25">1.25</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="col b">
+      <h2 class="mono"><b>03</b> tema</h2>
+      <div class="seg themes" data-key="theme">
+        <button type="button" data-v="default"><span class="n mono">01</span><span class="t">Varsayılan</span><span class="tp tp-default"><i class="l"></i><i class="b"></i><i class="d"></i></span></button>
+        <button type="button" data-v="pixel"><span class="n mono">02</span><span class="t">8-Bit</span><span class="tp tp-pixel"><i>18:31</i></span></button>
+        <button type="button" data-v="art"><span class="n mono">03</span><span class="t">Sanatsal</span><span class="tp tp-art"><i>18:31</i></span></button>
+        <button type="button" data-v="minimal"><span class="n mono">04</span><span class="t">Sade</span><span class="tp tp-minimal"><i>18:31</i></span></button>
+        <button type="button" data-v="dark"><span class="n mono">05</span><span class="t">Koyu</span><span class="tp tp-dark"><i>18<b>:</b>31</i></span></button>
+        <button type="button" data-v="epic"><span class="n mono">06</span><span class="t">Efsane</span><span class="tp tp-epic"><i>Akşam</i></span></button>
+        <button type="button" data-v="eerie"><span class="n mono">07</span><span class="t">Ürperti</span><span class="tp tp-eerie"><i>18:31</i></span></button>
+      </div>
+      <p id="themeNote" class="note"></p>
+    </section>
+
+    <!-- 04 -->
+    <section class="col c">
+      <h2 class="mono"><b>04</b> davranış</h2>
+      <div class="toggles mono">
+        <button class="sw" type="button" role="switch" data-key="adaptive"><span>renk uyumu</span></button>
+        <button class="sw" type="button" role="switch" data-key="shortcuts"><span>kısayollar</span></button>
+        <button class="sw" type="button" role="switch" data-key="search"><span>arama kutusu</span></button>
+        <button class="sw" type="button" role="switch" data-key="links"><span>gmail · görseller</span></button>
+        <button class="sw" type="button" role="switch" data-key="clock"><span>saat</span></button>
+        <button class="sw" type="button" role="switch" data-key="date"><span>tarih</span></button>
+        <button class="sw" type="button" role="switch" data-key="vignette"><span>kenar gölgesi</span></button>
+        <button class="sw" type="button" role="switch" data-key="scanlines"><span>crt çizgileri</span></button>
+        <button class="sw" type="button" role="switch" data-key="resume"><span>kaldığı yerden devam</span></button>
+        <button class="sw" type="button" role="switch" data-key="batteryPause"><span>pildeyken duraklat</span></button>
+      </div>
+      <p class="note mono tiny">saat ve tarih varsayılan temada görünmez. gmail · görseller yalnızca varsayılan temada.</p>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span id="toast" role="status">hazır.</span>
+    <div class="foot-r">
+    <button id="tabColor" class="go alt" type="button" title="Chrome'un tema ayarlarını açar; arka planın rengini panoya kopyalar">sekme çubuğu rengi <span aria-hidden="true">↗</span></button>
+    <button id="openTab" class="go" type="button">yeni sekmede gör <span aria-hidden="true">→</span></button>
+    </div>
+  </footer>
+
+  <script src="shared/store.js"></script>
+  <script src="shared/media.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

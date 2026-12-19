@@ -1,0 +1,4300 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="kagit">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="batırım" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#F4F1EA" id="meta-theme-color" />
+  <title>batırım — İki Kişilik Amiral Battı</title>
+
+  <!-- Inline SVG Favicon & Silent iOS PWA Icon / Manifest -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23F4F1EA'/%3E%3Crect x='36' y='36' width='30' height='30' rx='6' fill='%23141413' fill-opacity='0.14'/%3E%3Crect x='75' y='36' width='30' height='30' rx='6' fill='%23141413' fill-opacity='0.14'/%3E%3Crect x='114' y='36' width='30' height='30' rx='6' fill='%231B49D4'/%3E%3Ccircle cx='129' cy='51' r='6' fill='%23F4F1EA'/%3E%3Crect x='36' y='75' width='108' height='30' rx='6' fill='%23E03A26'/%3E%3Crect x='36' y='114' width='30' height='30' rx='6' fill='%23141413' fill-opacity='0.14'/%3E%3Crect x='75' y='114' width='30' height='30' rx='6' fill='%23141413' fill-opacity='0.14'/%3E%3Crect x='114' y='114' width='30' height='30' rx='6' fill='%23141413' fill-opacity='0.14'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" id="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" id="app-manifest" />
+
+  <!-- Google Fonts: Space Grotesk + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & 3 RADICAL THEMES (KAĞIT, KLEIN, OBSİDYEN)
+       ========================================================================== */
+    :root {
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Theme 1: KAĞIT (Default Editorial Paper) */
+      --bg: #F4F1EA;
+      --surface: #ECE8DE;
+      --card: #FAF8F3;
+      --ink: #141413;
+      --muted: #827E74;
+      --hairline: #D6D1C6;
+      --grid-line: rgba(20, 20, 19, 0.13);
+      --grid-thick: #141413;
+      --sight-bg: rgba(20, 20, 19, 0.045);
+
+      --p1: #E03A26;
+      --p1-wash: rgba(224, 58, 38, 0.12);
+      --p1-turn-bg: rgba(224, 58, 38, 0.085);
+      --p1-glow: rgba(224, 58, 38, 0.34);
+      --p1-ink: #FFFFFF;
+
+      --p2: #1B49D4;
+      --p2-wash: rgba(27, 73, 212, 0.12);
+      --p2-turn-bg: rgba(27, 73, 212, 0.085);
+      --p2-glow: rgba(27, 73, 212, 0.34);
+      --p2-ink: #FFFFFF;
+
+      --danger: #D90429;
+      --danger-hatch: rgba(217, 4, 41, 0.22);
+
+      --shadow-monolith: 0 20px 48px -18px rgba(20, 20, 19, 0.18), 0 4px 12px -4px rgba(20, 20, 19, 0.08);
+      --sheen-color: rgba(255, 255, 255, 0.45);
+      --grain-opacity: 0.048;
+      --swatch-bg: #F4F1EA;
+      --swatch-dot: #E03A26;
+      --wipe-color: #141413;
+    }
+
+    /* Theme 2: KLEIN (International Klein Blue) */
+    [data-theme="klein"] {
+      --bg: #002FA7;
+      --surface: #00258A;
+      --card: #0335B8;
+      --ink: #F4F1EA;
+      --muted: #9EB4F2;
+      --hairline: rgba(244, 241, 234, 0.22);
+      --grid-line: rgba(244, 241, 234, 0.18);
+      --grid-thick: #F4F1EA;
+      --sight-bg: rgba(244, 241, 234, 0.08);
+
+      --p1: #FF5E4D;
+      --p1-wash: rgba(255, 94, 77, 0.24);
+      --p1-turn-bg: rgba(255, 94, 77, 0.14);
+      --p1-glow: rgba(255, 94, 77, 0.46);
+      --p1-ink: #FFFFFF;
+
+      --p2: #2EE6A6;
+      --p2-wash: rgba(46, 230, 166, 0.20);
+      --p2-turn-bg: rgba(46, 230, 166, 0.13);
+      --p2-glow: rgba(46, 230, 166, 0.42);
+      --p2-ink: #002070;
+
+      --danger: #FF3B6B;
+      --danger-hatch: rgba(255, 59, 107, 0.30);
+
+      --shadow-monolith: 0 28px 68px -16px rgba(0, 10, 48, 0.65), 0 0 0 1px rgba(244, 241, 234, 0.14);
+      --sheen-color: rgba(46, 230, 166, 0.14);
+      --grain-opacity: 0.058;
+      --swatch-bg: #002FA7;
+      --swatch-dot: #2EE6A6;
+      --wipe-color: #2EE6A6;
+    }
+
+    /* Theme 3: OBSİDYEN (Matte Obsidian & Neon Brutalism) */
+    [data-theme="obsidyen"] {
+      --bg: #0C0C0E;
+      --surface: #151519;
+      --card: #111115;
+      --ink: #F2F2F0;
+      --muted: #7C7C88;
+      --hairline: #26262E;
+      --grid-line: rgba(242, 242, 240, 0.14);
+      --grid-thick: rgba(242, 242, 240, 0.88);
+      --sight-bg: rgba(242, 242, 240, 0.065);
+
+      --p1: #FF2E54;
+      --p1-wash: rgba(255, 46, 84, 0.20);
+      --p1-turn-bg: rgba(255, 46, 84, 0.13);
+      --p1-glow: rgba(255, 46, 84, 0.44);
+      --p1-ink: #FFFFFF;
+
+      --p2: #2BC4FF;
+      --p2-wash: rgba(43, 196, 255, 0.18);
+      --p2-turn-bg: rgba(43, 196, 255, 0.12);
+      --p2-glow: rgba(43, 196, 255, 0.42);
+      --p2-ink: #0C0C0E;
+
+      --danger: #FF2E54;
+      --danger-hatch: rgba(255, 46, 84, 0.28);
+
+      --shadow-monolith: 0 32px 80px -16px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(242, 242, 240, 0.09);
+      --sheen-color: rgba(43, 196, 255, 0.12);
+      --grain-opacity: 0.055;
+      --swatch-bg: #0C0C0E;
+      --swatch-dot: #FF2E54;
+      --wipe-color: #2BC4FF;
+    }
+
+    body[data-me="p1"] {
+      --me: var(--p1);
+      --me-wash: var(--p1-wash);
+      --me-turn-bg: var(--p1-turn-bg);
+      --me-glow: var(--p1-glow);
+      --me-ink: var(--p1-ink);
+      --foe: var(--p2);
+      --foe-wash: var(--p2-wash);
+      --foe-turn-bg: var(--p2-turn-bg);
+      --foe-glow: var(--p2-glow);
+      --foe-ink: var(--p2-ink);
+    }
+
+    body[data-me="p2"] {
+      --me: var(--p2);
+      --me-wash: var(--p2-wash);
+      --me-turn-bg: var(--p2-turn-bg);
+      --me-glow: var(--p2-glow);
+      --me-ink: var(--p2-ink);
+      --foe: var(--p1);
+      --foe-wash: var(--p1-wash);
+      --foe-turn-bg: var(--p1-turn-bg);
+      --foe-glow: var(--p1-glow);
+      --foe-ink: var(--p1-ink);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE VIEWPORT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #F4F1EA;
+      background-color: var(--bg);
+      color: #141413;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      touch-action: manipulation;
+      overscroll-behavior: none;
+      transition: background-color 0.45s var(--ease-snappy), color 0.45s var(--ease-snappy);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 950;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    .theme-wipe {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 920;
+      opacity: 0;
+      background: var(--wipe-color);
+      clip-path: circle(0px at var(--wipe-x, 50%) var(--wipe-y, 50%));
+    }
+
+    .theme-wipe.active {
+      animation: circularWipe 0.7s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes circularWipe {
+      0% { opacity: 0.30; clip-path: circle(0px at var(--wipe-x, 50%) var(--wipe-y, 50%)); }
+      55% { opacity: 0.14; }
+      100% { opacity: 0; clip-path: circle(155vmax at var(--wipe-x, 50%) var(--wipe-y, 50%)); }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 910;
+    }
+
+    .toast-pill {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px) scale(0.92);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 940;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.22s ease, transform 0.32s var(--ease-spring), background-color 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      max-width: 92vw;
+    }
+
+    .toast-pill.visible { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    .toast-pill.alert { background: var(--danger); color: #FFFFFF; }
+    .toast-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--p1); flex-shrink: 0; }
+    .toast-pill.alert .toast-dot { background: #FFFFFF; }
+
+    /* ==========================================================================
+       3. SCREENS & SHARED HEADER LOCKUP
+       ========================================================================== */
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      z-index: 10;
+    }
+
+    .screen.active {
+      display: flex;
+      z-index: 20;
+      animation: screenReveal 0.28s var(--ease-out-expo);
+    }
+
+    @keyframes screenReveal {
+      from { opacity: 0.88; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(9px, 2.5vw, 12px);
+      min-width: 0;
+    }
+
+    .brand-svg { width: 30px; height: 30px; flex-shrink: 0; display: block; }
+    .brand-svg.lg { width: 34px; height: 34px; }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.65rem;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink);
+      text-transform: lowercase;
+    }
+
+    .icon-circle-btn {
+      width: clamp(34px, 9vw, 38px);
+      height: clamp(34px, 9vw, 38px);
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.24s var(--ease-spring), border-color 0.24s ease, background-color 0.35s ease;
+    }
+
+    .icon-circle-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .icon-circle-btn:active { transform: scale(0.88); }
+
+    .icon-circle-btn svg {
+      width: 15px; height: 15px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .theme-circle-btn { background: var(--swatch-bg); border: 1.5px solid var(--ink); }
+    .theme-dot-core {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--swatch-dot);
+      box-shadow: 0 0 0 2px var(--bg);
+      transition: transform 0.32s var(--ease-spring), background-color 0.32s ease;
+    }
+    .theme-circle-btn:hover .theme-dot-core { transform: scale(1.22); }
+
+    .sound-bars { display: flex; align-items: center; gap: 2.5px; height: 12px; }
+    .sound-bar { width: 2px; border-radius: 2px; background: var(--ink); transition: height 0.22s ease, opacity 0.22s ease; }
+    .sound-bar:nth-child(1) { height: 5px; }
+    .sound-bar:nth-child(2) { height: 11px; }
+    .sound-bar:nth-child(3) { height: 7px; }
+    .icon-circle-btn.muted .sound-bar { height: 2px !important; opacity: 0.32; }
+
+    .header-actions { display: inline-flex; align-items: center; gap: clamp(7px, 2vw, 10px); flex-shrink: 0; }
+
+    .conn-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #F59E0B; flex-shrink: 0;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .conn-dot.online, .conn-pill.online .conn-dot { background: #10B981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.65); }
+    .conn-dot.offline, .conn-pill.offline .conn-dot { background: var(--danger); box-shadow: 0 0 8px rgba(217, 4, 41, 0.5); }
+
+    /* ==========================================================================
+       4. ENTRY / LOBBY SCREEN
+       ========================================================================== */
+    .entry-shell { width: 100%; max-width: 432px; padding: 20px 18px; display: flex; flex-direction: column; gap: 16px; }
+    .entry-top-utils { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .conn-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--hairline);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    .entry-card {
+      background: var(--card); border: 2px solid var(--grid-thick);
+      border-radius: 14px; padding: clamp(22px, 4vh, 30px) clamp(18px, 4.5vw, 26px);
+      box-shadow: var(--shadow-monolith);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+
+    .entry-header { display: flex; flex-direction: column; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .entry-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .duel-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 6px;
+      background: var(--ink); color: var(--bg);
+      font-size: 0.60rem; font-weight: 700; letter-spacing: 0.11em; white-space: nowrap;
+    }
+    .duel-pill-dots { display: inline-flex; gap: 3px; }
+    .duel-pill-dots i { display: block; width: 6px; height: 6px; border-radius: 2px; }
+
+    .entry-eyebrow { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); line-height: 1.48; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+
+    .brutal-input {
+      width: 100%; padding: 13px 14px; border-radius: 10px;
+      border: 1.5px solid var(--hairline); background: var(--bg); color: var(--ink);
+      font-family: var(--font-mono); font-size: 0.98rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .brutal-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px var(--hairline); }
+    .brutal-input::placeholder { color: var(--muted); opacity: 0.55; }
+
+    .cta-btn {
+      width: 100%; padding: 14px 16px; border-radius: 10px;
+      border: 2px solid var(--ink); background: var(--ink); color: var(--bg);
+      font-family: var(--font-display); font-weight: 700; font-size: 0.94rem;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.22s var(--ease-spring), background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, opacity 0.2s ease;
+    }
+    .cta-btn:hover:not(:disabled) { transform: translateY(-2px); background: var(--p1); border-color: var(--p1); color: var(--p1-ink); }
+    .cta-btn:active:not(:disabled) { transform: scale(0.97); }
+    .cta-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .cta-btn.secondary { background: transparent; color: var(--ink); }
+    .cta-btn.secondary:hover:not(:disabled) { background: var(--p2); border-color: var(--p2); color: var(--p2-ink); }
+
+    .divider-row { display: flex; align-items: center; gap: 12px; font-size: 0.60rem; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); }
+    .divider-row::before, .divider-row::after { content: ''; flex: 1; height: 1px; background: var(--hairline); }
+
+    .join-row { display: grid; grid-template-columns: 112px 1fr; gap: 10px; }
+    .code-input { text-align: center; font-size: 1.08rem; letter-spacing: 0.22em; padding: 12px 8px; }
+
+    .rules-strip {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 8px; border-top: 1px dashed var(--hairline);
+      font-size: 0.60rem; font-weight: 600; letter-spacing: 0.08em; color: var(--muted);
+    }
+
+    /* ==========================================================================
+       5. WAITING ROOM SCREEN
+       ========================================================================== */
+    .lobby-shell { width: 100%; max-width: 468px; padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; }
+    .lobby-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .lobby-card {
+      background: var(--card); border: 2px solid var(--grid-thick);
+      border-radius: 14px; padding: clamp(18px, 3vh, 24px);
+      box-shadow: var(--shadow-monolith);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .room-code-hero {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 14px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--hairline);
+    }
+    .room-code-eyebrow { font-size: 0.60rem; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); }
+    .room-code-giant { font-family: var(--font-mono); font-size: clamp(2.1rem, 8.2vw, 2.85rem); font-weight: 700; letter-spacing: 0.22em; padding-left: 0.22em; line-height: 1; color: var(--ink); }
+    .copy-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; }
+
+    .chip-btn {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--hairline);
+      background: var(--card); color: var(--ink); font-family: var(--font-mono);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .chip-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .chip-btn.copied { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    .lobby-chapter-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .chapter-tag { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; letter-spacing: -0.02em; }
+    .chapter-meta-pill { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hairline); font-size: 0.60rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+
+    .players-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .player-card {
+      position: relative; border-radius: 10px; border: 1.5px solid var(--hairline);
+      background: var(--bg); padding: 13px 12px; display: flex; flex-direction: column; gap: 10px;
+      overflow: hidden; transition: border-color 0.3s ease;
+    }
+    .player-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--card-color, var(--hairline)); }
+    .player-card.p1 { --card-color: var(--p1); }
+    .player-card.p2 { --card-color: var(--p2); }
+    .player-card.is-ready { border-color: var(--card-color); box-shadow: 0 0 0 1px var(--card-color); }
+
+    .player-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .player-slot-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; color: var(--card-color); }
+    .presence-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hairline); }
+    .presence-dot.live { background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); animation: pulseLive 2s ease-in-out infinite; }
+    @keyframes pulseLive { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.7; } }
+
+    .player-card-name { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-card-name.empty { color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400; }
+
+    .player-card-stats { display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--hairline); font-size: 0.62rem; }
+    .pstat { display: flex; flex-direction: column; gap: 2px; }
+    .pstat span { color: var(--muted); font-size: 0.54rem; letter-spacing: 0.08em; }
+    .pstat strong { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+    .ready-pill { text-align: center; padding: 5px 8px; border-radius: 6px; font-size: 0.60rem; font-weight: 700; letter-spacing: 0.1em; background: var(--surface); color: var(--muted); transition: background-color 0.25s ease, color 0.25s ease; }
+    .player-card.p1.is-ready .ready-pill { background: var(--p1); color: var(--p1-ink); }
+    .player-card.p2.is-ready .ready-pill { background: var(--p2); color: var(--p2-ink); }
+
+    .lobby-ready-btn { background: var(--me, var(--p1)); border-color: var(--me, var(--p1)); color: var(--me-ink, #FFFFFF); padding: 15px 18px; font-size: 0.96rem; }
+    .lobby-ready-btn:hover:not(:disabled) { filter: brightness(1.06); background: var(--me, var(--p1)); border-color: var(--me, var(--p1)); color: var(--me-ink, #FFFFFF); }
+    .lobby-ready-btn.is-armed { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .lobby-hint-line { text-align: center; font-size: 0.65rem; color: var(--muted); line-height: 1.45; }
+
+    /* ==========================================================================
+       6. SYNCHRONIZED 3 - 2 - 1 - ATEŞ COUNTDOWN OVERLAY
+       ========================================================================== */
+    .countdown-overlay {
+      position: fixed; inset: 0; z-index: 880; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      opacity: 0; pointer-events: none; transition: opacity 0.26s ease;
+    }
+    .countdown-overlay.active { opacity: 0.97; pointer-events: auto; }
+    .countdown-eyebrow { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+    .countdown-num { font-family: var(--font-display); font-weight: 700; font-size: clamp(5.2rem, 22vw, 9.5rem); line-height: 0.95; letter-spacing: -0.05em; color: var(--ink); }
+    .countdown-num.pop { animation: countPop 0.76s var(--ease-spring); }
+    .countdown-num.go { color: var(--me, var(--p1)); font-size: clamp(3.4rem, 15vw, 6.2rem); }
+    @keyframes countPop { 0% { transform: scale(1.75); opacity: 0; } 35% { transform: scale(0.92); opacity: 1; } 72% { transform: scale(1.03); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    .countdown-versus { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; }
+
+    /* ==========================================================================
+       7. SPACIOUS GAMEPLAY SCREEN + TURN BAR + EYE TOGGLE
+       ========================================================================== */
+    .game-shell {
+      width: 100%; height: 100%; max-width: 500px; margin: 0 auto;
+      padding: clamp(8px, 1.4vh, 14px) clamp(12px, 3.2vw, 20px) clamp(8px, 1.2vh, 12px);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      gap: clamp(5px, 0.95vh, 10px);
+    }
+
+    .game-topbar {
+      width: 100%; max-width: 452px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 0;
+    }
+
+    /* Frameless Open Score & Fleet Integrity Strip */
+    .open-score-strip {
+      width: 100%; max-width: 452px;
+      display: flex; flex-direction: column; gap: 6px; padding: 0 2px;
+    }
+
+    .open-score-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+
+    .player-score-col {
+      position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+      padding-bottom: 5px;
+      transition: opacity 0.35s ease;
+    }
+    .player-score-col.p1 { align-items: flex-start; }
+    .player-score-col.p2 { align-items: flex-end; text-align: right; }
+    .player-score-col.is-waiting { opacity: 0.50; }
+
+    /* Active Turn Underline Indicator */
+    .player-score-col::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      height: 2.5px;
+      width: 0%;
+      border-radius: 99px;
+      transition: width 0.38s var(--ease-out-expo);
+    }
+    .player-score-col.p1::after { left: 0; background: var(--p1); }
+    .player-score-col.p2::after { right: 0; background: var(--p2); }
+    .player-score-col.is-active-turn::after { width: 78%; }
+
+    .player-score-line { display: flex; align-items: center; gap: 6px; max-width: 100%; }
+    .score-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+    .player-score-col.p1 .score-dot { background: var(--p1); }
+    .player-score-col.p2 .score-dot { background: var(--p2); }
+
+    .score-name {
+      font-family: var(--font-display); font-size: clamp(0.74rem, 2.5vw, 0.86rem);
+      font-weight: 700; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 82px;
+    }
+
+    .score-live-num {
+      font-family: var(--font-mono); font-size: clamp(1.20rem, 4.4vw, 1.50rem);
+      font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .player-score-col.p1 .score-live-num { color: var(--p1); }
+    .player-score-col.p2 .score-live-num { color: var(--p2); }
+    .score-live-num.bump { animation: scoreBump 0.38s var(--ease-spring); }
+    @keyframes scoreBump { 0% { transform: scale(1); } 45% { transform: scale(1.34); } 100% { transform: scale(1); } }
+
+    .score-total { font-size: 0.56rem; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .player-score-col.p1 .score-total { padding-left: 15px; }
+    .player-score-col.p2 .score-total { padding-right: 15px; }
+
+    .chapter-center-label { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-bottom: 5px; }
+    .chapter-center-text { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; color: var(--muted); white-space: nowrap; }
+
+    /* Fleet Integrity Bar */
+    .tug-bar-row { display: flex; align-items: center; gap: 8px; }
+    .tug-pct { font-family: var(--font-mono); font-size: 0.56rem; font-weight: 700; min-width: 34px; font-variant-numeric: tabular-nums; }
+    .tug-pct.p1 { color: var(--p1); text-align: left; }
+    .tug-pct.p2 { color: var(--p2); text-align: right; }
+
+    .tug-bar {
+      position: relative; flex: 1; height: 5px; border-radius: 999px;
+      background: var(--hairline); overflow: hidden; display: flex; justify-content: space-between;
+    }
+    .tug-fill { height: 100%; width: 50%; transition: width 0.52s var(--ease-spring); }
+    .tug-fill.p1 { background: var(--p1); border-radius: 999px 0 0 999px; }
+    .tug-fill.p2 { background: var(--p2); border-radius: 0 999px 999px 0; }
+
+    /* COMPACT BATTLE TURN BAR + RIGHT-SIDE EYE TOGGLE */
+    .turn-eye-bar {
+      width: 100%; max-width: 452px;
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .turn-eye-bar.visible { display: flex; }
+
+    .turn-pill {
+      flex: 1;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 12px; border-radius: 9px;
+      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .turn-pill.my-turn {
+      background: var(--me, var(--p1));
+      color: var(--me-ink, #FFFFFF);
+      border: 1.5px solid var(--me, var(--p1));
+      box-shadow: 0 4px 16px -4px var(--me-glow, var(--p1-glow));
+    }
+
+    .turn-pill.foe-turn {
+      background: var(--foe-wash, var(--surface));
+      color: var(--foe, var(--ink));
+      border: 1.5px solid var(--foe, var(--hairline));
+    }
+
+    .turn-pill.anim-bounce { animation: pillBounce 0.36s var(--ease-spring); }
+    @keyframes pillBounce { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+
+    .turn-pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+      background: currentColor;
+      animation: pulseLive 1.5s ease-in-out infinite;
+    }
+
+    /* Right-Side Eye Toggle Button */
+    .eye-toggle-btn {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 11px; border-radius: 9px;
+      border: 1.5px solid var(--hairline);
+      background: var(--surface); color: var(--ink);
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em;
+      cursor: pointer; flex-shrink: 0;
+      transition: transform 0.22s var(--ease-spring), border-color 0.22s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+    .eye-toggle-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .eye-toggle-btn:active { transform: scale(0.94); }
+    .eye-toggle-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .eye-toggle-btn.active {
+      background: var(--ink); color: var(--bg); border-color: var(--ink);
+    }
+
+    .eye-notif-dot {
+      position: absolute;
+      top: -3px; right: -3px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--foe, var(--p2));
+      border: 2px solid var(--bg);
+      opacity: 0; transform: scale(0);
+      transition: opacity 0.22s ease, transform 0.3s var(--ease-spring);
+    }
+    .eye-toggle-btn.has-notif .eye-notif-dot {
+      opacity: 1; transform: scale(1);
+      animation: pulseLive 1.3s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       8. 10x10 ARCHITECTURAL BOARD + COLOR-LIT TURN STATE + GHOST OVERLAY
+       ========================================================================== */
+    .monolith-stage {
+      position: relative; width: 100%; flex: 1 1 auto; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1100px;
+    }
+
+    .board-wrapper {
+      position: relative;
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      grid-template-rows: 16px 1fr;
+      gap: 3px;
+      width: min(94vw, 404px, calc(100dvh - 322px));
+      height: min(94vw, 404px, calc(100dvh - 322px));
+      min-width: 256px;
+      min-height: 256px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .board-wrapper.anim-recoil { animation: boardRecoil 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+    @keyframes boardRecoil {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      20% { transform: translate3d(-5px, 2px, 0) rotate(-0.6deg); }
+      45% { transform: translate3d(4px, -2px, 0) rotate(0.5deg); }
+      72% { transform: translate3d(-2px, 1px, 0) rotate(-0.2deg); }
+    }
+
+    .axis-cols {
+      grid-column: 2; grid-row: 1;
+      display: grid; grid-template-columns: repeat(10, 1fr);
+      align-items: center; text-align: center;
+      font-size: 0.55rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em;
+    }
+
+    .axis-rows {
+      grid-column: 1; grid-row: 2;
+      display: grid; grid-template-rows: repeat(10, 1fr);
+      align-items: center; justify-items: end; padding-right: 3px;
+      font-size: 0.54rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+
+    .board-core { grid-column: 2; grid-row: 2; position: relative; width: 100%; height: 100%; }
+
+    /* Architectural Corner Brackets (Snap to Active Player Turn Color!) */
+    .crop-mark {
+      position: absolute; width: 10px; height: 10px; pointer-events: none;
+      opacity: 0.40; z-index: 6;
+      border-color: var(--ink); border-style: solid; border-width: 0;
+      transition: border-color 0.4s ease, opacity 0.4s ease, transform 0.4s var(--ease-spring);
+    }
+    .crop-mark.tl { top: -6px; left: -6px; border-top-width: 2px; border-left-width: 2px; }
+    .crop-mark.tr { top: -6px; right: -6px; border-top-width: 2px; border-right-width: 2px; }
+    .crop-mark.bl { bottom: -6px; left: -6px; border-bottom-width: 2px; border-left-width: 2px; }
+    .crop-mark.br { bottom: -6px; right: -6px; border-bottom-width: 2px; border-right-width: 2px; }
+
+    .board-wrapper.turn-me .crop-mark {
+      border-color: var(--me, var(--p1));
+      opacity: 0.95;
+      animation: bracketPulse 2.2s ease-in-out infinite;
+    }
+    .board-wrapper.turn-foe .crop-mark {
+      border-color: var(--foe, var(--p2));
+      opacity: 0.85;
+    }
+
+    @keyframes bracketPulse {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.12); }
+    }
+
+    .monolith-sheen {
+      position: absolute; inset: 0; border-radius: 7px; pointer-events: none; z-index: 32;
+      opacity: 0; transition: opacity 0.35s ease;
+      background: radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 50%), var(--sheen-color), transparent 62%);
+    }
+    .board-wrapper:hover .monolith-sheen { opacity: 1; }
+
+    /* Main 10x10 Grid with Unmistakable Turn Color Illumination */
+    .board-grid {
+      position: relative; width: 100%; height: 100%;
+      display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr);
+      background-color: var(--card);
+      border: 2.5px solid var(--grid-thick);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-monolith);
+      touch-action: none;
+      transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .board-grid.turn-me {
+      background-image: linear-gradient(var(--me-turn-bg), var(--me-turn-bg));
+      border-color: var(--me, var(--p1));
+      box-shadow: 0 0 0 1px var(--me, var(--p1)), 0 18px 46px -14px var(--me-glow, var(--p1-glow));
+    }
+
+    .board-grid.turn-foe {
+      background-image: linear-gradient(var(--foe-turn-bg), var(--foe-turn-bg));
+      border-color: var(--foe, var(--p2));
+      box-shadow: 0 0 0 1px var(--foe, var(--p2)), 0 16px 40px -16px var(--foe-glow, var(--p2-glow));
+    }
+
+    /* Opponent Turn Kinetic Radar Scan-Line */
+    .radar-scanline {
+      position: absolute;
+      left: 0; right: 0; height: 22%;
+      top: -24%;
+      pointer-events: none;
+      z-index: 26;
+      opacity: 0;
+      background: linear-gradient(to bottom, transparent, var(--foe-wash, rgba(27, 73, 212, 0.16)), transparent);
+      border-bottom: 1.5px solid var(--foe, var(--p2));
+      transition: opacity 0.35s ease;
+    }
+
+    .board-grid.turn-foe .radar-scanline {
+      opacity: 0.72;
+      animation: radarGlide 2.8s linear infinite;
+    }
+
+    @keyframes radarGlide {
+      0% { top: -24%; }
+      100% { top: 102%; }
+    }
+
+    /* Turn Transition Diagonal Light Sweep Overlay */
+    .turn-sweep-fx {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 29;
+      opacity: 0;
+      background: linear-gradient(115deg, transparent 30%, var(--sweep-color, var(--p1)) 50%, transparent 70%);
+      transform: translateX(-120%);
+    }
+
+    .turn-sweep-fx.fire {
+      animation: turnLightSweep 0.62s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes turnLightSweep {
+      0% { transform: translateX(-110%); opacity: 0.38; }
+      60% { opacity: 0.24; }
+      100% { transform: translateX(115%); opacity: 0; }
+    }
+
+    /* Spring-Physics Targeting Reticle */
+    .reticle {
+      position: absolute; top: 0; left: 0; width: 0; height: 0;
+      pointer-events: none; will-change: transform; opacity: 0;
+      transition: opacity 0.22s ease; z-index: 24;
+    }
+    .reticle.active { opacity: 1; }
+    .my-reticle-box {
+      width: 100%; height: 100%;
+      border: 2px solid var(--me, var(--p1));
+      box-shadow: inset 0 0 0 1px var(--me-wash, var(--p1-wash)), 0 0 10px var(--me-wash, var(--p1-wash));
+    }
+
+    /* Floating FX Layer */
+    .board-fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+
+    .fx-float {
+      position: absolute; transform: translate(-50%, -50%);
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      animation: floatUpPop 0.98s var(--ease-out-expo) forwards;
+    }
+    .fx-float.p1 { background: var(--p1); color: var(--p1-ink); }
+    .fx-float.p2 { background: var(--p2); color: var(--p2-ink); }
+    @keyframes floatUpPop {
+      0% { transform: translate(-50%, -25%) scale(0.55); opacity: 0; }
+      20% { transform: translate(-50%, -80%) scale(1.14); opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translate(-50%, -190%) scale(0.95); opacity: 0; }
+    }
+
+    .sunk-banner {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.7);
+      padding: 8px 16px; border-radius: 999px;
+      font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; letter-spacing: 0.10em;
+      white-space: nowrap; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30);
+      animation: sunkBannerPop 1.35s var(--ease-out-expo) forwards;
+    }
+    .sunk-banner.p1 { background: var(--p1); color: var(--p1-ink); }
+    .sunk-banner.p2 { background: var(--p2); color: var(--p2-ink); }
+    @keyframes sunkBannerPop {
+      0% { transform: translate(-50%, -30%) scale(0.6); opacity: 0; }
+      16% { transform: translate(-50%, -52%) scale(1.08); opacity: 1; }
+      72% { transform: translate(-50%, -58%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -86%) scale(0.92); opacity: 0; }
+    }
+
+    .ping-sonar {
+      position: absolute; width: 20px; height: 20px; border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.3);
+      border: 2.5px solid var(--ping-color); box-shadow: 0 0 14px var(--ping-color);
+      animation: sonarExpand 1.05s var(--ease-out-expo) forwards;
+    }
+    @keyframes sonarExpand {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; border-width: 3px; }
+      100% { transform: translate(-50%, -50%) scale(5.6); opacity: 0; border-width: 0.5px; }
+    }
+
+    /* 100 Individual Cells */
+    .cell {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; border-right: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line);
+      background: transparent; overflow: hidden;
+      transition: background-color 0.16s ease;
+    }
+    .cell[data-c="9"] { border-right: none; }
+    .cell[data-r="9"] { border-bottom: none; }
+    .cell.is-sight { background: var(--sight-bg); }
+
+    /* Own Ship Hull (Placement Phase & Sunk Enemy Ships) */
+    .cell-ship {
+      position: absolute; inset: 3px; border-radius: 3px;
+      background: var(--me, var(--p1));
+      opacity: 0; transform: scale(0.7); pointer-events: none; z-index: 2;
+      transition: opacity 0.2s ease, transform 0.28s var(--ease-spring), background-color 0.25s ease;
+    }
+    .cell.has-ship .cell-ship { opacity: 0.90; transform: scale(1); }
+    .cell.has-ship.anim-snap .cell-ship { animation: shipSnapPop 0.34s var(--ease-spring); }
+    @keyframes shipSnapPop { 0% { transform: scale(0.62); } 55% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+    .cell.has-ship.ship-enemy-reveal .cell-ship { opacity: 0.42; background: var(--foe, var(--p2)); }
+
+    /* Drag Preview Highlights on Grid */
+    .cell.drag-valid {
+      background: var(--me-wash, var(--p1-wash));
+      box-shadow: inset 0 0 0 1.5px var(--me, var(--p1));
+    }
+    .cell.drag-invalid {
+      background-image: repeating-linear-gradient(-45deg, var(--danger-hatch), var(--danger-hatch) 4px, transparent 4px, transparent 8px);
+      box-shadow: inset 0 0 0 1.5px var(--danger);
+    }
+
+    .cell.anim-shake { animation: cellErrorShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+    @keyframes cellErrorShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+
+    /* EYE-TOGGLE OWN-FLEET GHOST OVERLAY (Translucent Blueprint Behind Outgoing Shots) */
+    .cell-own-ghost {
+      position: absolute; inset: 2.5px; border-radius: 3px;
+      pointer-events: none; z-index: 1;
+      opacity: 0;
+      border: 1.5px dashed var(--ink);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        var(--me-wash, rgba(224, 58, 38, 0.14)),
+        var(--me-wash, rgba(224, 58, 38, 0.14)) 3px,
+        transparent 3px,
+        transparent 6px
+      );
+      transition: opacity 0.28s ease;
+    }
+
+    .board-grid.show-own-fleet .cell.own-ship-ghost .cell-own-ghost {
+      opacity: 0.34;
+    }
+
+    /* Compact Top-Right Corner Indicator for Incoming Enemy Shots (When Eye ON) */
+    .cell-incoming-badge {
+      position: absolute;
+      top: 2px; right: 2px;
+      width: 7px; height: 7px;
+      pointer-events: none; z-index: 7;
+      opacity: 0; transform: scale(0.5);
+      transition: opacity 0.24s ease, transform 0.26s var(--ease-spring);
+    }
+
+    .board-grid.show-own-fleet .cell.inc-miss .cell-incoming-badge {
+      opacity: 0.78; transform: scale(1);
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      background: transparent;
+    }
+
+    .board-grid.show-own-fleet .cell.inc-hit .cell-incoming-badge {
+      opacity: 1; transform: scale(1) rotate(45deg);
+      border-radius: 1px;
+      background: var(--foe, var(--p2));
+      box-shadow: 0 0 6px var(--foe-glow, var(--p2-glow));
+    }
+
+    /* Outgoing Shot Markers: MISS & HIT */
+    .cell-mark {
+      position: relative; z-index: 5; width: 66%; height: 66%;
+      display: flex; align-items: center; justify-content: center; pointer-events: none;
+    }
+
+    .miss-ring {
+      width: 44%; height: 44%; border-radius: 50%;
+      border: 2px solid var(--muted); opacity: 0.72;
+      animation: missPop 0.34s var(--ease-spring);
+    }
+    @keyframes missPop { 0% { transform: scale(1.8); opacity: 0; } 100% { transform: scale(1); opacity: 0.72; } }
+
+    .hit-x {
+      width: 100%; height: 100%;
+      stroke: var(--me, var(--p1)); stroke-width: 3; stroke-linecap: round;
+      animation: hitStamp 0.38s var(--ease-spring);
+    }
+    @keyframes hitStamp { 0% { transform: scale(1.9) rotate(-14deg); opacity: 0.2; } 55% { transform: scale(0.86) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+
+    .cell.is-hit { background: var(--me-wash, var(--p1-wash)); }
+    .cell.is-sunk {
+      background-image: repeating-linear-gradient(-45deg, var(--me-wash, var(--p1-wash)), var(--me-wash, var(--p1-wash)) 4px, transparent 4px, transparent 8px);
+      box-shadow: inset 0 0 0 1px var(--me, var(--p1));
+    }
+    .cell.is-sunk .cell-ship { opacity: 0.26; background: var(--me, var(--p1)); }
+
+    .cell-ring {
+      position: absolute; width: 74%; height: 74%; border-radius: 50%;
+      border: 2px solid var(--ring-color, var(--muted)); pointer-events: none; z-index: 4;
+      opacity: 0; transform: scale(0.2);
+    }
+    .cell-ring.fire { animation: cellShockwave 0.56s var(--ease-out-expo) forwards; }
+    @keyframes cellShockwave { 0% { transform: scale(0.2); opacity: 0.95; border-width: 2.5px; } 100% { transform: scale(1.75); opacity: 0; border-width: 0.5px; } }
+
+    .cell.entry-hidden { opacity: 0; transform: scale(0.72); }
+    .cell.entry-reveal { animation: plotterCellReveal 0.38s var(--ease-spring) forwards; }
+    @keyframes plotterCellReveal { from { opacity: 0; transform: scale(0.72); } to { opacity: 1; transform: scale(1); } }
+
+    .cell.anim-domino { animation: dominoWave 0.65s var(--ease-spring); z-index: 6; }
+    @keyframes dominoWave { 0% { transform: scale(1); } 40% { transform: scale(1.1); box-shadow: inset 0 0 0 2px var(--me, var(--p1)); } 100% { transform: scale(1); } }
+
+    /* ==========================================================================
+       9. FLOATING DRAG GHOST (1:1 GRID-SCALED WHOLE SHIP BLOCK)
+       ========================================================================== */
+    .drag-ghost {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 999;
+      pointer-events: none;
+      display: none;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 6px;
+      background: var(--me-wash, var(--p1-wash));
+      border: 2px solid var(--me, var(--p1));
+      box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.34);
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .drag-ghost.active { display: grid; }
+    .drag-ghost.invalid {
+      background: var(--danger-hatch);
+      border-color: var(--danger);
+    }
+
+    .drag-ghost-seg {
+      border-radius: 3px;
+      background: var(--me, var(--p1));
+      opacity: 0.92;
+    }
+    .drag-ghost.invalid .drag-ghost-seg { background: var(--danger); }
+
+    /* ==========================================================================
+       10. CONTEXTUAL BOTTOM DOCK (DRAG SHIP HANGAR vs ENEMY FLEET TRACKER)
+       ========================================================================== */
+    .control-dock { width: 100%; max-width: 452px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Placement Hangar */
+    .placement-panel { display: none; flex-direction: column; gap: 6px; }
+    .placement-panel.visible { display: flex; }
+
+    .placement-hint {
+      text-align: center;
+      font-size: 0.56rem; font-weight: 700; letter-spacing: 0.10em;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    .ship-dock {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      touch-action: none;
+    }
+
+    .ship-block-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--hairline);
+      background: var(--card);
+      color: var(--ink);
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, opacity 0.22s ease, background-color 0.2s ease;
+    }
+
+    .ship-block-item:hover:not(.placed) { border-color: var(--me, var(--p1)); transform: translateY(-2px); }
+    .ship-block-item:active:not(.placed) { cursor: grabbing; transform: scale(0.95); }
+    .ship-block-item.placed { opacity: 0.36; cursor: default; background: transparent; border-style: dashed; }
+    .ship-block-item.dragging-source { opacity: 0.20; transform: scale(0.94); }
+
+    .ship-block-segs { display: flex; gap: 2px; }
+    .ship-block-segs i {
+      display: block; width: 11px; height: 11px; border-radius: 2px;
+      background: var(--me, var(--p1));
+    }
+    .ship-block-item.placed .ship-block-segs i { background: var(--muted); }
+
+    .ship-block-meta {
+      font-size: 0.50rem; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--ink); white-space: nowrap;
+    }
+
+    .placement-actions { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 6px; }
+
+    .util-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 10px 8px; border-radius: 9px;
+      border: 1.5px solid var(--hairline); background: var(--surface); color: var(--ink);
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em;
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+    .util-btn:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-1px); }
+    .util-btn:active:not(:disabled) { transform: scale(0.95); }
+    .util-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .util-btn.primary { background: var(--me, var(--p1)); border-color: var(--me, var(--p1)); color: var(--me-ink, #FFFFFF); }
+    .util-btn.primary.is-armed { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+    .opp-placement-status { text-align: center; font-size: 0.56rem; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+
+    /* Battle Enemy Fleet Silhouettes + Ping */
+    .battle-panel { display: none; flex-direction: column; gap: 6px; }
+    .battle-panel.visible { display: flex; }
+
+    .fleet-tracker-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+
+    .fleet-silhouettes {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 10px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--hairline);
+    }
+
+    .fleet-ship-item { display: flex; flex-direction: column; align-items: center; gap: 3px; transition: opacity 0.3s ease; }
+    .fleet-ship-item.sunk { opacity: 0.42; }
+    .fleet-ship-item.sunk .fleet-ship-bars i { background: var(--me, var(--p1)); }
+    .fleet-ship-item.sunk .fleet-ship-label { text-decoration: line-through; color: var(--me, var(--p1)); }
+
+    .fleet-ship-bars { display: flex; gap: 2px; }
+    .fleet-ship-bars i { display: block; width: 6px; height: 6px; border-radius: 1.5px; background: var(--ink); }
+    .fleet-ship-label { font-size: 0.48rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+
+    /* Calm Bottom Telemetry Strip */
+    .telemetry-footer {
+      width: 100%; max-width: 452px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding-top: 7px; border-top: 1px solid var(--hairline);
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600;
+      color: var(--muted); letter-spacing: 0.07em;
+    }
+    .telemetry-left { display: inline-flex; align-items: center; gap: 6px; }
+    .hud-timer { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 700; }
+    .telemetry-center { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .telemetry-right { display: flex; justify-content: flex-end; }
+
+    .room-code-chip {
+      border: 1px solid var(--hairline); background: var(--surface); color: var(--ink);
+      border-radius: 6px; padding: 3px 8px;
+      font-family: var(--font-mono); font-size: 0.60rem; font-weight: 700; letter-spacing: 0.1em;
+      cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+    .room-code-chip:hover { border-color: var(--ink); }
+    .room-code-chip:active { transform: scale(0.93); }
+    .room-code-chip.copied { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    /* ==========================================================================
+       11. ROUND END MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 860;
+      background: rgba(12, 12, 14, 0.58);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-card {
+      width: 100%; max-width: 424px; background: var(--bg); color: var(--ink);
+      border: 2px solid var(--grid-thick); border-radius: 14px; padding: 24px 20px 20px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.42);
+      transform: translateY(24px) scale(0.94); transition: transform 0.48s var(--ease-spring);
+      max-height: 92dvh; overflow-y: auto;
+    }
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+
+    .modal-eyebrow { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .modal-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.65rem, 6vw, 2.15rem); letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 6px; }
+    .modal-title.win-p1 { color: var(--p1); }
+    .modal-title.win-p2 { color: var(--p2); }
+    .series-tally { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 14px; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .compare-col {
+      background: var(--card); border: 1.5px solid var(--hairline); border-top-width: 4px;
+      border-radius: 10px; padding: 12px 11px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .compare-col.p1 { border-top-color: var(--p1); }
+    .compare-col.p2 { border-top-color: var(--p2); }
+
+    .compare-name { font-family: var(--font-display); font-weight: 700; font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .compare-rows { display: flex; flex-direction: column; gap: 5px; font-size: 0.64rem; }
+    .c-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
+    .c-row strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .c-row.highlight { padding-top: 6px; border-top: 1px dashed var(--hairline); color: var(--ink); font-weight: 700; }
+
+    .cumulative-box {
+      margin-top: 4px; padding: 9px 8px; border-radius: 8px; background: var(--surface);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .cumulative-box span { font-size: 0.52rem; letter-spacing: 0.12em; color: var(--muted); }
+    .cumulative-box strong { font-family: var(--font-mono); font-size: 1.44rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .compare-col.p1 .cumulative-box strong { color: var(--p1); }
+    .compare-col.p2 .cumulative-box strong { color: var(--p2); }
+
+    .partner-ready-banner {
+      text-align: center; padding: 7px 10px; border-radius: 8px;
+      background: var(--foe-wash, var(--hairline)); color: var(--foe, var(--ink));
+      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 10px; display: none;
+    }
+    .partner-ready-banner.show { display: block; animation: pulseLive 1.4s ease-in-out infinite; }
+    .modal-footer-row { display: flex; flex-direction: column; gap: 8px; }
+
+    /* ==========================================================================
+       12. MOBILE RESPONSIVE POLISH
+       ========================================================================== */
+    @media (max-width: 420px) {
+      .join-row { grid-template-columns: 102px 1fr; }
+      .score-name { max-width: 64px; }
+      .ship-block-segs i { width: 9px; height: 9px; }
+      .ship-block-item { padding: 5px 7px; }
+      .turn-pill { font-size: 0.59rem; padding: 7px 10px; }
+      .eye-toggle-btn { padding: 7px 9px; font-size: 0.58rem; }
+    }
+  </style>
+</head>
+<body data-me="p1">
+  <!-- Archival Paper Grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Circular Theme Wipe -->
+  <div id="theme-wipe" class="theme-wipe" aria-hidden="true"></div>
+
+  <!-- Geometric Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Drag Ghost (1:1 Grid-Scaled Ship Block) -->
+  <div id="drag-ghost" class="drag-ghost" aria-hidden="true"></div>
+
+  <!-- Floating Status Toast -->
+  <div id="toast-pill" class="toast-pill" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toast-text">batırım</span>
+  </div>
+
+  <!-- ========================================================================
+       SCREEN 1: ENTRY / LOBBY SCREEN
+       ======================================================================== -->
+  <section id="screen-entry" class="screen active" aria-label="batırım Giriş Ekranı">
+    <div class="entry-shell">
+      <div class="entry-top-utils">
+        <div id="conn-pill" class="conn-pill" role="status">
+          <span class="conn-dot"></span>
+          <span id="conn-text">BAĞLANIYOR...</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-circle-btn js-sound-toggle" type="button" aria-label="Sesi aç veya kapat" title="Ses (M)">
+            <span class="sound-bars" aria-hidden="true"><span class="sound-bar"></span><span class="sound-bar"></span><span class="sound-bar"></span></span>
+          </button>
+          <button class="icon-circle-btn theme-circle-btn js-theme-toggle" type="button" aria-label="Temayı değiştir" title="Tema (T)">
+            <span class="theme-dot-core" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="entry-card">
+        <div class="entry-header">
+          <div class="entry-brand-row">
+            <div class="brand-lockup">
+              <svg class="brand-svg lg" viewBox="0 0 36 36" aria-hidden="true">
+                <rect x="0" y="0" width="10" height="10" rx="2" fill="var(--hairline)" />
+                <rect x="13" y="0" width="10" height="10" rx="2" fill="var(--hairline)" />
+                <rect x="26" y="0" width="10" height="10" rx="2" fill="var(--p2)" />
+                <circle cx="31" cy="5" r="2.2" fill="var(--bg)" />
+                <rect x="0" y="13" width="36" height="10" rx="2" fill="var(--p1)" />
+                <rect x="0" y="26" width="10" height="10" rx="2" fill="var(--hairline)" />
+                <rect x="13" y="26" width="10" height="10" rx="2" fill="var(--hairline)" />
+                <rect x="26" y="26" width="10" height="10" rx="2" fill="var(--hairline)" />
+              </svg>
+              <h1 class="brand-wordmark">batırım</h1>
+            </div>
+
+            <span class="duel-pill">
+              <span class="duel-pill-dots" aria-hidden="true">
+                <i style="background:var(--p1)"></i>
+                <i style="background:var(--p2)"></i>
+              </span>
+              2P · AMİRAL BATTI
+            </span>
+          </div>
+
+          <p class="entry-eyebrow">FİLONU SÜRÜKLE-BIRAKLA DİZ, RADARDA NİŞAN AL, İSABETLE SERİ YAKALA VE BÖLÜM BÖLÜM ÖNE GEÇ.</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-name">KAPTAN ADIN</label>
+          <input id="input-name" class="brutal-input" type="text" maxlength="12" autocomplete="off" placeholder="ÖR. DENİZ" />
+        </div>
+
+        <button id="btn-create-room" class="cta-btn" type="button" disabled>ODA KUR</button>
+
+        <div class="divider-row">VEYA ODA KODUYLA KATIL</div>
+
+        <div class="join-row">
+          <input id="input-room-code" class="brutal-input code-input" type="text" maxlength="4" autocomplete="off" placeholder="K84M" aria-label="4 Haneli Oda Kodu" />
+          <button id="btn-join-room" class="cta-btn secondary" type="button" disabled>KATIL</button>
+        </div>
+
+        <div class="rules-strip">
+          <span>+1 İSABET</span>
+          <span>+3 BATIRMA</span>
+          <span>+10 ZAFER</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCREEN 2: WAITING / READY ROOM SCREEN
+       ======================================================================== -->
+  <section id="screen-lobby" class="screen" aria-label="Hazırlık Odası">
+    <div class="lobby-shell">
+      <div class="lobby-topbar">
+        <div class="brand-lockup">
+          <svg class="brand-svg" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="0" y="0" width="10" height="10" rx="2" fill="var(--hairline)" />
+            <rect x="13" y="0" width="10" height="10" rx="2" fill="var(--hairline)" />
+            <rect x="26" y="0" width="10" height="10" rx="2" fill="var(--p2)" />
+            <circle cx="31" cy="5" r="2.2" fill="var(--bg)" />
+            <rect x="0" y="13" width="36" height="10" rx="2" fill="var(--p1)" />
+            <rect x="0" y="26" width="10" height="10" rx="2" fill="var(--hairline)" />
+            <rect x="13" y="26" width="10" height="10" rx="2" fill="var(--hairline)" />
+            <rect x="26" y="26" width="10" height="10" rx="2" fill="var(--hairline)" />
+          </svg>
+          <span class="brand-wordmark">batırım</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-circle-btn js-sound-toggle" type="button" aria-label="Ses" title="Ses (M)">
+            <span class="sound-bars" aria-hidden="true"><span class="sound-bar"></span><span class="sound-bar"></span><span class="sound-bar"></span></span>
+          </button>
+          <button class="icon-circle-btn theme-circle-btn js-theme-toggle" type="button" aria-label="Tema" title="Tema (T)">
+            <span class="theme-dot-core" aria-hidden="true"></span>
+          </button>
+          <button id="btn-lobby-leave" class="icon-circle-btn" type="button" aria-label="Odadan çık" title="Odadan Çık">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lobby-card">
+        <div class="room-code-hero">
+          <span class="room-code-eyebrow">BATIRIM ODA KODU</span>
+          <div id="lobby-code-display" class="room-code-giant">----</div>
+          <div class="copy-actions">
+            <button id="btn-copy-link" class="chip-btn" type="button">DAVET LİNKİNİ KOPYALA</button>
+            <button id="btn-copy-code" class="chip-btn" type="button">KODU KOPYALA</button>
+          </div>
+        </div>
+
+        <div class="lobby-chapter-bar">
+          <span id="lobby-chapter-label" class="chapter-tag">BÖLÜM 01</span>
+          <span class="chapter-meta-pill">5 GEMİ · 17 BÖLME</span>
+        </div>
+
+        <div class="players-grid">
+          <div id="lobby-p1-card" class="player-card p1">
+            <div class="player-card-head">
+              <span class="player-slot-label">KAPTAN 01</span>
+              <span id="lobby-p1-dot" class="presence-dot"></span>
+            </div>
+            <div id="lobby-p1-name" class="player-card-name">---</div>
+            <div class="player-card-stats">
+              <div class="pstat"><span>TOPLAM</span><strong id="lobby-p1-total">0</strong></div>
+              <div class="pstat"><span>ZAFER</span><strong id="lobby-p1-wins">0</strong></div>
+            </div>
+            <div id="lobby-p1-ready" class="ready-pill">BEKLENİYOR</div>
+          </div>
+
+          <div id="lobby-p2-card" class="player-card p2">
+            <div class="player-card-head">
+              <span class="player-slot-label">KAPTAN 02</span>
+              <span id="lobby-p2-dot" class="presence-dot"></span>
+            </div>
+            <div id="lobby-p2-name" class="player-card-name empty">BEKLENİYOR...</div>
+            <div class="player-card-stats">
+              <div class="pstat"><span>TOPLAM</span><strong id="lobby-p2-total">0</strong></div>
+              <div class="pstat"><span>ZAFER</span><strong id="lobby-p2-wins">0</strong></div>
+            </div>
+            <div id="lobby-p2-ready" class="ready-pill">BOŞ</div>
+          </div>
+        </div>
+
+        <button id="btn-lobby-ready" class="cta-btn lobby-ready-btn" type="button">BÖLÜM 01 — HAZIRIM</button>
+        <p id="lobby-hint-line" class="lobby-hint-line">İkiniz de hazır olduğunuzda filo dizilimi aynı anda başlar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCREEN 3: LIVE 2-PLAYER GAMEPLAY (DRAG PLACEMENT + SINGLE BATTLE GRID)
+       ======================================================================== -->
+  <section id="screen-game" class="screen" aria-label="Oyun Ekranı">
+    <main class="game-shell">
+      <!-- 1. SPACIOUS TOP HEADER BAR -->
+      <header class="game-topbar">
+        <div class="brand-lockup">
+          <svg class="brand-svg" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="0" y="0" width="10" height="10" rx="2" fill="var(--hairline)" />
+            <rect x="13" y="0" width="10" height="10" rx="2" fill="var(--hairline)" />
+            <rect x="26" y="0" width="10" height="10" rx="2" fill="var(--p2)" />
+            <circle cx="31" cy="5" r="2.2" fill="var(--bg)" />
+            <rect x="0" y="13" width="36" height="10" rx="2" fill="var(--p1)" />
+            <rect x="0" y="26" width="10" height="10" rx="2" fill="var(--hairline)" />
+            <rect x="13" y="26" width="10" height="10" rx="2" fill="var(--hairline)" />
+            <rect x="26" y="26" width="10" height="10" rx="2" fill="var(--hairline)" />
+          </svg>
+          <span class="brand-wordmark">batırım</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-circle-btn js-sound-toggle" type="button" aria-label="Ses" title="Ses (M)">
+            <span class="sound-bars" aria-hidden="true"><span class="sound-bar"></span><span class="sound-bar"></span><span class="sound-bar"></span></span>
+          </button>
+          <button class="icon-circle-btn theme-circle-btn js-theme-toggle" type="button" aria-label="Tema" title="Tema (T)">
+            <span class="theme-dot-core" aria-hidden="true"></span>
+          </button>
+          <button id="btn-game-leave" class="icon-circle-btn" type="button" aria-label="Odadan çık" title="Odadan Çık">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2. FRAMELESS OPEN SCORE & FLEET INTEGRITY STRIP -->
+      <section class="open-score-strip" aria-label="Skor ve Filo Durumu">
+        <div class="open-score-row">
+          <div id="score-col-p1" class="player-score-col p1">
+            <div class="player-score-line">
+              <span class="score-dot" aria-hidden="true"></span>
+              <span id="hud-p1-name" class="score-name">KAPTAN 1</span>
+              <span id="hud-p1-score" class="score-live-num">0</span>
+            </div>
+            <span id="hud-p1-total" class="score-total">TOPLAM: 0</span>
+          </div>
+
+          <div class="chapter-center-label">
+            <span id="hud-chapter" class="chapter-center-text">BÖLÜM 01</span>
+          </div>
+
+          <div id="score-col-p2" class="player-score-col p2">
+            <div class="player-score-line">
+              <span id="hud-p2-score" class="score-live-num">0</span>
+              <span id="hud-p2-name" class="score-name">KAPTAN 2</span>
+              <span class="score-dot" aria-hidden="true"></span>
+            </div>
+            <span id="hud-p2-total" class="score-total">TOPLAM: 0</span>
+          </div>
+        </div>
+
+        <div class="tug-bar-row" aria-label="Filo Sağlamlığı">
+          <span id="hull-p1" class="tug-pct p1">17/17</span>
+          <div class="tug-bar">
+            <div id="tug-p1" class="tug-fill p1"></div>
+            <div id="tug-p2" class="tug-fill p2"></div>
+          </div>
+          <span id="hull-p2" class="tug-pct p2">17/17</span>
+        </div>
+      </section>
+
+      <!-- 3. COMPACT TURN BANNER + RIGHT-SIDE EYE TOGGLE (BATTLE PHASE ONLY) -->
+      <div id="turn-eye-bar" class="turn-eye-bar">
+        <div id="turn-pill" class="turn-pill my-turn" role="status" aria-live="polite">
+          <span class="turn-pulse-dot" aria-hidden="true"></span>
+          <span id="turn-pill-text">SENİN SIRAN · ATEŞ ET</span>
+        </div>
+
+        <button id="btn-eye-toggle" class="eye-toggle-btn" type="button" aria-pressed="false" title="Kendi Filonu Hayalet Katman Olarak Göster/Gizle (G)">
+          <span class="eye-notif-dot" aria-hidden="true"></span>
+          <svg id="eye-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>FİLOM</span>
+        </button>
+      </div>
+
+      <!-- 4. MAIN 10x10 BOARD STAGE -->
+      <section class="monolith-stage" aria-label="10x10 Amiral Battı Izgarası">
+        <div id="board-wrapper" class="board-wrapper">
+          <div class="axis-cols" aria-hidden="true">
+            <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span>
+            <span>F</span><span>G</span><span>H</span><span>I</span><span>J</span>
+          </div>
+          <div class="axis-rows" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+          </div>
+
+          <div class="board-core">
+            <span class="crop-mark tl" aria-hidden="true"></span>
+            <span class="crop-mark tr" aria-hidden="true"></span>
+            <span class="crop-mark bl" aria-hidden="true"></span>
+            <span class="crop-mark br" aria-hidden="true"></span>
+            <div id="monolith-sheen" class="monolith-sheen" aria-hidden="true"></div>
+
+            <div id="board-grid" class="board-grid" role="grid" aria-label="10x10 Deniz Izgarası">
+              <!-- Opponent Turn Kinetic Radar Scanline -->
+              <div class="radar-scanline" aria-hidden="true"></div>
+
+              <!-- Turn Transition Light Sweep -->
+              <div id="turn-sweep-fx" class="turn-sweep-fx" aria-hidden="true"></div>
+
+              <!-- My Spring-Physics Targeting Reticle -->
+              <div id="my-reticle" class="reticle" aria-hidden="true">
+                <div class="my-reticle-box"></div>
+              </div>
+
+              <!-- Floating FX Layer -->
+              <div id="board-fx-layer" class="board-fx-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CONTEXTUAL CONTROLS (DRAG HANGAR vs BATTLE ENEMY TRACKER) -->
+      <section class="control-dock" aria-label="Kontroller">
+        <!-- Placement Hangar -->
+        <div id="placement-panel" class="placement-panel">
+          <div class="placement-hint">GEMİLERİ SÜRÜKLE · DÖNDÜRMEK İÇİN ÜSTÜNE DOKUN</div>
+          <div id="ship-dock" class="ship-dock" role="group" aria-label="Filo Hangarı"></div>
+          <div class="placement-actions">
+            <button id="btn-random" class="util-btn" type="button">RASTGELE</button>
+            <button id="btn-clear" class="util-btn" type="button">TEMİZLE</button>
+            <button id="btn-fleet-ready" class="util-btn primary" type="button" disabled>FİLO HAZIR</button>
+          </div>
+          <div id="opp-placement-status" class="opp-placement-status">RAKİP FİLOSUNU DİZİYOR...</div>
+        </div>
+
+        <!-- Battle Enemy Fleet Tracker -->
+        <div id="battle-panel" class="battle-panel">
+          <div class="fleet-tracker-row">
+            <div id="fleet-silhouettes" class="fleet-silhouettes" aria-label="Düşman Filosu"></div>
+            <button id="btn-ping" class="util-btn" type="button" title="Radar Ping Gönder (P)">PİNG [P]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CALM BOTTOM STATUS BAR -->
+      <footer class="telemetry-footer" aria-label="Oyun Durumu">
+        <div class="telemetry-left">
+          <span class="conn-dot js-hud-conn" title="Bağlantı Durumu"></span>
+          <span id="hud-timer" class="hud-timer">00:00</span>
+        </div>
+
+        <span id="hud-remaining" class="telemetry-center">5 GEMİ KALDI</span>
+
+        <div class="telemetry-right">
+          <button id="hud-room-chip" class="room-code-chip" type="button" title="Davet Linkini Kopyala">#----</button>
+        </div>
+      </footer>
+    </main>
+  </section>
+
+  <!-- ========================================================================
+       SYNCHRONIZED 3 - 2 - 1 - ATEŞ COUNTDOWN OVERLAY
+       ======================================================================== -->
+  <div id="countdown-overlay" class="countdown-overlay" aria-live="assertive">
+    <div id="countdown-eyebrow" class="countdown-eyebrow">batırım · BÖLÜM 01</div>
+    <div id="countdown-num" class="countdown-num">3</div>
+    <div class="countdown-versus">
+      <span id="cd-p1" style="color:var(--p1)">KAPTAN 1</span>
+      <span style="opacity:0.4">VS</span>
+      <span id="cd-p2" style="color:var(--p2)">KAPTAN 2</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       ROUND END & CUMULATIVE PROGRESSION MODAL
+       ======================================================================== -->
+  <div id="round-end-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="re-title">
+    <div class="modal-card">
+      <div id="re-eyebrow" class="modal-eyebrow">BÖLÜM 01 TAMAMLANDI</div>
+      <h2 id="re-title" class="modal-title">KAZANDIN.</h2>
+      <div id="re-series" class="series-tally">SERİ SKORU: 1 — 0</div>
+
+      <div class="compare-grid">
+        <div class="compare-col p1">
+          <div id="re-p1-name" class="compare-name">KAPTAN 1</div>
+          <div class="compare-rows">
+            <div class="c-row"><span>İsabet (+1)</span><strong id="re-p1-hits">0</strong></div>
+            <div class="c-row"><span>Batırılan (+3)</span><strong id="re-p1-sunk">0</strong></div>
+            <div class="c-row"><span>Zafer Bonusu</span><strong id="re-p1-winbonus">+0</strong></div>
+            <div class="c-row highlight"><span>Bölüm Puanı</span><strong id="re-p1-rscore">+0</strong></div>
+          </div>
+          <div class="cumulative-box">
+            <span>KÜMÜLATİF TOPLAM</span>
+            <strong id="re-p1-total">0</strong>
+          </div>
+        </div>
+
+        <div class="compare-col p2">
+          <div id="re-p2-name" class="compare-name">KAPTAN 2</div>
+          <div class="compare-rows">
+            <div class="c-row"><span>İsabet (+1)</span><strong id="re-p2-hits">0</strong></div>
+            <div class="c-row"><span>Batırılan (+3)</span><strong id="re-p2-sunk">0</strong></div>
+            <div class="c-row"><span>Zafer Bonusu</span><strong id="re-p2-winbonus">+0</strong></div>
+            <div class="c-row highlight"><span>Bölüm Puanı</span><strong id="re-p2-rscore">+0</strong></div>
+          </div>
+          <div class="cumulative-box">
+            <span>KÜMÜLATİF TOPLAM</span>
+            <strong id="re-p2-total">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="re-partner-ready" class="partner-ready-banner">RAKİP HAZIR!</div>
+
+      <div class="modal-footer-row">
+        <button id="btn-next-round" class="cta-btn lobby-ready-btn" type="button">BÖLÜM 02'YE HAZIRIM</button>
+        <button id="btn-re-leave" class="cta-btn secondary" type="button">ODADAN ÇIK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EMBEDDED FIREBASE CONFIGURATION & CONSTANTS
+      // =========================================================================
+      const USER_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyAhsiLVE4bMTcLEvErUD-AYwuxZkcXnIVs",
+        authDomain: "kare09.firebaseapp.com",
+        projectId: "kare09",
+        storageBucket: "kare09.firebasestorage.app",
+        messagingSenderId: "441913931726",
+        appId: "1:441913931726:web:fdebf0ced1e04348245d9f",
+        measurementId: "G-5G0G46NP08"
+      };
+
+      const ROOMS_COLLECTION = 'kare09_rooms';
+      const DOC_PREFIX = 'BAT_';
+
+      const LS_NAME_KEY = 'batirim_name';
+      const LS_PREFS_KEY = 'batirim_prefs_v2';
+      const LS_ACTIVE_ROOM_KEY = 'batirim_active_room';
+
+      const SHIPS_DEF = [
+        { id: 'amiral',    name: 'AMİRAL',    short: 'AMR', size: 5 },
+        { id: 'kruvazor',  name: 'KRUVAZÖR',  short: 'KRV', size: 4 },
+        { id: 'muhrip',    name: 'MUHRİP',    short: 'MHR', size: 3 },
+        { id: 'denizalti', name: 'DENİZALTI', short: 'DNZ', size: 3 },
+        { id: 'hucumbot',  name: 'HÜCUMBOT',  short: 'HCM', size: 2 }
+      ];
+      const TOTAL_SEGMENTS = 17;
+
+      const THEMES = [
+        { id: 'kagit',    name: 'KAĞIT',    bg: '#F4F1EA', p1: ['#E03A26', '#141413', '#FF766B'], p2: ['#1B49D4', '#141413', '#60A5FA'] },
+        { id: 'klein',    name: 'KLEIN',    bg: '#002FA7', p1: ['#FF5E4D', '#F4F1EA', '#FF9996'], p2: ['#2EE6A6', '#F4F1EA', '#8CFCEB'] },
+        { id: 'obsidyen', name: 'OBSİDYEN', bg: '#0C0C0E', p1: ['#FF2E54', '#F2F2F0', '#FF7597'], p2: ['#2BC4FF', '#F2F2F0', '#7DD3FC'] }
+      ];
+
+      // =========================================================================
+      // 2. SAFE HELPERS (STORAGE, CLIPBOARD, SILENT PWA FALLBACK)
+      // =========================================================================
+      const SafeStorage = {
+        get(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+        set(key, val) { try { window.localStorage.setItem(key, val); } catch (e) {} },
+        remove(key) { try { window.localStorage.removeItem(key); } catch (e) {} }
+      };
+
+      function copyTextSafe(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) return true;
+        } catch (e) {}
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function generateRoomCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let out = '';
+        for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
+      }
+
+      const SilentPwaSupport = {
+        renderPng(size) {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return null;
+
+          ctx.fillStyle = '#F4F1EA';
+          ctx.fillRect(0, 0, size, size);
+
+          const pad = size * 0.20;
+          const inner = size - pad * 2;
+          const gap = inner * (9 / 108);
+          const cell = (inner - gap * 2) / 3;
+          const r = cell * (6 / 30);
+
+          function roundRect(x, y, w, h, rad, fill) {
+            ctx.fillStyle = fill;
+            ctx.beginPath();
+            ctx.moveTo(x + rad, y);
+            ctx.lineTo(x + w - rad, y);
+            ctx.arcTo(x + w, y, x + w, y + rad, rad);
+            ctx.lineTo(x + w, y + h - rad);
+            ctx.arcTo(x + w, y + h, x + w - rad, y + h, rad);
+            ctx.lineTo(x + rad, y + h);
+            ctx.arcTo(x, y + h, x, y + h - rad, rad);
+            ctx.lineTo(x, y + rad);
+            ctx.arcTo(x, y, x + rad, y, rad);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          roundRect(pad, pad, cell, cell, r, 'rgba(20,20,19,0.14)');
+          roundRect(pad + cell + gap, pad, cell, cell, r, 'rgba(20,20,19,0.14)');
+          roundRect(pad + (cell + gap) * 2, pad, cell, cell, r, '#1B49D4');
+          ctx.fillStyle = '#F4F1EA';
+          ctx.beginPath();
+          ctx.arc(pad + (cell + gap) * 2 + cell / 2, pad + cell / 2, cell * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+
+          roundRect(pad, pad + cell + gap, inner, cell, r, '#E03A26');
+
+          for (let c = 0; c < 3; c++) {
+            roundRect(pad + c * (cell + gap), pad + (cell + gap) * 2, cell, cell, r, 'rgba(20,20,19,0.14)');
+          }
+          return canvas.toDataURL('image/png');
+        },
+
+        async init() {
+          try {
+            const png180 = this.renderPng(180);
+            const png512 = this.renderPng(512);
+            if (!png180) return;
+
+            const manifestEl = document.getElementById('app-manifest');
+            if (manifestEl && typeof Blob !== 'undefined' && URL && URL.createObjectURL) {
+              const manifest = {
+                name: 'batırım',
+                short_name: 'batırım',
+                description: 'İki Kişilik Amiral Battı',
+                start_url: './',
+                display: 'standalone',
+                background_color: '#F4F1EA',
+                theme_color: '#F4F1EA',
+                icons: [
+                  { src: png180, sizes: '180x180', type: 'image/png', purpose: 'any' },
+                  { src: png512 || png180, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                ]
+              };
+              const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+              manifestEl.setAttribute('href', URL.createObjectURL(blob));
+            }
+
+            const appleLink = document.getElementById('apple-touch-icon');
+            if (appleLink && typeof fetch === 'function') {
+              let staticExists = false;
+              try {
+                const res = await fetch('apple-touch-icon.png', { method: 'HEAD', cache: 'no-store' });
+                const ct = (res.headers.get('content-type') || '').toLowerCase();
+                staticExists = res.ok && (!ct || ct.indexOf('image/') === 0);
+              } catch (e) { staticExists = false; }
+              if (!staticExists) appleLink.setAttribute('href', png180);
+            }
+          } catch (e) {}
+        }
+      };
+
+      // =========================================================================
+      // 3. PROCEDURAL WEB AUDIO NAVAL SYNTHESIZER
+      // =========================================================================
+      class NavalSoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
+          this.streakScale = [329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
+        }
+
+        ensure() {
+          if (!this.enabled) return null;
+          try {
+            if (!this.ctx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              if (!Ctx) return null;
+              this.ctx = new Ctx();
+            }
+            if (this.ctx.state === 'suspended') this.ctx.resume().catch(function () {});
+            return this.ctx;
+          } catch (e) { return null; }
+        }
+
+        playTick() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1050, t);
+            osc.frequency.exponentialRampToValueAtTime(320, t + 0.018);
+            g.gain.setValueAtTime(0.038, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.024);
+          } catch (e) {}
+        }
+
+        playPickup() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(360, t);
+            osc.frequency.exponentialRampToValueAtTime(640, t + 0.045);
+            g.gain.setValueAtTime(0.065, t);
+            g.gain.exponentialRampToValueAtTime(0.0004, t + 0.055);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.06);
+          } catch (e) {}
+        }
+
+        playSnap() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(540, t);
+            osc.frequency.exponentialRampToValueAtTime(220, t + 0.048);
+            g.gain.setValueAtTime(0.10, t);
+            g.gain.exponentialRampToValueAtTime(0.0005, t + 0.058);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.062);
+          } catch (e) {}
+        }
+
+        playRotate() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(620, t);
+            osc.frequency.exponentialRampToValueAtTime(920, t + 0.04);
+            g.gain.setValueAtTime(0.075, t);
+            g.gain.exponentialRampToValueAtTime(0.0005, t + 0.05);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.055);
+          } catch (e) {}
+        }
+
+        playInvalid() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(145, t);
+            osc.frequency.exponentialRampToValueAtTime(86, t + 0.09);
+            g.gain.setValueAtTime(0.08, t);
+            g.gain.exponentialRampToValueAtTime(0.0005, t + 0.10);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.11);
+          } catch (e) {}
+        }
+
+        playTurnSwitch(isMyTurn) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            if (isMyTurn) {
+              // Ascending crisp 2-tone chime
+              [523.25, 659.25].forEach(function (f, i) {
+                const st = t + i * 0.075;
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, st);
+                g.gain.setValueAtTime(0.001, st);
+                g.gain.linearRampToValueAtTime(0.085, st + 0.01);
+                g.gain.exponentialRampToValueAtTime(0.0004, st + 0.24);
+                osc.connect(g).connect(ctx.destination);
+                osc.start(st); osc.stop(st + 0.26);
+              });
+            } else {
+              // Soft muted radar ping
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(440, t);
+              osc.frequency.exponentialRampToValueAtTime(340, t + 0.16);
+              g.gain.setValueAtTime(0.045, t);
+              g.gain.exponentialRampToValueAtTime(0.0004, t + 0.18);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(t); osc.stop(t + 0.19);
+            }
+          } catch (e) {}
+        }
+
+        playSonarPing(isGo) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            if (!isGo) {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(980, t);
+              osc.frequency.exponentialRampToValueAtTime(940, t + 0.40);
+              g.gain.setValueAtTime(0.001, t);
+              g.gain.linearRampToValueAtTime(0.10, t + 0.008);
+              g.gain.exponentialRampToValueAtTime(0.0004, t + 0.44);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(t); osc.stop(t + 0.46);
+            } else {
+              [523.25, 659.25, 783.99, 1046.50].forEach(function (f, i) {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, t + i * 0.03);
+                g.gain.setValueAtTime(0.001, t + i * 0.03);
+                g.gain.linearRampToValueAtTime(0.09, t + i * 0.03 + 0.014);
+                g.gain.exponentialRampToValueAtTime(0.0004, t + i * 0.03 + 0.46);
+                osc.connect(g).connect(ctx.destination);
+                osc.start(t + i * 0.03); osc.stop(t + i * 0.03 + 0.48);
+              });
+            }
+          } catch (e) {}
+        }
+
+        playMissSplash() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const len = Math.floor(ctx.sampleRate * 0.24);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.8);
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.Q.setValueAtTime(1.8, t);
+            bp.frequency.setValueAtTime(920, t);
+            bp.frequency.exponentialRampToValueAtTime(280, t + 0.22);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.14, t);
+            g.gain.exponentialRampToValueAtTime(0.0005, t + 0.24);
+            src.connect(bp).connect(g).connect(ctx.destination);
+            src.start(t);
+
+            const drop = ctx.createOscillator();
+            const dg = ctx.createGain();
+            drop.type = 'sine';
+            drop.frequency.setValueAtTime(260, t + 0.04);
+            drop.frequency.exponentialRampToValueAtTime(520, t + 0.14);
+            dg.gain.setValueAtTime(0.045, t + 0.04);
+            dg.gain.exponentialRampToValueAtTime(0.0004, t + 0.16);
+            drop.connect(dg).connect(ctx.destination);
+            drop.start(t + 0.04); drop.stop(t + 0.17);
+          } catch (e) {}
+        }
+
+        playHit(streak) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const sIdx = Math.min(this.streakScale.length - 1, Math.max(0, (streak || 1) - 1));
+            const harmFreq = this.streakScale[sIdx];
+
+            const imp = ctx.createOscillator();
+            const ig = ctx.createGain();
+            imp.type = 'triangle';
+            imp.frequency.setValueAtTime(210, t);
+            imp.frequency.exponentialRampToValueAtTime(62, t + 0.15);
+            ig.gain.setValueAtTime(0.20, t);
+            ig.gain.exponentialRampToValueAtTime(0.0006, t + 0.16);
+            imp.connect(ig).connect(ctx.destination);
+            imp.start(t); imp.stop(t + 0.17);
+
+            const bell = ctx.createOscillator();
+            const bg = ctx.createGain();
+            bell.type = 'sine';
+            bell.frequency.setValueAtTime(harmFreq, t + 0.015);
+            bg.gain.setValueAtTime(0.001, t + 0.015);
+            bg.gain.linearRampToValueAtTime(0.11, t + 0.025);
+            bg.gain.exponentialRampToValueAtTime(0.0005, t + 0.36);
+            bell.connect(bg).connect(ctx.destination);
+            bell.start(t + 0.015); bell.stop(t + 0.38);
+          } catch (e) {}
+        }
+
+        playSunk() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const sub = ctx.createOscillator();
+            const sg = ctx.createGain();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(118, t);
+            sub.frequency.exponentialRampToValueAtTime(38, t + 0.55);
+            sg.gain.setValueAtTime(0.24, t);
+            sg.gain.exponentialRampToValueAtTime(0.0005, t + 0.60);
+            sub.connect(sg).connect(ctx.destination);
+            sub.start(t); sub.stop(t + 0.62);
+
+            [261.63, 329.63, 392.00, 523.25].forEach(function (f, i) {
+              const st = t + 0.05 + i * 0.055;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(f, st);
+              g.gain.setValueAtTime(0.001, st);
+              g.gain.linearRampToValueAtTime(0.085, st + 0.018);
+              g.gain.exponentialRampToValueAtTime(0.0004, st + 0.58);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(st); osc.stop(st + 0.60);
+            });
+          } catch (e) {}
+        }
+
+        playThemeWipe() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const len = Math.floor(ctx.sampleRate * 0.18);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.Q.setValueAtTime(2.4, t);
+            bp.frequency.setValueAtTime(550, t);
+            bp.frequency.exponentialRampToValueAtTime(2600, t + 0.18);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.10, t);
+            g.gain.exponentialRampToValueAtTime(0.0006, t + 0.18);
+            src.connect(bp).connect(g).connect(ctx.destination);
+            src.start(t);
+          } catch (e) {}
+        }
+
+        playVictoryFanfare() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const t = ctx.currentTime;
+            const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+            notes.forEach(function (f, i) {
+              const st = t + i * 0.07;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(f, st);
+              g.gain.setValueAtTime(0.001, st);
+              g.gain.linearRampToValueAtTime(0.085, st + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0004, st + 1.35);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(st); osc.stop(st + 1.40);
+            });
+          } catch (e) {}
+        }
+      }
+
+      // =========================================================================
+      // 4. GEOMETRIC CONFETTI CANVAS ENGINE
+      // =========================================================================
+      class SwissConfetti {
+        constructor(canvas) {
+          this.canvas = canvas;
+          this.ctx = canvas ? canvas.getContext('2d') : null;
+          this.particles = [];
+          this.running = false;
+          this.resize();
+          window.addEventListener('resize', () => this.resize());
+        }
+
+        resize() {
+          if (!this.canvas || !this.ctx) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.w = window.innerWidth;
+          this.h = window.innerHeight;
+          this.canvas.width = this.w * dpr;
+          this.canvas.height = this.h * dpr;
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        launch(colors, count) {
+          if (!this.ctx) return;
+          const shapes = ['square', 'bar', 'cross', 'circle'];
+          const cx = this.w * 0.5;
+          const cy = this.h * 0.45;
+          const n = count || 84;
+          for (let i = 0; i < n; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 3.2 + Math.random() * 10.5;
+            this.particles.push({
+              x: cx + (Math.random() - 0.5) * 50,
+              y: cy + (Math.random() - 0.5) * 50,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 4.0,
+              size: 5 + Math.random() * 8,
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.22,
+              shape: shapes[i % shapes.length],
+              color: colors[i % colors.length],
+              alpha: 1,
+              drag: 0.975,
+              gravity: 0.20 + Math.random() * 0.08
+            });
+          }
+          if (!this.running) { this.running = true; this.loop(); }
+        }
+
+        loop() {
+          if (!this.ctx) return;
+          this.ctx.clearRect(0, 0, this.w, this.h);
+          let alive = 0;
+          for (let i = 0; i < this.particles.length; i++) {
+            const p = this.particles[i];
+            p.vx *= p.drag; p.vy = p.vy * p.drag + p.gravity;
+            p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+            if (p.y > this.h * 0.72) p.alpha -= 0.024;
+            if (p.alpha <= 0) continue;
+            alive++;
+            this.ctx.save();
+            this.ctx.translate(p.x, p.y);
+            this.ctx.rotate(p.rot);
+            this.ctx.globalAlpha = Math.max(0, p.alpha);
+            this.ctx.fillStyle = p.color;
+            this.ctx.strokeStyle = p.color;
+            this.ctx.lineWidth = 2;
+            const s = p.size;
+            if (p.shape === 'square') this.ctx.fillRect(-s / 2, -s / 2, s, s);
+            else if (p.shape === 'bar') this.ctx.fillRect(-s * 0.85, -s * 0.2, s * 1.7, s * 0.4);
+            else if (p.shape === 'circle') { this.ctx.beginPath(); this.ctx.arc(0, 0, s * 0.45, 0, Math.PI * 2); this.ctx.stroke(); }
+            else { this.ctx.beginPath(); this.ctx.moveTo(-s / 2, 0); this.ctx.lineTo(s / 2, 0); this.ctx.moveTo(0, -s / 2); this.ctx.lineTo(0, s / 2); this.ctx.stroke(); }
+            this.ctx.restore();
+          }
+          if (alive > 0) requestAnimationFrame(() => this.loop());
+          else { this.running = false; this.particles = []; this.ctx.clearRect(0, 0, this.w, this.h); }
+        }
+      }
+
+      // =========================================================================
+      // 5. SPRING-PHYSICS RETICLE + DESKTOP 3D TILT
+      // =========================================================================
+      class MotionEngine {
+        constructor(wrapperEl, sheenEl, reticleEl) {
+          this.wrapperEl = wrapperEl;
+          this.sheenEl = sheenEl;
+          this.reticleEl = reticleEl;
+          this.st = { x: 0, y: 0, w: 0, h: 0, tx: 0, ty: 0, tw: 0, th: 0, vx: 0, vy: 0, init: false };
+          this.tilt = { rx: 0, ry: 0, trx: 0, try: 0 };
+          this.isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+          this.recoiling = false;
+          this.bindTilt();
+          this.loop();
+        }
+
+        bindTilt() {
+          if (this.isCoarse || !this.wrapperEl || !this.sheenEl) return;
+          document.addEventListener('mousemove', (e) => {
+            const rect = this.wrapperEl.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width * 0.9)));
+            const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height * 0.9)));
+            this.tilt.trx = -ny * 2.6;
+            this.tilt.try = nx * 2.6;
+            this.sheenEl.style.setProperty('--sheen-x', (((e.clientX - rect.left) / rect.width) * 100) + '%');
+            this.sheenEl.style.setProperty('--sheen-y', (((e.clientY - rect.top) / rect.height) * 100) + '%');
+          });
+          document.addEventListener('mouseleave', () => { this.tilt.trx = 0; this.tilt.try = 0; });
+        }
+
+        recoil() {
+          if (!this.wrapperEl) return;
+          this.recoiling = true;
+          this.wrapperEl.style.transform = '';
+          this.wrapperEl.classList.remove('anim-recoil');
+          void this.wrapperEl.offsetWidth;
+          this.wrapperEl.classList.add('anim-recoil');
+          setTimeout(() => { this.recoiling = false; this.wrapperEl.classList.remove('anim-recoil'); }, 440);
+        }
+
+        hideReticle() {
+          if (this.reticleEl) this.reticleEl.classList.remove('active');
+        }
+
+        snap(cellEl, immediate) {
+          if (!cellEl || !this.reticleEl) return;
+          const x = cellEl.offsetLeft;
+          const y = cellEl.offsetTop;
+          const w = cellEl.offsetWidth;
+          const h = cellEl.offsetHeight;
+          if (w === 0) return;
+          this.st.tx = x; this.st.ty = y; this.st.tw = w; this.st.th = h;
+          if (!this.st.init || immediate) {
+            this.st.x = x; this.st.y = y; this.st.w = w; this.st.h = h;
+            this.st.vx = 0; this.st.vy = 0; this.st.init = true;
+          }
+          this.reticleEl.classList.add('active');
+        }
+
+        loop() {
+          const st = this.st;
+          if (st.init && this.reticleEl) {
+            st.vx = (st.vx + (st.tx - st.x) * 0.27) * 0.65;
+            st.vy = (st.vy + (st.ty - st.y) * 0.27) * 0.65;
+            st.x += st.vx; st.y += st.vy;
+            st.w += (st.tw - st.w) * 0.35;
+            st.h += (st.th - st.h) * 0.35;
+            const sx = 1 + Math.min(0.14, Math.abs(st.vx) * 0.008) - Math.min(0.08, Math.abs(st.vy) * 0.004);
+            const sy = 1 + Math.min(0.14, Math.abs(st.vy) * 0.008) - Math.min(0.08, Math.abs(st.vx) * 0.004);
+            this.reticleEl.style.width = st.w + 'px';
+            this.reticleEl.style.height = st.h + 'px';
+            this.reticleEl.style.transform = 'translate3d(' + st.x.toFixed(2) + 'px, ' + st.y.toFixed(2) + 'px, 0) scale(' + sx.toFixed(3) + ', ' + sy.toFixed(3) + ')';
+          }
+          if (!this.isCoarse && !this.recoiling && this.wrapperEl) {
+            this.tilt.rx += (this.tilt.trx - this.tilt.rx) * 0.09;
+            this.tilt.ry += (this.tilt.try - this.tilt.ry) * 0.09;
+            this.wrapperEl.style.transform = 'rotateX(' + this.tilt.rx.toFixed(3) + 'deg) rotateY(' + this.tilt.ry.toFixed(3) + 'deg)';
+          }
+          requestAnimationFrame(() => this.loop());
+        }
+      }
+
+      // =========================================================================
+      // 6. MAIN BATIRIM TWO-PLAYER CONTROLLER
+      // =========================================================================
+      class BatirimArena {
+        constructor() {
+          this.fb = null;
+          this.app = null;
+          this.auth = null;
+          this.db = null;
+          this.user = null;
+          this.roomUnsub = null;
+
+          this.roomCode = null;
+          this.roomData = null;
+          this.myKey = 'p1';
+          this.myName = (SafeStorage.get(LS_NAME_KEY) || '').trim();
+          this.urlRoomCode = null;
+
+          // Placement & Whole-Block Drag State
+          this.localShips = []; // [{ id, size, cells: [], horizontal: bool }]
+          this.drag = null;     // { source, shipId, size, horizontal, grabOffset, originalShip, startX, startY, startTime, isDragging, pointerType, previewCells, previewValid }
+
+          // Battle UI State (Single Grid + Eye Ghost Overlay)
+          this.showOwnFleet = false;
+          this.selectedIdx = 44;
+
+          // Synced Event Deduplication
+          this.lastShotId = null;
+          this.lastPingId = null;
+          this.lastCountdownToken = null;
+          this.lastRoundPlacingInit = 0;
+          this.lastRoundBattleInit = 0;
+          this.lastRoundEndShown = 0;
+          this.prevTurn = null;
+          this.prevP1Score = 0;
+          this.prevP2Score = 0;
+
+          this.themeIndex = 0;
+          this.hudTimerInterval = null;
+          this.toastTimer = null;
+          this.busyTransaction = false;
+
+          this.sound = new NavalSoundEngine();
+          this.confetti = new SwissConfetti(document.getElementById('confetti-canvas'));
+
+          this.cacheDOM();
+          this.buildGridAndShipDock();
+          this.motion = new MotionEngine(this.boardWrapperEl, this.monolithSheenEl, this.myReticleEl);
+
+          this.loadPreferences();
+          this.bindEvents();
+          this.readUrlRoomParam();
+          SilentPwaSupport.init();
+          this.initFirebase();
+        }
+
+        cacheDOM() {
+          this.screenEntry = document.getElementById('screen-entry');
+          this.screenLobby = document.getElementById('screen-lobby');
+          this.screenGame = document.getElementById('screen-game');
+
+          this.metaThemeColorEl = document.getElementById('meta-theme-color');
+          this.themeWipeEl = document.getElementById('theme-wipe');
+          this.dragGhostEl = document.getElementById('drag-ghost');
+          this.toastPillEl = document.getElementById('toast-pill');
+          this.toastTextEl = document.getElementById('toast-text');
+          this.connPillEl = document.getElementById('conn-pill');
+          this.connTextEl = document.getElementById('conn-text');
+          this.hudConnDots = document.querySelectorAll('.js-hud-conn');
+
+          this.inputName = document.getElementById('input-name');
+          this.inputRoomCode = document.getElementById('input-room-code');
+          this.btnCreateRoom = document.getElementById('btn-create-room');
+          this.btnJoinRoom = document.getElementById('btn-join-room');
+
+          this.lobbyCodeDisplay = document.getElementById('lobby-code-display');
+          this.lobbyChapterLabel = document.getElementById('lobby-chapter-label');
+          this.btnCopyLink = document.getElementById('btn-copy-link');
+          this.btnCopyCode = document.getElementById('btn-copy-code');
+          this.btnLobbyReady = document.getElementById('btn-lobby-ready');
+          this.lobbyHintLine = document.getElementById('lobby-hint-line');
+          this.btnLobbyLeave = document.getElementById('btn-lobby-leave');
+
+          this.countdownOverlay = document.getElementById('countdown-overlay');
+          this.countdownEyebrow = document.getElementById('countdown-eyebrow');
+          this.countdownNum = document.getElementById('countdown-num');
+          this.cdP1 = document.getElementById('cd-p1');
+          this.cdP2 = document.getElementById('cd-p2');
+
+          this.scoreColP1 = document.getElementById('score-col-p1');
+          this.scoreColP2 = document.getElementById('score-col-p2');
+          this.hudChapter = document.getElementById('hud-chapter');
+          this.hudP1Name = document.getElementById('hud-p1-name');
+          this.hudP2Name = document.getElementById('hud-p2-name');
+          this.hudP1Total = document.getElementById('hud-p1-total');
+          this.hudP2Total = document.getElementById('hud-p2-total');
+          this.hudP1Score = document.getElementById('hud-p1-score');
+          this.hudP2Score = document.getElementById('hud-p2-score');
+          this.hullP1 = document.getElementById('hull-p1');
+          this.hullP2 = document.getElementById('hull-p2');
+          this.tugP1 = document.getElementById('tug-p1');
+          this.tugP2 = document.getElementById('tug-p2');
+          this.btnGameLeave = document.getElementById('btn-game-leave');
+
+          this.turnEyeBar = document.getElementById('turn-eye-bar');
+          this.turnPill = document.getElementById('turn-pill');
+          this.turnPillText = document.getElementById('turn-pill-text');
+          this.btnEyeToggle = document.getElementById('btn-eye-toggle');
+          this.eyeIconSvg = document.getElementById('eye-icon-svg');
+
+          this.boardWrapperEl = document.getElementById('board-wrapper');
+          this.monolithSheenEl = document.getElementById('monolith-sheen');
+          this.boardEl = document.getElementById('board-grid');
+          this.turnSweepFx = document.getElementById('turn-sweep-fx');
+          this.myReticleEl = document.getElementById('my-reticle');
+          this.fxLayerEl = document.getElementById('board-fx-layer');
+
+          this.placementPanel = document.getElementById('placement-panel');
+          this.shipDockEl = document.getElementById('ship-dock');
+          this.btnRandom = document.getElementById('btn-random');
+          this.btnClear = document.getElementById('btn-clear');
+          this.btnFleetReady = document.getElementById('btn-fleet-ready');
+          this.oppPlacementStatus = document.getElementById('opp-placement-status');
+
+          this.battlePanel = document.getElementById('battle-panel');
+          this.fleetSilhouettesEl = document.getElementById('fleet-silhouettes');
+          this.btnPing = document.getElementById('btn-ping');
+
+          this.hudTimer = document.getElementById('hud-timer');
+          this.hudRemaining = document.getElementById('hud-remaining');
+          this.hudRoomChip = document.getElementById('hud-room-chip');
+
+          this.reModal = document.getElementById('round-end-modal');
+          this.reEyebrow = document.getElementById('re-eyebrow');
+          this.reTitle = document.getElementById('re-title');
+          this.reSeries = document.getElementById('re-series');
+          this.rePartnerReady = document.getElementById('re-partner-ready');
+          this.btnNextRound = document.getElementById('btn-next-round');
+          this.btnReLeave = document.getElementById('btn-re-leave');
+
+          if (this.myName && this.inputName) this.inputName.value = this.myName;
+        }
+
+        buildGridAndShipDock() {
+          this.cellEls = new Array(100);
+          const frag = document.createDocumentFragment();
+          for (let idx = 0; idx < 100; idx++) {
+            const r = Math.floor(idx / 10);
+            const c = idx % 10;
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            cell.dataset.idx = idx;
+            cell.dataset.r = r;
+            cell.dataset.c = c;
+            cell.setAttribute('role', 'gridcell');
+
+            const ownGhost = document.createElement('span');
+            ownGhost.className = 'cell-own-ghost';
+            cell.appendChild(ownGhost);
+
+            const ship = document.createElement('span');
+            ship.className = 'cell-ship';
+            cell.appendChild(ship);
+
+            const ring = document.createElement('span');
+            ring.className = 'cell-ring';
+            cell.appendChild(ring);
+
+            const mark = document.createElement('span');
+            mark.className = 'cell-mark';
+            cell.appendChild(mark);
+
+            const incBadge = document.createElement('span');
+            incBadge.className = 'cell-incoming-badge';
+            cell.appendChild(incBadge);
+
+            cell.addEventListener('pointerenter', (e) => {
+              if (e.pointerType === 'mouse' && this.roomData && this.roomData.status === 'playing' && this.roomData.turn === this.myKey) {
+                this.selectedIdx = idx;
+                this.motion.snap(cell, false);
+                this.renderBoard(false);
+              }
+            });
+
+            cell.addEventListener('pointerdown', (e) => {
+              e.preventDefault();
+              this.onGridPointerDown(e, idx);
+            });
+
+            this.cellEls[idx] = cell;
+            frag.appendChild(cell);
+          }
+          this.boardEl.appendChild(frag);
+
+          // Build Tactile Whole-Block Ship Hangar
+          this.shipDockItems = {};
+          const dFrag = document.createDocumentFragment();
+          SHIPS_DEF.forEach((def) => {
+            const item = document.createElement('div');
+            item.className = 'ship-block-item';
+            item.dataset.shipId = def.id;
+            let segs = '';
+            for (let i = 0; i < def.size; i++) segs += '<i></i>';
+            item.innerHTML = '<span class="ship-block-segs">' + segs + '</span><span class="ship-block-meta">' + def.short + ' · ' + def.size + '</span>';
+
+            item.addEventListener('pointerdown', (e) => {
+              e.preventDefault();
+              this.onDockPointerDown(e, def);
+            });
+
+            this.shipDockItems[def.id] = item;
+            dFrag.appendChild(item);
+          });
+          this.shipDockEl.appendChild(dFrag);
+        }
+
+        /* ----------------------------------------------------------------------
+           FIREBASE v10.12.2 INITIALIZATION
+           ---------------------------------------------------------------------- */
+        async initFirebase() {
+          try {
+            this.setConnStatus('connecting', 'BAĞLANIYOR...');
+            const mods = await Promise.all([
+              import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+              import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+              import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+            ]);
+
+            this.fb = {
+              initializeApp: mods[0].initializeApp,
+              getAuth: mods[1].getAuth,
+              signInAnonymously: mods[1].signInAnonymously,
+              getFirestore: mods[2].getFirestore,
+              doc: mods[2].doc,
+              getDoc: mods[2].getDoc,
+              setDoc: mods[2].setDoc,
+              updateDoc: mods[2].updateDoc,
+              onSnapshot: mods[2].onSnapshot,
+              runTransaction: mods[2].runTransaction
+            };
+
+            this.app = this.fb.initializeApp(USER_FIREBASE_CONFIG);
+            this.auth = this.fb.getAuth(this.app);
+            this.db = this.fb.getFirestore(this.app);
+
+            const cred = await this.fb.signInAnonymously(this.auth);
+            this.user = cred.user;
+
+            this.setConnStatus('online', 'ÇEVRİMİÇİ');
+            this.btnCreateRoom.disabled = false;
+            this.btnJoinRoom.disabled = false;
+
+            await this.attemptAutoReconnect();
+          } catch (err) {
+            console.error('Firebase init error:', err);
+            this.setConnStatus('offline', 'BAĞLANTI HATASI');
+            this.showToast('BULUT BAĞLANTISI KURULAMADI', true);
+          }
+        }
+
+        getRoomDocRef(code) {
+          return this.fb.doc(this.db, ROOMS_COLLECTION, DOC_PREFIX + code.toUpperCase().trim());
+        }
+
+        setConnStatus(state, text) {
+          if (this.connPillEl) {
+            this.connPillEl.classList.remove('online', 'offline');
+            if (state === 'online') this.connPillEl.classList.add('online');
+            if (state === 'offline') this.connPillEl.classList.add('offline');
+          }
+          if (this.connTextEl) this.connTextEl.textContent = text;
+          this.hudConnDots.forEach(function (dot) {
+            dot.classList.remove('online', 'offline');
+            if (state === 'online') dot.classList.add('online');
+            if (state === 'offline') dot.classList.add('offline');
+          });
+        }
+
+        readUrlRoomParam() {
+          try {
+            const params = new URLSearchParams(window.location.search);
+            const oda = (params.get('oda') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+            if (oda.length === 4) {
+              this.urlRoomCode = oda;
+              this.inputRoomCode.value = oda;
+            }
+          } catch (e) {}
+        }
+
+        async attemptAutoReconnect() {
+          if (!this.user || !this.fb) return;
+          const targetCode = this.urlRoomCode || SafeStorage.get(LS_ACTIVE_ROOM_KEY);
+          if (!targetCode || targetCode.length !== 4) return;
+
+          if (this.urlRoomCode && this.myName) {
+            this.inputRoomCode.value = this.urlRoomCode;
+            await this.joinRoom(true);
+            return;
+          }
+
+          if (!this.urlRoomCode) {
+            try {
+              const snap = await this.fb.getDoc(this.getRoomDocRef(targetCode));
+              if (snap.exists()) {
+                const d = snap.data();
+                if ((d.players && d.players.p1 && d.players.p1.uid === this.user.uid) ||
+                    (d.players && d.players.p2 && d.players.p2.uid === this.user.uid)) {
+                  this.myKey = d.players.p1 && d.players.p1.uid === this.user.uid ? 'p1' : 'p2';
+                  document.body.dataset.me = this.myKey;
+                  this.subscribeToRoom(targetCode);
+                  return;
+                }
+              }
+              SafeStorage.remove(LS_ACTIVE_ROOM_KEY);
+            } catch (e) {}
+          }
+        }
+
+        /* ----------------------------------------------------------------------
+           GLOBAL EVENTS, DRAG LISTENERS & KEYBOARD SHORTCUTS
+           ---------------------------------------------------------------------- */
+        bindEvents() {
+          document.querySelectorAll('.js-sound-toggle').forEach((btn) => {
+            btn.addEventListener('click', () => this.toggleSound());
+          });
+          document.querySelectorAll('.js-theme-toggle').forEach((btn) => {
+            btn.addEventListener('click', (e) => this.cycleTheme(e));
+          });
+
+          this.btnCreateRoom.addEventListener('click', () => this.createRoom());
+          this.btnJoinRoom.addEventListener('click', () => this.joinRoom(false));
+          this.inputRoomCode.addEventListener('input', () => {
+            this.inputRoomCode.value = this.inputRoomCode.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+          });
+          this.inputRoomCode.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.joinRoom(false); });
+          this.inputName.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              if (this.inputRoomCode.value.trim().length === 4) this.joinRoom(false);
+              else this.createRoom();
+            }
+          });
+          this.inputName.addEventListener('change', () => {
+            const clean = this.inputName.value.trim().toUpperCase().slice(0, 12);
+            if (clean) { this.myName = clean; SafeStorage.set(LS_NAME_KEY, clean); }
+          });
+
+          this.btnCopyLink.addEventListener('click', () => this.copyRoomLink(this.btnCopyLink));
+          this.btnCopyCode.addEventListener('click', () => this.copyRoomCode(this.btnCopyCode));
+          this.btnLobbyReady.addEventListener('click', () => this.toggleLobbyReady());
+          this.btnLobbyLeave.addEventListener('click', () => this.leaveRoom());
+
+          this.btnGameLeave.addEventListener('click', () => this.leaveRoom());
+          this.hudRoomChip.addEventListener('click', () => this.copyRoomLink(this.hudRoomChip, 'KOPYALANDI'));
+
+          this.btnEyeToggle.addEventListener('click', () => this.toggleOwnFleetOverlay());
+          this.btnRandom.addEventListener('click', () => this.randomizeLocalFleet());
+          this.btnClear.addEventListener('click', () => this.clearLocalFleet());
+          this.btnFleetReady.addEventListener('click', () => this.submitFleetReady());
+          this.btnPing.addEventListener('click', () => this.sendPing(this.selectedIdx));
+
+          this.btnNextRound.addEventListener('click', () => this.toggleNextRoundReady());
+          this.btnReLeave.addEventListener('click', () => this.leaveRoom());
+
+          // Global Pointer Move / Up / Cancel for Whole-Block Ship Dragging
+          window.addEventListener('pointermove', (e) => this.onGlobalPointerMove(e), { passive: false });
+          window.addEventListener('pointerup', (e) => this.onGlobalPointerUp(e));
+          window.addEventListener('pointercancel', (e) => this.onGlobalPointerUp(e));
+
+          window.addEventListener('resize', () => {
+            if (this.screenGame.classList.contains('active') && this.roomData && this.roomData.status === 'playing' && this.roomData.turn === this.myKey) {
+              this.motion.snap(this.cellEls[this.selectedIdx], true);
+            }
+          });
+
+          window.addEventListener('keydown', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+            const k = e.key;
+            if (k === 't' || k === 'T') { e.preventDefault(); this.cycleTheme(); return; }
+            if (k === 'm' || k === 'M') { e.preventDefault(); this.toggleSound(); return; }
+
+            if (!this.screenGame.classList.contains('active') || !this.roomData || this.roomData.status !== 'playing') return;
+
+            if (k === 'g' || k === 'G') { e.preventDefault(); this.toggleOwnFleetOverlay(); return; }
+            if (k === 'p' || k === 'P') { e.preventDefault(); this.sendPing(this.selectedIdx); return; }
+
+            const r = Math.floor(this.selectedIdx / 10);
+            const c = this.selectedIdx % 10;
+            if (k === 'ArrowUp' || k === 'w' || k === 'W') { e.preventDefault(); this.moveBattleCursor(((r + 9) % 10) * 10 + c); }
+            else if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); this.moveBattleCursor(((r + 1) % 10) * 10 + c); }
+            else if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); this.moveBattleCursor(r * 10 + ((c + 9) % 10)); }
+            else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); this.moveBattleCursor(r * 10 + ((c + 1) % 10)); }
+            else if (k === ' ' || k === 'Enter') { e.preventDefault(); this.fireAtCell(this.selectedIdx); }
+          });
+        }
+
+        moveBattleCursor(idx) {
+          this.selectedIdx = idx;
+          this.sound.playTick();
+          if (this.roomData && this.roomData.turn === this.myKey) {
+            this.motion.snap(this.cellEls[idx], false);
+          }
+          this.renderBoard(false);
+        }
+
+        getSanitizedName() {
+          const raw = this.inputName.value.trim().toUpperCase().slice(0, 12);
+          return raw || ('KAPTAN ' + Math.floor(10 + Math.random() * 89));
+        }
+
+        /* ----------------------------------------------------------------------
+           ROOM CREATION, JOINING & SNAPSHOT SYNC
+           ---------------------------------------------------------------------- */
+        createEmptyPlayer(uid, name) {
+          return {
+            uid: uid,
+            name: name,
+            ready: false,
+            fleetReady: false,
+            ships: [],
+            shotsReceived: {},
+            sunkShipIds: [],
+            roundScore: 0,
+            roundHits: 0,
+            roundSunk: 0,
+            streak: 0,
+            totalScore: 0,
+            roundsWon: 0,
+            lastSeen: Date.now()
+          };
+        }
+
+        async createRoom() {
+          if (!this.user || !this.fb) return;
+          const name = this.getSanitizedName();
+          this.myName = name;
+          this.inputName.value = name;
+          SafeStorage.set(LS_NAME_KEY, name);
+
+          this.btnCreateRoom.disabled = true;
+          try {
+            let code = generateRoomCode();
+            let ref = this.getRoomDocRef(code);
+            const existing = await this.fb.getDoc(ref);
+            if (existing.exists()) { code = generateRoomCode(); ref = this.getRoomDocRef(code); }
+
+            const roomDoc = {
+              code: code,
+              game: 'batirim',
+              status: 'lobby',
+              round: 1,
+              starter: 'p1',
+              turn: 'p1',
+              countdownStartAt: 0,
+              startedAt: 0,
+              lastWinner: null,
+              lastShot: null,
+              lastPing: null,
+              players: { p1: this.createEmptyPlayer(this.user.uid, name), p2: null }
+            };
+
+            await this.fb.setDoc(ref, roomDoc);
+            this.myKey = 'p1';
+            document.body.dataset.me = 'p1';
+            this.subscribeToRoom(code);
+            this.sound.playTick();
+            this.showToast('ODA KURULDU · ' + code);
+          } catch (err) {
+            console.error('createRoom error:', err);
+            this.showToast('ODA KURULAMADI', true);
+          } finally {
+            this.btnCreateRoom.disabled = false;
+          }
+        }
+
+        async joinRoom(silentFail) {
+          if (!this.user || !this.fb) return;
+          const code = this.inputRoomCode.value.trim().toUpperCase();
+          if (code.length !== 4) {
+            if (!silentFail) { this.showToast('4 HANELİ ODA KODU GİR', true); this.inputRoomCode.focus(); }
+            return;
+          }
+
+          const name = this.getSanitizedName();
+          this.myName = name;
+          this.inputName.value = name;
+          SafeStorage.set(LS_NAME_KEY, name);
+
+          this.btnJoinRoom.disabled = true;
+          try {
+            const ref = this.getRoomDocRef(code);
+            let assignedKey = 'p2';
+
+            await this.fb.runTransaction(this.db, async (tx) => {
+              const snap = await tx.get(ref);
+              if (!snap.exists()) throw new Error('NOT_FOUND');
+              const data = snap.data();
+              const p1 = data.players ? data.players.p1 : null;
+              const p2 = data.players ? data.players.p2 : null;
+
+              if (p1 && p1.uid === this.user.uid) {
+                assignedKey = 'p1';
+                tx.update(ref, { 'players.p1.name': name, 'players.p1.lastSeen': Date.now() });
+              } else if (p2 && p2.uid === this.user.uid) {
+                assignedKey = 'p2';
+                tx.update(ref, { 'players.p2.name': name, 'players.p2.lastSeen': Date.now() });
+              } else if (!p2 || !p2.uid) {
+                assignedKey = 'p2';
+                tx.update(ref, { 'players.p2': this.createEmptyPlayer(this.user.uid, name) });
+              } else {
+                throw new Error('ROOM_FULL');
+              }
+            });
+
+            this.myKey = assignedKey;
+            document.body.dataset.me = assignedKey;
+            this.subscribeToRoom(code);
+            this.sound.playTick();
+            this.showToast('ODAYA KATILDIN · ' + code);
+          } catch (err) {
+            if (!silentFail) {
+              if (err && err.message === 'NOT_FOUND') this.showToast('ODA BULUNAMADI: ' + code, true);
+              else if (err && err.message === 'ROOM_FULL') this.showToast('BU ODA DOLU (2/2)', true);
+              else this.showToast('ODAYA KATILINAMADI', true);
+            }
+          } finally {
+            this.btnJoinRoom.disabled = false;
+          }
+        }
+
+        subscribeToRoom(code) {
+          if (this.roomUnsub) { try { this.roomUnsub(); } catch (e) {} this.roomUnsub = null; }
+          this.roomCode = code;
+          SafeStorage.set(LS_ACTIVE_ROOM_KEY, code);
+
+          this.lastShotId = null;
+          this.lastPingId = null;
+          this.lastCountdownToken = null;
+          this.lastRoundPlacingInit = 0;
+          this.lastRoundBattleInit = 0;
+          this.lastRoundEndShown = 0;
+          this.prevTurn = null;
+
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('oda', code);
+            window.history.replaceState({}, '', url.toString());
+          } catch (e) {}
+
+          const ref = this.getRoomDocRef(code);
+          this.roomUnsub = this.fb.onSnapshot(
+            ref,
+            (snap) => {
+              if (!snap.exists()) {
+                this.showToast('ODA KAPATILDI', true);
+                this.leaveRoom();
+                return;
+              }
+              this.onRoomSnapshot(snap.data());
+            },
+            (err) => {
+              console.error('Snapshot error:', err);
+              this.showToast('CANLI BAĞLANTI KESİLDİ', true);
+            }
+          );
+        }
+
+        leaveRoom() {
+          if (this.roomUnsub) { try { this.roomUnsub(); } catch (e) {} this.roomUnsub = null; }
+          this.cancelActiveDrag();
+          this.stopHudTimer();
+          SafeStorage.remove(LS_ACTIVE_ROOM_KEY);
+
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('oda');
+            window.history.replaceState({}, '', url.toString());
+          } catch (e) {}
+
+          this.roomCode = null;
+          this.roomData = null;
+          this.countdownOverlay.classList.remove('active');
+          this.reModal.classList.remove('open');
+          this.switchScreen('entry');
+        }
+
+        switchScreen(name) {
+          this.screenEntry.classList.toggle('active', name === 'entry');
+          this.screenLobby.classList.toggle('active', name === 'lobby');
+          this.screenGame.classList.toggle('active', name === 'game');
+        }
+
+        /* ----------------------------------------------------------------------
+           SNAPSHOT RECONCILIATION
+           ---------------------------------------------------------------------- */
+        onRoomSnapshot(data) {
+          const prevStatus = this.roomData ? this.roomData.status : null;
+          this.roomData = data;
+
+          if (data.players && data.players.p1 && this.user && data.players.p1.uid === this.user.uid) this.myKey = 'p1';
+          else if (data.players && data.players.p2 && this.user && data.players.p2.uid === this.user.uid) this.myKey = 'p2';
+          document.body.dataset.me = this.myKey;
+
+          if (data.status === 'lobby') {
+            this.countdownOverlay.classList.remove('active');
+            this.reModal.classList.remove('open');
+            this.stopHudTimer();
+            this.switchScreen('lobby');
+            this.renderLobby(data);
+          } else if (data.status === 'placing') {
+            this.countdownOverlay.classList.remove('active');
+            this.reModal.classList.remove('open');
+            this.stopHudTimer();
+            this.switchScreen('game');
+
+            const isNewPlacing = this.lastRoundPlacingInit !== data.round;
+            if (isNewPlacing) {
+              this.lastRoundPlacingInit = data.round;
+              const me = data.players ? data.players[this.myKey] : null;
+              if (me && me.fleetReady && Array.isArray(me.ships) && me.ships.length === 5) {
+                this.localShips = me.ships.slice();
+              } else {
+                this.localShips = [];
+              }
+              this.prevP1Score = 0;
+              this.prevP2Score = 0;
+              this.prevTurn = null;
+              this.setOwnFleetOverlay(false);
+            }
+
+            this.turnEyeBar.classList.remove('visible');
+            this.placementPanel.classList.add('visible');
+            this.battlePanel.classList.remove('visible');
+            this.clearTurnBoardState();
+            this.motion.hideReticle();
+
+            this.renderGameHud(data);
+            this.renderPlacementDock();
+            this.renderBoard(isNewPlacing);
+          } else if (data.status === 'countdown') {
+            this.cancelActiveDrag();
+            this.reModal.classList.remove('open');
+            this.switchScreen('game');
+            this.renderGameHud(data);
+            this.handleCountdownPhase(data);
+          } else if (data.status === 'playing') {
+            this.countdownOverlay.classList.remove('active');
+            this.reModal.classList.remove('open');
+            this.switchScreen('game');
+
+            const isNewBattle = this.lastRoundBattleInit !== data.round || prevStatus === 'countdown';
+            if (isNewBattle) {
+              this.lastRoundBattleInit = data.round;
+              this.prevTurn = null;
+              this.setOwnFleetOverlay(false);
+            }
+
+            this.turnEyeBar.classList.add('visible');
+            this.placementPanel.classList.remove('visible');
+            this.battlePanel.classList.add('visible');
+
+            this.applyTurnVisualState(data);
+            this.renderGameHud(data);
+            this.renderEnemyFleetTracker(data);
+            this.renderBoard(isNewBattle);
+            this.startHudTimer();
+
+            if (data.turn === this.myKey) {
+              if (isNewBattle) {
+                requestAnimationFrame(() => this.motion.snap(this.cellEls[this.selectedIdx], true));
+              }
+            } else {
+              this.motion.hideReticle();
+            }
+
+            this.processLastShotFX(data);
+            this.processLastPingFX(data);
+          } else if (data.status === 'finished') {
+            this.countdownOverlay.classList.remove('active');
+            this.switchScreen('game');
+            this.stopHudTimer();
+            this.turnEyeBar.classList.add('visible');
+            this.placementPanel.classList.remove('visible');
+            this.battlePanel.classList.add('visible');
+            this.clearTurnBoardState();
+            this.motion.hideReticle();
+
+            this.renderGameHud(data);
+            this.renderEnemyFleetTracker(data);
+            this.renderBoard(false);
+            this.processLastShotFX(data);
+            this.renderRoundEndModal(data);
+          }
+        }
+
+        /* ----------------------------------------------------------------------
+           UPGRADE 3: UNMISTAKABLE COLOR-LIT TURN STATE & SWEEP TRANSITION
+           ---------------------------------------------------------------------- */
+        clearTurnBoardState() {
+          this.boardEl.classList.remove('turn-me', 'turn-foe');
+          this.boardWrapperEl.classList.remove('turn-me', 'turn-foe');
+          this.scoreColP1.classList.remove('is-active-turn', 'is-waiting');
+          this.scoreColP2.classList.remove('is-active-turn', 'is-waiting');
+        }
+
+        applyTurnVisualState(data) {
+          const isMyTurn = data.turn === this.myKey;
+          const foeKey = this.myKey === 'p1' ? 'p2' : 'p1';
+          const foe = (data.players && data.players[foeKey]) || {};
+          const me = (data.players && data.players[this.myKey]) || {};
+
+          this.boardEl.classList.toggle('turn-me', isMyTurn);
+          this.boardEl.classList.toggle('turn-foe', !isMyTurn);
+          this.boardWrapperEl.classList.toggle('turn-me', isMyTurn);
+          this.boardWrapperEl.classList.toggle('turn-foe', !isMyTurn);
+
+          // Score strip active underline + soft dim on waiting side
+          this.scoreColP1.classList.toggle('is-active-turn', data.turn === 'p1');
+          this.scoreColP1.classList.toggle('is-waiting', data.turn !== 'p1');
+          this.scoreColP2.classList.toggle('is-active-turn', data.turn === 'p2');
+          this.scoreColP2.classList.toggle('is-waiting', data.turn !== 'p2');
+
+          // Turn Banner Pill
+          this.turnPill.classList.toggle('my-turn', isMyTurn);
+          this.turnPill.classList.toggle('foe-turn', !isMyTurn);
+          if (isMyTurn) {
+            const st = me.streak || 0;
+            this.turnPillText.textContent = st >= 1 ? ('SERİ x' + (st + 1) + ' · TEKRAR ATEŞ ET!') : 'SENİN SIRAN · ATEŞ ET';
+          } else {
+            this.turnPillText.textContent = 'SIRA ' + (foe.name || 'RAKİP') + '\'DE · BEKLENİYOR';
+          }
+
+          // Fire diagonal light sweep & acoustic cue on turn change
+          if (this.prevTurn && this.prevTurn !== data.turn) {
+            this.turnSweepFx.style.setProperty('--sweep-color', isMyTurn ? 'var(--me)' : 'var(--foe)');
+            this.triggerClass(this.turnSweepFx, 'fire');
+            this.sound.playTurnSwitch(isMyTurn);
+          }
+          this.prevTurn = data.turn;
+        }
+
+        /* ----------------------------------------------------------------------
+           UPGRADE 2: EYE-TOGGLE OWN-FLEET GHOST OVERLAY
+           ---------------------------------------------------------------------- */
+        toggleOwnFleetOverlay() {
+          this.setOwnFleetOverlay(!this.showOwnFleet);
+          this.sound.playTick();
+        }
+
+        setOwnFleetOverlay(on) {
+          this.showOwnFleet = Boolean(on);
+          this.boardEl.classList.toggle('show-own-fleet', this.showOwnFleet);
+          this.btnEyeToggle.classList.toggle('active', this.showOwnFleet);
+          this.btnEyeToggle.setAttribute('aria-pressed', String(this.showOwnFleet));
+          if (this.showOwnFleet) {
+            this.btnEyeToggle.classList.remove('has-notif');
+            this.eyeIconSvg.innerHTML = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+          } else {
+            this.eyeIconSvg.innerHTML = '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>';
+          }
+        }
+
+        /* ----------------------------------------------------------------------
+           LOBBY RENDERING & READY TRANSACTION
+           ---------------------------------------------------------------------- */
+        renderLobby(data) {
+          const chStr = 'BÖLÜM ' + pad2(data.round || 1);
+          this.lobbyCodeDisplay.textContent = data.code || '----';
+          this.lobbyChapterLabel.textContent = chStr;
+
+          const p1 = data.players ? data.players.p1 : null;
+          const p2 = data.players ? data.players.p2 : null;
+          this.renderLobbyCard('p1', p1);
+          this.renderLobbyCard('p2', p2);
+
+          const me = this.myKey === 'p1' ? p1 : p2;
+          const foe = this.myKey === 'p1' ? p2 : p1;
+          const myReady = Boolean(me && me.ready);
+
+          this.btnLobbyReady.classList.toggle('is-armed', myReady);
+          if (!foe || !foe.uid) {
+            this.btnLobbyReady.textContent = myReady ? 'HAZIRSIN · RAKİP BEKLENİYOR' : (chStr + ' — HAZIRIM');
+            this.lobbyHintLine.textContent = 'Davet linkini veya 4 haneli kodu gönder; katıldığında filo dizilimi başlar.';
+          } else if (myReady && !foe.ready) {
+            this.btnLobbyReady.textContent = 'HAZIRSIN · İPTAL ET';
+            this.lobbyHintLine.textContent = foe.name + ' hazır olunca filo dizilimine geçilecek.';
+          } else if (!myReady && foe.ready) {
+            this.btnLobbyReady.textContent = chStr + ' — BAŞLAT!';
+            this.lobbyHintLine.textContent = foe.name + ' HAZIR! Dokunduğun an filo dizilimi başlar.';
+          } else {
+            this.btnLobbyReady.textContent = chStr + ' — HAZIRIM';
+            this.lobbyHintLine.textContent = 'İkiniz de hazır olduğunuzda filo dizilimi aynı anda başlar.';
+          }
+        }
+
+        renderLobbyCard(slotKey, player) {
+          const card = document.getElementById('lobby-' + slotKey + '-card');
+          const dot = document.getElementById('lobby-' + slotKey + '-dot');
+          const nameEl = document.getElementById('lobby-' + slotKey + '-name');
+          const totalEl = document.getElementById('lobby-' + slotKey + '-total');
+          const winsEl = document.getElementById('lobby-' + slotKey + '-wins');
+          const readyEl = document.getElementById('lobby-' + slotKey + '-ready');
+          if (!card) return;
+
+          if (player && player.uid) {
+            card.classList.toggle('is-ready', Boolean(player.ready));
+            dot.classList.add('live');
+            nameEl.classList.remove('empty');
+            nameEl.textContent = player.name + (slotKey === this.myKey ? ' (SEN)' : '');
+            totalEl.textContent = player.totalScore || 0;
+            winsEl.textContent = player.roundsWon || 0;
+            readyEl.textContent = player.ready ? 'HAZIR ✓' : 'BEKLENİYOR';
+          } else {
+            card.classList.remove('is-ready');
+            dot.classList.remove('live');
+            nameEl.classList.add('empty');
+            nameEl.textContent = 'KATILIM BEKLENİYOR...';
+            totalEl.textContent = '0';
+            winsEl.textContent = '0';
+            readyEl.textContent = 'BOŞ';
+          }
+        }
+
+        async toggleLobbyReady() {
+          if (!this.user || !this.fb || !this.roomCode || this.busyTransaction) return;
+          this.busyTransaction = true;
+          this.sound.playTick();
+
+          try {
+            const ref = this.getRoomDocRef(this.roomCode);
+            await this.fb.runTransaction(this.db, async (tx) => {
+              const snap = await tx.get(ref);
+              if (!snap.exists()) return;
+              const d = snap.data();
+              if (d.status !== 'lobby') return;
+
+              const foeKey = this.myKey === 'p1' ? 'p2' : 'p1';
+              const me = d.players ? d.players[this.myKey] : null;
+              const foe = d.players ? d.players[foeKey] : null;
+              if (!me) return;
+
+              const nextReady = !me.ready;
+              const bothReady = Boolean(foe && foe.uid) && nextReady && Boolean(foe.ready);
+
+              if (bothReady) {
+                tx.update(ref, {
+                  status: 'placing',
+                  'players.p1.ready': false,
+                  'players.p2.ready': false,
+                  'players.p1.fleetReady': false,
+                  'players.p2.fleetReady': false
+                });
+              } else {
+                const payload = {};
+                payload['players.' + this.myKey + '.ready'] = nextReady;
+                payload['players.' + this.myKey + '.lastSeen'] = Date.now();
+                tx.update(ref, payload);
+              }
+            });
+          } catch (err) {
+            console.error('toggleLobbyReady error:', err);
+            this.showToast('DURUM GÜNCELLENEMEDİ', true);
+          } finally {
+            this.busyTransaction = false;
+          }
+        }
+
+        /* ----------------------------------------------------------------------
+           UPGRADE 1: WHOLE-BLOCK DRAG & DROP PLACEMENT + TAP-TO-ROTATE
+           ---------------------------------------------------------------------- */
+        isMyFleetLocked() {
+          return Boolean(this.roomData && this.roomData.players && this.roomData.players[this.myKey] && this.roomData.players[this.myKey].fleetReady);
+        }
+
+        getShipCellsCandidate(anchorR, anchorC, size, horizontal) {
+          const cells = [];
+          for (let i = 0; i < size; i++) {
+            const nr = horizontal ? anchorR : anchorR + i;
+            const nc = horizontal ? anchorC + i : anchorC;
+            if (nr < 0 || nr > 9 || nc < 0 || nc > 9) return null;
+            cells.push(nr * 10 + nc);
+          }
+          return cells;
+        }
+
+        isPlacementValid(cells, ignoreShipId) {
+          if (!cells) return false;
+          for (let i = 0; i < this.localShips.length; i++) {
+            const s = this.localShips[i];
+            if (s.id === ignoreShipId) continue;
+            for (let j = 0; j < s.cells.length; j++) {
+              if (cells.indexOf(s.cells[j]) !== -1) return false;
+            }
+          }
+          return true;
+        }
+
+        findLocalShipAt(idx) {
+          for (let i = 0; i < this.localShips.length; i++) {
+            if (this.localShips[i].cells.indexOf(idx) !== -1) return this.localShips[i];
+          }
+          return null;
+        }
+
+        onDockPointerDown(e, def) {
+          if (!this.roomData || this.roomData.status !== 'placing' || this.isMyFleetLocked()) return;
+          if (this.localShips.some(function (s) { return s.id === def.id; })) return;
+
+          this.sound.playPickup();
+          this.drag = {
+            source: 'dock',
+            shipId: def.id,
+            size: def.size,
+            horizontal: true,
+            grabOffset: Math.floor(def.size / 2),
+            originalShip: null,
+            startX: e.clientX,
+            startY: e.clientY,
+            startTime: Date.now(),
+            isDragging: true,
+            pointerType: e.pointerType || 'mouse',
+            previewCells: [],
+            previewValid: false
+          };
+
+          if (this.shipDockItems[def.id]) this.shipDockItems[def.id].classList.add('dragging-source');
+          this.showDragGhost(this.drag, e.clientX, e.clientY);
+          this.updateDragPreview(e.clientX, e.clientY);
+        }
+
+        onGridPointerDown(e, idx) {
+          if (!this.roomData) return;
+
+          if (this.roomData.status === 'placing') {
+            if (this.isMyFleetLocked()) {
+              this.showToast('FİLO KİLİTLİ · RAKİP BEKLENİYOR');
+              return;
+            }
+            const ship = this.findLocalShipAt(idx);
+            if (!ship) return;
+
+            const grabOffset = Math.max(0, ship.cells.indexOf(idx));
+            this.drag = {
+              source: 'grid',
+              shipId: ship.id,
+              size: ship.size,
+              horizontal: ship.horizontal,
+              grabOffset: grabOffset,
+              tappedIdx: idx,
+              originalShip: { id: ship.id, size: ship.size, cells: ship.cells.slice(), horizontal: ship.horizontal },
+              startX: e.clientX,
+              startY: e.clientY,
+              startTime: Date.now(),
+              isDragging: false, // becomes true once pointer moves > 8px
+              pointerType: e.pointerType || 'mouse',
+              previewCells: [],
+              previewValid: false
+            };
+            return;
+          }
+
+          if (this.roomData.status === 'playing') {
+            this.selectedIdx = idx;
+            if (this.roomData.turn !== this.myKey) {
+              this.triggerClass(this.turnPill, 'anim-bounce');
+              this.sound.playInvalid();
+              return;
+            }
+            this.motion.snap(this.cellEls[idx], false);
+            this.fireAtCell(idx);
+          }
+        }
+
+        onGlobalPointerMove(e) {
+          if (!this.drag) return;
+          e.preventDefault();
+
+          const dx = e.clientX - this.drag.startX;
+          const dy = e.clientY - this.drag.startY;
+          const dist = Math.hypot(dx, dy);
+
+          if (!this.drag.isDragging && dist > 8) {
+            this.drag.isDragging = true;
+            // Lift ship off the grid dynamically so it can overlap its previous cells
+            this.localShips = this.localShips.filter((s) => s.id !== this.drag.shipId);
+            this.sound.playPickup();
+            this.showDragGhost(this.drag, e.clientX, e.clientY);
+            this.renderBoard(false);
+          }
+
+          if (this.drag.isDragging) {
+            this.positionDragGhost(e.clientX, e.clientY);
+            this.updateDragPreview(e.clientX, e.clientY);
+          }
+        }
+
+        onGlobalPointerUp(e) {
+          if (!this.drag) return;
+          const d = this.drag;
+          this.drag = null;
+
+          // Clear dock dragging highlight & hide ghost
+          if (this.shipDockItems[d.shipId]) this.shipDockItems[d.shipId].classList.remove('dragging-source');
+          this.dragGhostEl.classList.remove('active', 'invalid');
+
+          // Case 1: Quick Tap on Grid Ship -> Rotate 90° with Smart Auto-Nudge!
+          if (d.source === 'grid' && !d.isDragging) {
+            const elapsed = Date.now() - d.startTime;
+            if (elapsed < 380) {
+              this.rotateShipAtCell(d.originalShip, d.tappedIdx);
+            }
+            return;
+          }
+
+          // Case 2: Dropped after Dragging
+          const rect = this.boardEl.getBoundingClientRect();
+          const touchLift = d.pointerType === 'touch' ? 42 : 0;
+          const px = e.clientX;
+          const py = e.clientY - touchLift;
+          const insideGrid = px >= rect.left && px <= rect.right && py >= rect.top && py <= rect.bottom;
+
+          if (insideGrid && d.previewValid && d.previewCells.length === d.size) {
+            this.localShips = this.localShips.filter(function (s) { return s.id !== d.shipId; });
+            this.localShips.push({
+              id: d.shipId,
+              size: d.size,
+              cells: d.previewCells.slice(),
+              horizontal: d.horizontal
+            });
+            this.sound.playSnap();
+            this.renderPlacementDock();
+            this.renderBoard(false);
+            d.previewCells.forEach((cIdx) => this.triggerClass(this.cellEls[cIdx], 'anim-snap'));
+          } else if (!insideGrid && d.source === 'grid') {
+            // Dropped outside grid -> Return ship to hangar dock!
+            this.sound.playTick();
+            this.showToast('GEMİ HANGARA DÖNDÜ');
+            this.renderPlacementDock();
+            this.renderBoard(false);
+          } else {
+            // Invalid drop inside grid -> Restore original ship if lifted from grid
+            if (d.originalShip) {
+              this.localShips.push(d.originalShip);
+            }
+            this.sound.playInvalid();
+            this.renderPlacementDock();
+            this.renderBoard(false);
+          }
+        }
+
+        rotateShipAtCell(ship, tappedIdx) {
+          const newHoriz = !ship.horizontal;
+          const tr = Math.floor(tappedIdx / 10);
+          const tc = tappedIdx % 10;
+          const grabIdx = Math.max(0, ship.cells.indexOf(tappedIdx));
+
+          // Try pivoting around tapped cell first, then smart nudge along the new axis
+          const offsets = [0];
+          for (let step = 1; step < ship.size; step++) {
+            offsets.push(-step, step);
+          }
+
+          let rotatedCells = null;
+          for (let i = 0; i < offsets.length; i++) {
+            const shift = offsets[i];
+            const anchorR = newHoriz ? tr : (tr - grabIdx + shift);
+            const anchorC = newHoriz ? (tc - grabIdx + shift) : tc;
+            const cand = this.getShipCellsCandidate(anchorR, anchorC, ship.size, newHoriz);
+            if (this.isPlacementValid(cand, ship.id)) {
+              rotatedCells = cand;
+              break;
+            }
+          }
+
+          if (rotatedCells) {
+            this.localShips = this.localShips.map(function (s) {
+              return s.id === ship.id
+                ? { id: s.id, size: s.size, cells: rotatedCells, horizontal: newHoriz }
+                : s;
+            });
+            this.sound.playRotate();
+            this.renderBoard(false);
+            rotatedCells.forEach((cIdx) => this.triggerClass(this.cellEls[cIdx], 'anim-snap'));
+          } else {
+            this.sound.playInvalid();
+            ship.cells.forEach((cIdx) => this.triggerClass(this.cellEls[cIdx], 'anim-shake'));
+            this.showToast('DÖNDÜRMEK İÇİN ALAN YOK', true);
+          }
+        }
+
+        showDragGhost(dragObj, clientX, clientY) {
+          const cellSize = Math.max(24, this.boardEl.getBoundingClientRect().width / 10);
+          const cols = dragObj.horizontal ? dragObj.size : 1;
+          const rows = dragObj.horizontal ? 1 : dragObj.size;
+
+          this.dragGhostEl.style.gridTemplateColumns = 'repeat(' + cols + ', ' + (cellSize - 4) + 'px)';
+          this.dragGhostEl.style.gridTemplateRows = 'repeat(' + rows + ', ' + (cellSize - 4) + 'px)';
+          let html = '';
+          for (let i = 0; i < dragObj.size; i++) html += '<span class="drag-ghost-seg"></span>';
+          this.dragGhostEl.innerHTML = html;
+          this.dragGhostEl.classList.add('active');
+          this.positionDragGhost(clientX, clientY);
+        }
+
+        positionDragGhost(clientX, clientY) {
+          if (!this.drag) return;
+          const cellSize = Math.max(24, this.boardEl.getBoundingClientRect().width / 10);
+          const touchLift = this.drag.pointerType === 'touch' ? 42 : 0;
+          const offsetX = this.drag.horizontal ? (this.drag.grabOffset + 0.5) * cellSize : (0.5 * cellSize);
+          const offsetY = this.drag.horizontal ? (0.5 * cellSize) : (this.drag.grabOffset + 0.5) * cellSize;
+          const gx = clientX - offsetX;
+          const gy = clientY - touchLift - offsetY;
+          this.dragGhostEl.style.transform = 'translate3d(' + gx.toFixed(1) + 'px, ' + gy.toFixed(1) + 'px, 0) scale(1.04)';
+        }
+
+        updateDragPreview(clientX, clientY) {
+          if (!this.drag) return;
+          const rect = this.boardEl.getBoundingClientRect();
+          const touchLift = this.drag.pointerType === 'touch' ? 42 : 0;
+          const px = clientX;
+          const py = clientY - touchLift;
+
+          if (px < rect.left || px > rect.right || py < rect.top || py > rect.bottom) {
+            this.drag.previewCells = [];
+            this.drag.previewValid = false;
+            this.dragGhostEl.classList.remove('invalid');
+            this.renderBoard(false);
+            return;
+          }
+
+          const cellW = rect.width / 10;
+          const cellH = rect.height / 10;
+          const targetC = Math.max(0, Math.min(9, Math.floor((px - rect.left) / cellW)));
+          const targetR = Math.max(0, Math.min(9, Math.floor((py - rect.top) / cellH)));
+
+          const anchorR = this.drag.horizontal ? targetR : (targetR - this.drag.grabOffset);
+          const anchorC = this.drag.horizontal ? (targetC - this.drag.grabOffset) : targetC;
+
+          const cand = this.getShipCellsCandidate(anchorR, anchorC, this.drag.size, this.drag.horizontal);
+          if (cand && this.isPlacementValid(cand, this.drag.shipId)) {
+            this.drag.previewCells = cand;
+            this.drag.previewValid = true;
+            this.dragGhostEl.classList.remove('invalid');
+          } else {
+            // Partial in-bounds cells for red hatch feedback
+            const partial = [];
+            for (let i = 0; i < this.drag.size; i++) {
+              const nr = this.drag.horizontal ? anchorR : anchorR + i;
+              const nc = this.drag.horizontal ? anchorC + i : anchorC;
+              if (nr >= 0 && nr <= 9 && nc >= 0 && nc <= 9) partial.push(nr * 10 + nc);
+            }
+            this.drag.previewCells = partial;
+            this.drag.previewValid = false;
+            this.dragGhostEl.classList.add('invalid');
+          }
+
+          this.renderBoard(false);
+        }
+
+        cancelActiveDrag() {
+          if (!this.drag) return;
+          if (this.drag.originalShip && !this.localShips.some((s) => s.id === this.drag.shipId)) {
+            this.localShips.push(this.drag.originalShip);
+          }
+          if (this.shipDockItems[this.drag.shipId]) this.shipDockItems[this.drag.shipId].classList.remove('dragging-source');
+          this.drag = null;
+          this.dragGhostEl.classList.remove('active', 'invalid');
+        }
+
+        randomizeLocalFleet() {
+          if (this.isMyFleetLocked()) return;
+          const placed = [];
+          for (let i = 0; i < SHIPS_DEF.length; i++) {
+            const def = SHIPS_DEF[i];
+            let ok = false;
+            for (let tries = 0; tries < 220; tries++) {
+              const horiz = Math.random() < 0.5;
+              const r = Math.floor(Math.random() * 10);
+              const c = Math.floor(Math.random() * 10);
+              const cand = this.getShipCellsCandidate(r, c, def.size, horiz);
+              if (!cand) continue;
+              let collision = false;
+              for (let p = 0; p < placed.length; p++) {
+                for (let k = 0; k < cand.length; k++) {
+                  if (placed[p].cells.indexOf(cand[k]) !== -1) { collision = true; break; }
+                }
+                if (collision) break;
+              }
+              if (!collision) {
+                placed.push({ id: def.id, size: def.size, cells: cand, horizontal: horiz });
+                ok = true; break;
+              }
+            }
+            if (!ok) return;
+          }
+          this.localShips = placed;
+          this.sound.playSnap();
+          this.renderPlacementDock();
+          this.renderBoard(true);
+        }
+
+        clearLocalFleet() {
+          if (this.isMyFleetLocked()) return;
+          this.localShips = [];
+          this.sound.playTick();
+          this.renderPlacementDock();
+          this.renderBoard(false);
+        }
+
+        renderPlacementDock() {
+          const locked = this.isMyFleetLocked();
+          SHIPS_DEF.forEach((def) => {
+            const el = this.shipDockItems[def.id];
+            const isPlaced = this.localShips.some(function (s) { return s.id === def.id; });
+            el.classList.toggle('placed', isPlaced || locked);
+          });
+
+          const allPlaced = this.localShips.length === SHIPS_DEF.length;
+          this.btnRandom.disabled = locked;
+          this.btnClear.disabled = locked;
+          this.btnFleetReady.disabled = !allPlaced && !locked;
+          this.btnFleetReady.classList.toggle('is-armed', locked);
+          this.btnFleetReady.textContent = locked ? 'HAZIR ✓' : 'FİLO HAZIR';
+
+          const foeKey = this.myKey === 'p1' ? 'p2' : 'p1';
+          const foe = this.roomData && this.roomData.players ? this.roomData.players[foeKey] : null;
+          if (foe && foe.fleetReady) {
+            this.oppPlacementStatus.textContent = (foe.name || 'RAKİP') + ' HAZIR — SENİ BEKLİYOR';
+          } else {
+            this.oppPlacementStatus.textContent = ((foe && foe.name) || 'RAKİP') + ' FİLOSUNU DİZİYOR...';
+          }
+        }
+
+        async submitFleetReady() {
+          if (!this.user || !this.fb || !this.roomCode || this.busyTransaction) return;
+          if (this.localShips.length !== SHIPS_DEF.length) return;
+          this.busyTransaction = true;
+          this.sound.playSnap();
+
+          const cleanShips = this.localShips.map(function (s) {
+            return { id: s.id, size: s.size, cells: s.cells.slice(), horizontal: Boolean(s.horizontal) };
+          });
+
+          try {
+            const ref = this.getRoomDocRef(this.roomCode);
+            await this.fb.runTransaction(this.db, async (tx) => {
+              const snap = await tx.get(ref);
+              if (!snap.exists()) return;
+              const d = snap.data();
+              if (d.status !== 'placing') return;
+
+              const foeKey = this.myKey === 'p1' ? 'p2' : 'p1';
+              const foe = d.players ? d.players[foeKey] : null;
+              const foeReady = Boolean(foe && foe.fleetReady);
+
+              const payload = {};
+              payload['players.' + this.myKey + '.ships'] = cleanShips;
+              payload['players.' + this.myKey + '.fleetReady'] = true;
+              payload['players.' + this.myKey + '.lastSeen'] = Date.now();
+
+              if (foeReady) {
+                payload.status = 'countdown';
+                payload.countdownStartAt = Date.now();
+                payload.turn = d.starter || 'p1';
+              }
+              tx.update(ref, payload);
+            });
+          } catch (err) {
+            console.error('submitFleetReady error:', err);
+            this.showToast('FİLO KAYDEDİLEMEDİ', true);
+          } finally {
+            this.busyTransaction = false;
+          }
+        }
+
+        /* ----------------------------------------------------------------------
+           SYNCHRONIZED 3 - 2 - 1 - ATEŞ COUNTDOWN
+           ---------------------------------------------------------------------- */
+        handleCountdownPhase(data) {
+          const token = data.round + '_' + data.countdownStartAt;
+          if (this.lastCountdownToken === token) return;
+          this.lastCountdownToken = token;
+
+          this.countdownEyebrow.textContent = 'batırım · BÖLÜM ' + pad2(data.round || 1);
+          this.cdP1.textContent = (data.players && data.players.p1 && data.players.p1.name) || 'KAPTAN 1';
+          this.cdP2.textContent = (data.players && data.players.p2 && data.players.p2.name) || 'KAPTAN 2';
+          this.countdownOverlay.classList.add('active');
+
+          const steps = [
+            { text: '3', delay: 0, go: false },
+            { text: '2', delay: 820, go: false },
+            { text: '1', delay: 1640, go: false },
+            { text: 'ATEŞ!', delay: 2460, go: true }
+          ];
+
+          steps.forEach((step) => {
+            setTimeout(() => {
+              if (this.lastCountdownToken !== token) return;
+              this.countdownNum.textContent = step.text;
+              this.countdownNum.classList.toggle('go', step.go);
+              this.countdownNum.classList.remove('pop');
+              void this.countdownNum.offsetWidth;
+              this.countdownNum.classList.add('pop');
+              this.sound.playSonarPing(step.go);
+            }, step.delay);
+          });
+
+          const finishDelay = this.myKey === 'p1' ? 3120 : 3460;
+          setTimeout(() => {
+            if (this.lastCountdownToken !== token) return;
+            this.transitionCountdownToPlaying(data.round);
+          }, finishDelay);
+        }
+
+        async transitionCountdownToPlaying(expectedRound) {
+          if (!this.user || !this.fb || !this.roomCode) return;
+          try {
+            const ref = this.getRoomDocRef(this.roomCode);
+            await this.fb.runTransaction(this.db, async (tx) => {
+              const snap = await tx.get(ref);
+              if (!snap.exists()) return;
+              const d = snap.data();
+              if (d.status === 'countdown' && d.round === expectedRound) {
+                tx.update(ref, { status: 'playing', startedAt: Date.now() });
+              }
+            });
+          } catch (e) {}
+        }
+
+        /* ----------------------------------------------------------------------
+           HUD, ENEMY FLEET TRACKER & SINGLE 10x10 BOARD RENDERING
+           ---------------------------------------------------------------------- */
+        renderGameHud(data) {
+          const p1 = (data.players && data.players.p1) || {};
+          const p2 = (data.players && data.players.p2) || {};
+          const s1 = p1.roundScore || 0;
+          const s2 = p2.roundScore || 0;
+
+          this.hudChapter.textContent = 'BÖLÜM ' + pad2(data.round || 1);
+          if (!this.hudRoomChip.classList.contains('copied')) {
+            this.hudRoomChip.textContent = '#' + (data.code || '----');
+          }
+
+          this.hudP1Name.textContent = p1.name || 'KAPTAN 1';
+          this.hudP2Name.textContent = p2.name || 'KAPTAN 2';
+          this.hudP1Total.textContent = 'TOPLAM: ' + (p1.totalScore || 0);
+          this.hudP2Total.textContent = 'TOPLAM: ' + (p2.totalScore || 0);
+
+          if (s1 !== this.prevP1Score) {
+            this.hudP1Score.textContent = s1;
+            this.triggerClass(this.hudP1Score, 'bump');
+            this.prevP1Score = s1;
+          } else {
+            this.hudP1Score.textContent = s1;
+          }
+
+          if (s2 !== this.prevP2Score) {
+            this.hudP2Score.textContent = s2;
+            this.triggerClass(this.hudP2Score, 'bump');
+            this.prevP2Score = s2;
+          } else {
+            this.hudP2Score.textContent = s2;
+          }
+
+          const p1HitsRec = Object.values(p1.shotsReceived || {}).filter(function (v) { return v === 'hit'; }).length;
+          const p2HitsRec = Object.values(p2.shotsReceived || {}).filter(function (v) { return v === 'hit'; }).length;
+          const p1Rem = Math.max(0, TOTAL_SEGMENTS - p1HitsRec);
+          const p2Rem = Math.max(0, TOTAL_SEGMENTS - p2HitsRec);
+
+          this.hullP1.textContent = p1Rem + '/17';
+          this.hullP2.textContent = p2Rem + '/17';
+
+          const sumRem = Math.max(1, p1Rem + p2Rem);
+          this.tugP1.style.width = ((p1Rem / sumRem) * 100).toFixed(1) + '%';
+          this.tugP2.style.width = ((p2Rem / sumRem) * 100).toFixed(1) + '%';
+
+          const foeKey = this.myKey === 'p1' ? 'p2' : 'p1';
+          const foe = (data.players && data.players[foeKey]) || {};
+          const foeSunkCount = Array.isArray(foe.sunkShipIds) ? foe.sunkShipIds.length : 0;
+          this.hudRemaining.textContent = Math.max(0, 5 - foeSunkCount) + ' GEMİ KALDI';
+        }
+
+        renderEnemyFleetTracker(data) {
+          const foeKey = this.myKey === 'p1' ? 'p2' : 'p1';
+          const foe = (data.players && data.players[foeKey]) || {};
+          const sunkIds = Array.isArray(foe.sunkShipIds) ? foe.sunkShipIds : [];
+
+          let html = '';
+          SHIPS_DEF.forEach(function (def) {
+            const isSunk = sunkIds.indexOf(def.id) !== -1;
+            let bars = '';
+            for (let i = 0; i < def.size; i++) bars += '<i></i>';
+            html += '<div class="fleet-ship-item' + (isSunk ? ' sunk' : '') + '">'
+              + '<span class="fleet-ship-bars">' + bars + '</span>'
+              + '<span class="fleet-ship-label">' + def.short + '</span>'
+              + '</div>';
+          });
+          this.fleetSilhouettesEl.innerHTML = html;
+        }
+
+        renderBoard(animateEntry) {
+          if (!this.roomData) return;
+          const status = this.roomData.status;
+          const foeKey = this.myKey === 'p1' ? 'p2' : 'p1';
+          const me = (this.roomData.players && this.roomData.players[this.myKey]) || {};
+          const foe = (this.roomData.players && this.roomData.players[foeKey]) || {};
+
+          const isBattle = status === 'playing' || status === 'finished';
+          const sr = Math.floor(this.selectedIdx / 10);
+          const sc = this.selectedIdx % 10;
+
+          // Build lookup sets
+          const placedShipSet = new Set();
+          const ownGhostSet = new Set();
+          const sunkEnemySet = new Set();
+          const revealedEnemySet = new Set();
+
+          if (status === 'placing') {
+            this.localShips.forEach(function (s) {
+              s.cells.forEach(function (cIdx) { placedShipSet.add(cIdx); });
+            });
+          } else if (isBattle) {
+            // Own fleet blueprint (for Eye Toggle ghost overlay)
+            (me.ships || []).forEach(function (s) {
+              s.cells.forEach(function (cIdx) { ownGhostSet.add(cIdx); });
+            });
+            // Enemy sunk ships (or all enemy ships if finished)
+            const enemySunkIds = foe.sunkShipIds || [];
+            (foe.ships || []).forEach(function (s) {
+              const isSunk = enemySunkIds.indexOf(s.id) !== -1;
+              s.cells.forEach(function (cIdx) {
+                if (isSunk) { placedShipSet.add(cIdx); sunkEnemySet.add(cIdx); }
+                else if (status === 'finished') { placedShipSet.add(cIdx); revealedEnemySet.add(cIdx); }
+              });
+            });
+          }
+
+          const outgoingShots = isBattle ? (foe.shotsReceived || {}) : {};
+          const incomingShots = isBattle ? (me.shotsReceived || {}) : {};
+          const dragPreview = (this.drag && this.drag.isDragging) ? this.drag.previewCells : [];
+          const dragValid = Boolean(this.drag && this.drag.previewValid);
+
+          for (let idx = 0; idx < 100; idx++) {
+            const cell = this.cellEls[idx];
+            const r = Math.floor(idx / 10);
+            const c = idx % 10;
+            const outShot = outgoingShots[String(idx)];
+            const incShot = incomingShots[String(idx)];
+            const inDrag = dragPreview.indexOf(idx) !== -1;
+
+            cell.classList.toggle('is-sight', isBattle && this.roomData.turn === this.myKey && (r === sr || c === sc) && idx !== this.selectedIdx);
+            cell.classList.toggle('has-ship', placedShipSet.has(idx));
+            cell.classList.toggle('ship-enemy-reveal', revealedEnemySet.has(idx));
+            cell.classList.toggle('own-ship-ghost', ownGhostSet.has(idx));
+            cell.classList.toggle('inc-miss', incShot === 'miss');
+            cell.classList.toggle('inc-hit', incShot === 'hit');
+            cell.classList.toggle('drag-valid', inDrag && dragValid);
+            cell.classList.toggle('drag-invalid', inDrag && !dragValid);
+            cell.classList.toggle('is-hit', outShot === 'hit');
+            cell.classList.toggle('is-sunk', sunkEnemySet.has(idx));
+
+            const markEl = cell.querySelector('.cell-mark');
+            if (outShot === 'miss') {
+              if (!markEl.querySelector('.miss-ring')) markEl.innerHTML = '<span class="miss-ring"></span>';
+            } else if (outShot === 'hit') {
+              if (!markEl.querySelector('.hit-x')) {
+                markEl.innerHTML = '<svg class="hit-x" viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
+              }
+            } else {
+              if (markEl.innerHTML !== '') markEl.innerHTML = '';
+            }
+
+            if (animateEntry) {
+              cell.classList.remove('entry-hidden', 'entry-reveal');
+              cell.classList.add('entry-hidden');
+              setTimeout(function () {
+                cell.classList.remove('entry-hidden');
+                cell.classList.add('entry-reveal');
+              }, (r + c) * 18);
+            }
+          }
+        }
+
+        /* ----------------------------------------------------------------------
+           ATOMIC FIRING TRANSACTION & LIVE FX
+           ---------------------------------------------------------------------- */
+        async fireAtCell(idx) {
+          if (!this.user || !this.fb || !this.roomCode || this.busyTransaction) return;
+          if (!this.roomData || this.roomData.status !== 'playing' || this.roomData.turn !== this.myKey) return;
+
+          const foeKey = this.myKey === 'p1' ? 'p2' : 'p1';
+          const foe = this.roomData.players ? this.roomData.players[foeKey] : null;
+          if (foe && foe.shotsReceived && foe.shotsReceived[String(idx)]) {
+            this.sound.playTick();
+            return;
+          }
+
+          this.busyTransaction = true;
+          try {
+            const ref = this.getRoomDocRef(this.roomCode);
+            await this.fb.runTransaction(this.db, async (tx) => {
+              const snap = await tx.get(ref);
+              if (!snap.exists()) return;
+              const d = snap.data();
+              if (d.status !== 'playing' || d.turn !== this.myKey) return;
+
+              const attacker = d.players[this.myKey];
+              const defender = d.players[foeKey];
+              const shots = Object.assign({}, defender.shotsReceived || {});
+              if (shots[String(idx)]) return;
+
+              let hitShip = null;
+              const ships = defender.ships || [];
+              for (let i = 0; i < ships.length; i++) {
+                if (ships[i].cells.indexOf(idx) !== -1) { hitShip = ships[i]; break; }
+              }
+
+              const isHit = Boolean(hitShip);
+              shots[String(idx)] = isHit ? 'hit' : 'miss';
+
+              const sunkIds = Array.isArray(defender.sunkShipIds) ? defender.sunkShipIds.slice() : [];
+              let newlySunkShip = null;
+              if (isHit && hitShip && sunkIds.indexOf(hitShip.id) === -1) {
+                const allHit = hitShip.cells.every(function (cIdx) { return shots[String(cIdx)] === 'hit'; });
+                if (allHit) {
+                  sunkIds.push(hitShip.id);
+                  newlySunkShip = hitShip;
+                }
+              }
+
+              const nextStreak = isHit ? ((attacker.streak || 0) + 1) : 0;
+              let pts = 0;
+              if (isHit) pts += 1;
+              if (newlySunkShip) pts += 3;
+
+              const totalHitsOnDef = Object.values(shots).filter(function (v) { return v === 'hit'; }).length;
+              const isVictory = totalHitsOnDef >= TOTAL_SEGMENTS;
+              if (isVictory) pts += 10;
+
+              const nextRoundScore = (attacker.roundScore || 0) + pts;
+              const nextRoundHits = (attacker.roundHits || 0) + (isHit ? 1 : 0);
+              const nextRoundSunk = (attacker.roundSunk || 0) + (newlySunkShip ? 1 : 0);
+
+              const payload = {
+                turn: isHit ? this.myKey : foeKey,
+                lastShot: {
+                  idx: idx,
+                  by: this.myKey,
+                  target: foeKey,
+                  result: newlySunkShip ? 'sunk' : (isHit ? 'hit' : 'miss'),
+                  hitShipId: hitShip ? hitShip.id : null,
+                  sunkShip: newlySunkShip ? { id: newlySunkShip.id, cells: newlySunkShip.cells } : null,
+                  streak: nextStreak,
+                  points: pts,
+                  ts: Date.now(),
+                  id: Date.now() + '_' + Math.random().toString(36).slice(2, 7)
+                }
+              };
+
+              payload['players.' + foeKey + '.shotsReceived'] = shots;
+              payload['players.' + foeKey + '.sunkShipIds'] = sunkIds;
+              payload['players.' + this.myKey + '.streak'] = nextStreak;
+              payload['players.' + this.myKey + '.roundScore'] = nextRoundScore;
+              payload['players.' + this.myKey + '.roundHits'] = nextRoundHits;
+              payload['players.' + this.myKey + '.roundSunk'] = nextRoundSunk;
+              payload['players.' + this.myKey + '.lastSeen'] = Date.now();
+
+              if (isVictory) {
+                const p1Final = this.myKey === 'p1' ? nextRoundScore : (d.players.p1.roundScore || 0);
+                const p2Final = this.myKey === 'p2' ? nextRoundScore : (d.players.p2.roundScore || 0);
+
+                payload.status = 'finished';
+                payload.lastWinner = this.myKey;
+                payload['players.p1.totalScore'] = (d.players.p1.totalScore || 0) + p1Final;
+                payload['players.p2.totalScore'] = (d.players.p2.totalScore || 0) + p2Final;
+                payload['players.' + this.myKey + '.roundsWon'] = (attacker.roundsWon || 0) + 1;
+                payload['players.p1.ready'] = false;
+                payload['players.p2.ready'] = false;
+              }
+
+              tx.update(ref, payload);
+            });
+          } catch (err) {
+            console.error('fireAtCell error:', err);
+            this.showToast('ATIŞ GÖNDERİLEMEDİ', true);
+          } finally {
+            this.busyTransaction = false;
+          }
+        }
+
+        processLastShotFX(data) {
+          const shot = data.lastShot;
+          if (!shot || !shot.id || shot.id === this.lastShotId) return;
+          this.lastShotId = shot.id;
+
+          const isMyShot = shot.by === this.myKey;
+          const cell = this.cellEls[shot.idx];
+
+          if (isMyShot) {
+            // My outgoing shot on the single battle grid
+            if (shot.result === 'miss') {
+              this.sound.playMissSplash();
+              if (cell) {
+                const ring = cell.querySelector('.cell-ring');
+                ring.style.setProperty('--ring-color', 'var(--muted)');
+                this.triggerClass(ring, 'fire');
+              }
+            } else {
+              this.motion.recoil();
+              if (shot.result === 'sunk') {
+                this.sound.playSunk();
+                const theme = THEMES[this.themeIndex];
+                this.confetti.launch(shot.by === 'p1' ? theme.p1 : theme.p2, 46);
+              } else {
+                this.sound.playHit(shot.streak || 1);
+              }
+
+              if (cell) {
+                const ring = cell.querySelector('.cell-ring');
+                ring.style.setProperty('--ring-color', 'var(--me)');
+                this.triggerClass(ring, 'fire');
+
+                const cx = cell.offsetLeft + cell.offsetWidth / 2;
+                const cy = cell.offsetTop + cell.offsetHeight / 2;
+                const pop = document.createElement('div');
+                pop.className = 'fx-float ' + shot.by;
+                pop.style.left = cx + 'px';
+                pop.style.top = cy + 'px';
+                pop.textContent = shot.streak >= 2 ? ('SERİ x' + shot.streak + '!') : '+1 İSABET';
+                this.fxLayerEl.appendChild(pop);
+                setTimeout(function () { pop.remove(); }, 1000);
+              }
+
+              if (shot.result === 'sunk' && shot.sunkShip) {
+                const def = SHIPS_DEF.find(function (d) { return d.id === shot.sunkShip.id; });
+                const shipName = def ? def.name : 'GEMİ';
+                if (Array.isArray(shot.sunkShip.cells)) {
+                  shot.sunkShip.cells.forEach((cIdx, step) => {
+                    setTimeout(() => this.triggerClass(this.cellEls[cIdx], 'anim-domino'), step * 50);
+                  });
+                }
+                const banner = document.createElement('div');
+                banner.className = 'sunk-banner ' + shot.by;
+                banner.textContent = shipName + ' BATIRILDI! +3';
+                this.fxLayerEl.appendChild(banner);
+                setTimeout(function () { banner.remove(); }, 1380);
+                this.showToast(shipName + ' BATIRILDI!');
+              }
+            }
+          } else {
+            // Opponent fired at MY fleet -> Audio + Toast + Recoil + Eye Notif Dot
+            if (!this.showOwnFleet) {
+              this.btnEyeToggle.classList.add('has-notif');
+            }
+            if (shot.result === 'miss') {
+              this.sound.playMissSplash();
+              this.showToast('RAKİP ISKALADI — SIRA SENDE!');
+            } else {
+              this.motion.recoil();
+              const def = SHIPS_DEF.find(function (d) { return d.id === shot.hitShipId; });
+              const shipName = def ? def.name : 'GEMİN';
+              if (shot.result === 'sunk') {
+                this.sound.playSunk();
+                this.showToast(shipName + ' BATTI!', true);
+              } else {
+                this.sound.playHit(1);
+                this.showToast(shipName + ' İSABET ALDI!', true);
+              }
+            }
+          }
+        }
+
+        async sendPing(idx) {
+          if (!this.user || !this.fb || !this.roomCode || !this.roomData || this.roomData.status !== 'playing') return;
+          const pingObj = { idx: idx, by: this.myKey, ts: Date.now(), id: Date.now() + '_' + Math.random().toString(36).slice(2, 6) };
+          try { await this.fb.updateDoc(this.getRoomDocRef(this.roomCode), { lastPing: pingObj }); } catch (e) {}
+        }
+
+        processLastPingFX(data) {
+          const ping = data.lastPing;
+          if (!ping || !ping.id || ping.id === this.lastPingId) return;
+          if (Date.now() - (ping.ts || 0) > 5000) { this.lastPingId = ping.id; return; }
+          this.lastPingId = ping.id;
+
+          const cell = this.cellEls[ping.idx];
+          if (!cell) return;
+          const cx = cell.offsetLeft + cell.offsetWidth / 2;
+          const cy = cell.offsetTop + cell.offsetHeight / 2;
+          const color = ping.by === 'p1' ? 'var(--p1)' : 'var(--p2)';
+
+          this.sound.playSonarPing(false);
+          [0, 150].forEach((delay) => {
+            setTimeout(() => {
+              const ring = document.createElement('span');
+              ring.className = 'ping-sonar';
+              ring.style.left = cx + 'px';
+              ring.style.top = cy + 'px';
+              ring.style.setProperty('--ping-color', color);
+              this.fxLayerEl.appendChild(ring);
+              setTimeout(function () { ring.remove(); }, 1100);
+            }, delay);
+          });
+        }
+
+        /* ----------------------------------------------------------------------
+           ROUND END MODAL & NEXT ROUND PROGRESSION
+           ---------------------------------------------------------------------- */
+        renderRoundEndModal(data) {
+          const p1 = (data.players && data.players.p1) || {};
+          const p2 = (data.players && data.players.p2) || {};
+          const winner = data.lastWinner || 'p1';
+          const nextRoundStr = 'BÖLÜM ' + pad2((data.round || 1) + 1);
+
+          const isFirstOpen = this.lastRoundEndShown !== data.round;
+          if (isFirstOpen) {
+            this.lastRoundEndShown = data.round;
+            this.sound.playVictoryFanfare();
+            const theme = THEMES[this.themeIndex];
+            const palette = winner === 'p1' ? theme.p1 : theme.p2;
+            setTimeout(() => this.confetti.launch(palette, 95), 220);
+          }
+
+          this.reEyebrow.textContent = 'batırım · BÖLÜM ' + pad2(data.round || 1) + ' TAMAMLANDI';
+          this.reTitle.classList.remove('win-p1', 'win-p2');
+          if (winner === 'p1') {
+            this.reTitle.textContent = (p1.name || 'KAPTAN 1') + ' KAZANDI.';
+            this.reTitle.classList.add('win-p1');
+          } else {
+            this.reTitle.textContent = (p2.name || 'KAPTAN 2') + ' KAZANDI.';
+            this.reTitle.classList.add('win-p2');
+          }
+
+          this.reSeries.textContent = 'SERİ SKORU: ' + (p1.roundsWon || 0) + ' — ' + (p2.roundsWon || 0);
+
+          document.getElementById('re-p1-name').textContent = p1.name || 'KAPTAN 1';
+          document.getElementById('re-p1-hits').textContent = p1.roundHits || 0;
+          document.getElementById('re-p1-sunk').textContent = (p1.roundSunk || 0) + ' (+' + ((p1.roundSunk || 0) * 3) + ')';
+          document.getElementById('re-p1-winbonus').textContent = winner === 'p1' ? '+10' : '+0';
+          document.getElementById('re-p1-rscore').textContent = '+' + (p1.roundScore || 0);
+
+          document.getElementById('re-p2-name').textContent = p2.name || 'KAPTAN 2';
+          document.getElementById('re-p2-hits').textContent = p2.roundHits || 0;
+          document.getElementById('re-p2-sunk').textContent = (p2.roundSunk || 0) + ' (+' + ((p2.roundSunk || 0) * 3) + ')';
+          document.getElementById('re-p2-winbonus').textContent = winner === 'p2' ? '+10' : '+0';
+          document.getElementById('re-p2-rscore').textContent = '+' + (p2.roundScore || 0);
+
+          const p1TotalEl = document.getElementById('re-p1-total');
+          const p2TotalEl = document.getElementById('re-p2-total');
+
+          if (isFirstOpen) {
+            const p1Prev = Math.max(0, (p1.totalScore || 0) - (p1.roundScore || 0));
+            const p2Prev = Math.max(0, (p2.totalScore || 0) - (p2.roundScore || 0));
+            setTimeout(() => {
+              this.reModal.classList.add('open');
+              this.animateRollingNumber(p1TotalEl, p1Prev, p1.totalScore || 0, 950);
+              this.animateRollingNumber(p2TotalEl, p2Prev, p2.totalScore || 0, 950);
+            }, 680);
+          } else {
+            p1TotalEl.textContent = p1.totalScore || 0;
+            p2TotalEl.textContent = p2.totalScore || 0;
+            this.reModal.classList.add('open');
+          }
+
+          const me = this.myKey === 'p1' ? p1 : p2;
+          const foe = this.myKey === 'p1' ? p2 : p1;
+          const myReady = Boolean(me && me.ready);
+          const foeReady = Boolean(foe && foe.ready);
+
+          this.rePartnerReady.classList.toggle('show', foeReady && !myReady);
+          this.rePartnerReady.textContent = ((foe && foe.name) || 'RAKİP') + ' ' + nextRoundStr + ' İÇİN HAZIR!';
+
+          this.btnNextRound.classList.toggle('is-armed', myReady);
+          this.btnNextRound.textContent = myReady
+            ? 'HAZIRSIN · RAKİP BEKLENİYOR'
+            : (nextRoundStr + "'YE HAZIRIM");
+        }
+
+        async toggleNextRoundReady() {
+          if (!this.user || !this.fb || !this.roomCode || this.busyTransaction) return;
+          this.busyTransaction = true;
+          this.sound.playTick();
+
+          try {
+            const ref = this.getRoomDocRef(this.roomCode);
+            await this.fb.runTransaction(this.db, async (tx) => {
+              const snap = await tx.get(ref);
+              if (!snap.exists()) return;
+              const d = snap.data();
+              if (d.status !== 'finished') return;
+
+              const foeKey = this.myKey === 'p1' ? 'p2' : 'p1';
+              const me = d.players[this.myKey];
+              const foe = d.players[foeKey];
+              const nextReady = !me.ready;
+              const bothReady = Boolean(foe && foe.uid) && nextReady && Boolean(foe.ready);
+
+              if (bothReady) {
+                const nextStarter = d.starter === 'p1' ? 'p2' : 'p1';
+                tx.update(ref, {
+                  status: 'placing',
+                  round: (d.round || 1) + 1,
+                  starter: nextStarter,
+                  turn: nextStarter,
+                  startedAt: 0,
+                  countdownStartAt: 0,
+                  lastWinner: null,
+                  lastShot: null,
+                  lastPing: null,
+                  'players.p1.ready': false,
+                  'players.p1.fleetReady': false,
+                  'players.p1.ships': [],
+                  'players.p1.shotsReceived': {},
+                  'players.p1.sunkShipIds': [],
+                  'players.p1.roundScore': 0,
+                  'players.p1.roundHits': 0,
+                  'players.p1.roundSunk': 0,
+                  'players.p1.streak': 0,
+                  'players.p2.ready': false,
+                  'players.p2.fleetReady': false,
+                  'players.p2.ships': [],
+                  'players.p2.shotsReceived': {},
+                  'players.p2.sunkShipIds': [],
+                  'players.p2.roundScore': 0,
+                  'players.p2.roundHits': 0,
+                  'players.p2.roundSunk': 0,
+                  'players.p2.streak': 0
+                });
+              } else {
+                const payload = {};
+                payload['players.' + this.myKey + '.ready'] = nextReady;
+                payload['players.' + this.myKey + '.lastSeen'] = Date.now();
+                tx.update(ref, payload);
+              }
+            });
+          } catch (err) {
+            console.error('toggleNextRoundReady error:', err);
+            this.showToast('DURUM GÜNCELLENEMEDİ', true);
+          } finally {
+            this.busyTransaction = false;
+          }
+        }
+
+        animateRollingNumber(el, from, to, duration) {
+          const start = performance.now();
+          function step(now) {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(from + (to - from) * eased);
+            if (t < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+
+        /* ----------------------------------------------------------------------
+           THEME WIPE, SOUND, CLIPBOARD, TIMER & PREFS
+           ---------------------------------------------------------------------- */
+        syncThemeColorMeta() {
+          const theme = THEMES[this.themeIndex];
+          if (this.metaThemeColorEl && theme && theme.bg) {
+            this.metaThemeColorEl.setAttribute('content', theme.bg);
+          }
+        }
+
+        cycleTheme(event) {
+          this.themeIndex = (this.themeIndex + 1) % THEMES.length;
+          const theme = THEMES[this.themeIndex];
+
+          let ox = window.innerWidth - 36;
+          let oy = 30;
+          if (event && event.currentTarget) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            ox = rect.left + rect.width / 2;
+            oy = rect.top + rect.height / 2;
+          }
+          this.themeWipeEl.style.setProperty('--wipe-x', ox + 'px');
+          this.themeWipeEl.style.setProperty('--wipe-y', oy + 'px');
+
+          document.documentElement.setAttribute('data-theme', theme.id);
+          this.syncThemeColorMeta();
+          this.savePreferences();
+          this.sound.playThemeWipe();
+
+          this.themeWipeEl.classList.remove('active');
+          void this.themeWipeEl.offsetWidth;
+          this.themeWipeEl.classList.add('active');
+          this.showToast('TEMA // ' + theme.name);
+        }
+
+        toggleSound() {
+          this.sound.enabled = !this.sound.enabled;
+          document.querySelectorAll('.js-sound-toggle').forEach((btn) => {
+            btn.classList.toggle('muted', !this.sound.enabled);
+          });
+          this.savePreferences();
+          if (this.sound.enabled) {
+            this.sound.playTick();
+            this.showToast('SES // AÇIK');
+          } else {
+            this.showToast('SES // KAPALI');
+          }
+        }
+
+        copyRoomCode(btnEl) {
+          if (!this.roomCode) return;
+          copyTextSafe(this.roomCode);
+          this.sound.playTick();
+          this.flashCopiedButton(btnEl, 'KOPYALANDI ✓');
+          this.showToast('ODA KODU KOPYALANDI · ' + this.roomCode);
+        }
+
+        copyRoomLink(btnEl, label) {
+          if (!this.roomCode) return;
+          let link = this.roomCode;
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('oda', this.roomCode);
+            link = url.toString();
+          } catch (e) {}
+          copyTextSafe(link);
+          this.sound.playTick();
+          this.flashCopiedButton(btnEl, label || 'LİNK KOPYALANDI ✓');
+          this.showToast('DAVET LİNKİ KOPYALANDI');
+        }
+
+        flashCopiedButton(btnEl, text) {
+          if (!btnEl) return;
+          if (!btnEl.dataset.origText) btnEl.dataset.origText = btnEl.textContent;
+          const orig = (btnEl.id === 'hud-room-chip' && this.roomCode) ? ('#' + this.roomCode) : btnEl.dataset.origText;
+          btnEl.textContent = text;
+          btnEl.classList.add('copied');
+          clearTimeout(btnEl._copyTimer);
+          btnEl._copyTimer = setTimeout(function () {
+            btnEl.textContent = orig;
+            btnEl.classList.remove('copied');
+          }, 1600);
+        }
+
+        startHudTimer() {
+          if (this.hudTimerInterval) return;
+          const update = () => {
+            if (!this.roomData || !this.roomData.startedAt) return;
+            const sec = Math.max(0, Math.floor((Date.now() - this.roomData.startedAt) / 1000));
+            this.hudTimer.textContent = pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+          };
+          update();
+          this.hudTimerInterval = setInterval(update, 500);
+        }
+
+        stopHudTimer() {
+          if (this.hudTimerInterval) { clearInterval(this.hudTimerInterval); this.hudTimerInterval = null; }
+        }
+
+        triggerClass(el, cls) {
+          if (!el) return;
+          el.classList.remove(cls);
+          void el.offsetWidth;
+          el.classList.add(cls);
+        }
+
+        showToast(text, isAlert) {
+          this.toastTextEl.textContent = text;
+          this.toastPillEl.classList.toggle('alert', Boolean(isAlert));
+          this.toastPillEl.classList.add('visible');
+          clearTimeout(this.toastTimer);
+          this.toastTimer = setTimeout(() => {
+            this.toastPillEl.classList.remove('visible');
+          }, isAlert ? 2200 : 1700);
+        }
+
+        savePreferences() {
+          SafeStorage.set(LS_PREFS_KEY, JSON.stringify({
+            themeIndex: this.themeIndex,
+            soundEnabled: this.sound.enabled
+          }));
+        }
+
+        loadPreferences() {
+          const raw = SafeStorage.get(LS_PREFS_KEY);
+          if (!raw) { this.syncThemeColorMeta(); return; }
+          try {
+            const prefs = JSON.parse(raw);
+            if (typeof prefs.themeIndex === 'number' && THEMES[prefs.themeIndex]) {
+              this.themeIndex = prefs.themeIndex;
+              document.documentElement.setAttribute('data-theme', THEMES[this.themeIndex].id);
+            }
+            if (typeof prefs.soundEnabled === 'boolean') {
+              this.sound.enabled = prefs.soundEnabled;
+              document.querySelectorAll('.js-sound-toggle').forEach((btn) => {
+                btn.classList.toggle('muted', !this.sound.enabled);
+              });
+            }
+          } catch (e) {}
+          this.syncThemeColorMeta();
+        }
+      }
+
+      function boot() {
+        try {
+          new BatirimArena();
+        } catch (err) {
+          console.error('batırım boot error:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>

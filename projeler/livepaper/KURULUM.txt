@@ -1,0 +1,53 @@
+LIVEPAPER - KURULUM
+
+1. Bu zip dosyasını bir klasöre çıkar. Klasörü silme, Chrome eklentiyi oradan çalıştırır.
+   (Örnek: Belgeler\livepaper)
+2. Chrome'da adres çubuğuna chrome://extensions yaz.
+3. Sağ üstteki "Geliştirici modu"nu aç.
+4. "Paketlenmemiş öğe yükle" düğmesine bas ve çıkardığın livepaper klasörünü seç
+   (içinde manifest.json olan klasör).
+5. Yükleme paneli kendiliğinden açılır. Videonu sürükleyip bırak, o kadar.
+
+Yeni sekmeyi ilk açtığında Chrome "Bu sayfayı mı bekliyordunuz?" diye sorabilir:
+"Değişiklikleri koru"yu seç.
+
+Simgeyi araç çubuğunda görmek için: yapboz simgesi > livepaper > raptiye.
+
+GÜNCELLEME (eski sürüm kuruluysa)
+- Eski klasörün içindekileri bu zip'tekilerle değiştir (yeni klasör olarak yüklersen
+  Chrome onu ayrı bir eklenti sayar ve videonu tekrar yüklemen gerekir).
+- chrome://extensions sayfasında eklentinin kartındaki yenile (↻) düğmesine bas.
+
+TEMALAR
+- Varsayılan: Google yeni sekmesi görünümü (logo, arama, kısayollar). Sadece arka plan senin.
+- 8-Bit, Sanatsal, Sade, Koyu: saatli, kendine özgü tasarımlar.
+- Efsane: altın süslemeli, destansı fantastik hava; günün saatine göre selamlama.
+- Ürperti: soğuk tonlar, film greni, arada bir titreyen saat.
+- Tema panelden değiştirilir, açık yeni sekmelere anında yansır.
+- Kısayollar ilk açılışta en çok ziyaret ettiğin sitelerden doldurulur.
+  Üzerine gelince çıkan × ile silebilir, + ile yenisini ekleyebilirsin.
+
+RENK UYUMU
+- "Arama rengi arka plana uysun" açıkken, video yüklenirken baskın rengi bir kez
+  hesaplanır; arama çubuğu, kısayol kutuları ve vurgular bu renge bürünür.
+  Koyu videoda koyu, yeşil videoda yeşil, açık renkli videoda açık tonlu olur.
+- Hesap yükleme anında bir kez yapılır; yeni sekme açılırken ek bir iş yoktur.
+
+KULLANIM
+- Simgeye tıkla: yükleme paneli açılır.
+- Dosyayı doğrudan yeni sekme sayfasına da sürükleyebilirsin.
+- Yeni sekmede sağ alt köşeye fareyi götürünce ayar düğmesi belirir.
+
+EN HAFİF SONUÇ İÇİN
+- MP4 (H.264), 1080p, sessiz, 10-30 saniyelik döngü.
+- GIF yerine MP4 tercih et; GIF'ler çok daha fazla RAM ve işlemci harcar.
+
+PERFORMANS İÇİN YAPILANLAR
+- Video sadece yeni sekme ekrandayken oynar; başka sekmeye geçince durur.
+- Video çözme ekran kartında yapılır, ses yoktur.
+- Saat dakikada bir güncellenir, saniyelik hiçbir iş yoktur.
+- Videonun ilk karesi önceden kaydedilir; sayfa açılır açılmaz görünür, beyaz flaş olmaz.
+- "Pildeyken duraklat" açıksa, şarj kablosu takılı değilken video durur.
+- Bulanıklık gibi ağır efektler kullanılmaz.
+
+Dosyan bilgisayarında, Chrome'un eklenti deposunda durur; internete hiçbir şey gönderilmez.

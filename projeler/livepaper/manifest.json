@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "livepaper",
+  "short_name": "livepaper",
+  "version": "2.6.0",
+  "description": "Kişisel Hareketli Web Wallpaper Aracı",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "livepaper: arka plan yükle",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "panel.html",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["unlimitedStorage", "search", "topSites", "favicon"]
+}
