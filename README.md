@@ -1,6 +1,6 @@
 # yigitmetee · proje dolabı
 
-Kendi yaptığım oyunlar, uygulamalar ve tarayıcı eklentileri. Oyunlar ve uygulamalar **Aç** bağlantısıyla doğrudan tarayıcıda çalışır; telefonda "Ana ekrana ekle" ile uygulama gibi kullanılabilir. **İndir** her projenin tamamını tek bir zip olarak verir.
+Vibe coding yaptığım oyunlar, uygulamalar ve tarayıcı eklentileri. Oyunlar ve uygulamalar **Aç** bağlantısıyla doğrudan tarayıcıda çalışır; telefonda "Ana ekrana ekle" ile uygulama gibi kullanılabilir. **İndir** her projenin tamamını tek bir zip olarak verir.
 
 ## Oyunlar
 
