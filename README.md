@@ -11,6 +11,7 @@ Kendi yaptığım oyunlar, uygulamalar ve tarayıcı eklentileri. Oyunlar ve uyg
 | **derevuşka** | Köy kurma ve keşif oyunu: yürü, inşa et, binaları bağla, görevleri tamamla. | [aç ↗](https://derevuska.netlify.app/) | [derevuska.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/derevuska.zip) |
 | **dokurum** | İki kişilik sudoku düellosu: aynı anda başla, karelerini kap, öne geç. | [aç ↗](https://dokurum.netlify.app/) | [dokurum.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/dokurum.zip) |
 | **makas** | Demiryolu bulmacası: makasları çevir, trenleri istasyonlarına ulaştır. 30 sefer ve harita atölyesi. | [aç ↗](https://makasgame.netlify.app/) | [makas.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/makas.zip) |
+| **paketat** | 3D motokurye oyunu: İstanbul trafiğinde siparişi kap, yemeği sıcak ve sağlam yetiştir. Anime/çizim tarzı. | [aç ↗](https://paketat-66v.pages.dev/) | [paketat.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/paketat.zip) |
 
 ## Uygulamalar
 

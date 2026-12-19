@@ -1,0 +1,23 @@
+{
+  "name": "paketat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PAKETAT - İstanbul motokurye oyunu (tarayıcı, Three.js)",
+  "scripts": {
+    "start": "node tools/serve.mjs . 8765",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/build.mjs && node tools/serve.mjs dist 8766",
+    "models": "node tools/optimize.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "deploy": "node tools/build.mjs && wrangler pages deploy dist --project-name paketat --branch main --commit-dirty=true"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "wrangler": "^4.176.0"
+  }
+}
