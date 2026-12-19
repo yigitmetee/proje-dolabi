@@ -17,7 +17,7 @@ Kendi yaptığım oyunlar, uygulamalar ve tarayıcı eklentileri. Oyunlar ve uyg
 
 | Proje | Ne? | Aç | İndir |
 |---|---|---|---|
-| **slovo** |${\color{#8957e5}\textsf{\textbf{[ÖNEMLİ]}}}$ Rusça–Türkçe kişisel kelime kartları; kart ekle, desteyle çalış, seriyi takip et. | [aç ↗](https://slovoapp.netlify.app/) | [slovo.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/slovo.zip) |
+| **slovo** |${\color{#8957e5}\textsf{\textbf{[Rusça–Türkçe kişisel kelime kartları; kart ekle, desteyle çalış, seriyi takip et.]}}}$  | [aç ↗](https://slovoapp.netlify.app/) | [slovo.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/slovo.zip) |
 
 ## Eklentiler
 
