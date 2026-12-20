@@ -61,6 +61,20 @@
     const p = Player.state;
     Sound.honk(Math.hypot(x - p.x, z - p.z));
   });
+  Rules.init(scene);
+  let lastRisk = 0;
+  Rules.setCallbacks({
+    onFine(kind, name, amt, by) {
+      if (by === 'eds') { UI.camFlash(); Sound.shutter(); UI.toast(`📸 EDS yakaladı: ${name} — ${fmtMoney(amt)} ceza!`, 'bad', 3200); }
+      else { Sound.siren(); UI.toast(`🚓 Polis gördü: ${name} — ${fmtMoney(amt)} ceza!`, 'bad', 3200); }
+    },
+    onRisk(kind, name) {
+      const now = performance.now();
+      if (now - lastRisk < 5000) return;
+      lastRisk = now;
+      UI.toast(`😈 ${name}… kimse görmedi`, 'info', 1600);
+    },
+  });
 
   // hedef işaretleri
   const beacon = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 60, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide, fog: false }));
@@ -158,13 +172,14 @@
     onCarTouch() { if (Math.random() < 0.5) Sound.honk(5); },
     onPed() {
       Orders.incident();
+      Rules.violate('ped', Player.state);
       Sound.fail();
       UI.toast('🚶 Yayaya çarptın! Puanın düşecek', 'bad', 2000);
     },
   });
 
   Orders.setCallbacks({
-    onOffer(o) { Sound.ding(); UI.toast(`🔔 Yeni sipariş: ${o.food.icon} ${o.food.name} — ${fmtMoney(o.pay)} (T / E)`, 'info', 3000); },
+    onOffer(o) { Sound.ding(); UI.toast(`${o.urgent ? '⚡ ACİL sipariş' : '🔔 Yeni sipariş'}: ${o.food.icon} ${o.food.name} — ${fmtMoney(o.pay)} (T / E)`, 'info', 3000); },
     onAccept(a) { Sound.pickup(); UI.toast(`✅ Kabul edildi! ${a.restaurant.name} restoranına git`, 'good', 2500); },
     onPickup(a) { Sound.pickup(); UI.toast(`📦 Paket alındı! ${a.name} bekliyor`, 'good', 2500); },
     onDelivered(r) { Sound.success(); UI.showResult(r); },
@@ -287,6 +302,7 @@
       Traffic.update(dt, Player.state);
       City.update(dt);
       Orders.update(dt, Player.state);
+      Rules.update(dt, Player.state);
       const p = Player.state;
       Sound.engine(p.speed, input.up, true);
 

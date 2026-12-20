@@ -38,16 +38,19 @@ const Orders = (() => {
     const food = pick(FOODS);
     const d1 = man(player, r), d2 = man(r, cust);
     const co = Profile.data.company;
-    const timeLimit = Math.round((d1 + d2) / 8.2 + 35);
+    // sıkı süre: kurallara uyarak yetişmek zor, kestirme ve kural ihlali zaman kazandırır
+    const urgent = Math.random() < 0.3;
+    const timeLimit = Math.round(urgent ? (d1 + d2) / 12.5 + 14 : (d1 + d2) / 10.5 + 20);
     let pay = 42 + d2 / 1000 * 34 + d1 / 1000 * 10;
+    if (urgent) pay *= 1.6;
     if (co === 'azik') pay += 4;
     if (co === 'gotur') pay *= 1.0;
     pay = Math.round(pay * 2) / 2;
     return {
-      restaurant: r, customer: cust, food, d1, d2, timeLimit, pay,
+      restaurant: r, customer: cust, food, d1, d2, timeLimit, pay, urgent,
       name: pick(FIRST_NAMES) + ' ' + LAST_INITIALS[Math.floor(Math.random() * LAST_INITIALS.length)] + '.',
       address: `${pick(STREETS)} No:${randInt(1, 140)} D:${randInt(1, 22)} · ${district(cust.x, cust.z)}`,
-      note: pick(NOTES), prep: rand(0, 10),
+      note: urgent ? '⚡ ACİL! Müşteri çok aç, geç kalma!' : pick(NOTES), prep: rand(0, urgent ? 4 : 9),
     };
   }
 
@@ -78,7 +81,7 @@ const Orders = (() => {
     p.history.unshift({ food: st.active.food.name, icon: st.active.food.icon, stars: 1, pay: 0, cancelled: true, t: Date.now() });
     p.history.length = Math.min(p.history.length, 20);
     Profile.save();
-    st.active = null; st.nextIn = rand(4, 8);
+    st.active = null; st.nextIn = rand(4, 8); st.streak = 0;
     cb.onCancel && cb.onCancel();
     cb.onChange && cb.onChange();
   }
@@ -109,10 +112,17 @@ const Orders = (() => {
     if (stars === 5) tip = rand(10, 35); else if (stars === 4) tip = rand(0, 12);
     if (co === 'modayol') tip *= 1.5;
     if (co === 'gotur' && !late && a.timeLeft > a.timeLimit * 0.3) base += 8; // hız primi
+    // seri: üst üste zamanında teslimat kazancı artırır (+%10, en fazla +%50)
+    st.streak = late ? 0 : (st.streak || 0) + 1;
+    const streakMul = 1 + Math.min(5, Math.max(0, st.streak - 1)) * 0.1;
+    // kıl payı: son 10 saniyede yetiştirince ekstra
+    const close = !late && a.timeLeft < 10 ? 15 : 0;
+    base = base * streakMul + close;
     base = Math.round(base * 2) / 2; tip = Math.round(tip);
     const res = {
       food: a.food, stars, base, tip, total: base + tip, late, tScore, temp: a.temp, integrity: a.integrity, incidents: a.incidents,
       review: pick(REVIEWS[stars]), name: a.name, timeLeft: a.timeLeft,
+      streak: st.streak, streakMul, close, urgent: a.urgent,
     };
     const p = Profile.data;
     p.money += res.total; p.deliveries++; p.ratingSum += stars; p.ratingCount++;

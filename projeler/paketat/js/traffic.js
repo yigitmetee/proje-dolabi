@@ -330,12 +330,41 @@ const Traffic = (() => {
       const T = TYPES[type];
       const hex = T.colors === 'taxi' ? '#ffffff' : T.colors === 'dolmus' ? (Math.random() < 0.75 ? '#ecc85a' : '#ece9e0') : T.colors === 'bus' ? pick(BUS_COLORS) : pick(CAR_COLORS);
       const c = { type, len: T.len, wid: T.wid, maxSpeed: rand(T.max[0], T.max[1]), color: new THREE.Color(hex), x: 0, z: 0, heading: 0, placed: false };
+      // polis: ilk slotlardaki bazı binek araçlar (her kalitede aktif olsunlar)
+      if (k < 120 && k % 13 === 5 && T.colors === 'car') { c.police = true; c.color.set('#3f6fae'); c.siren = 0; c.maxSpeed += 1.5; }
       cars.push(c);
     }
+    initPoliceBars(scene);
     cars.forEach(spawnCar);
 
     initLights(scene);
     initPeds(scene);
+  }
+
+  // tepe lambası: iki yarım (kırmızı/mavi), dönüşümlü yanıp söner
+  let barR, barB;
+  const COL_ON_R = new THREE.Color('#ff5a4e'), COL_ON_B = new THREE.Color('#4f9dff'), COL_OFF = new THREE.Color('#7d8a8f');
+  function initPoliceBars(scene) {
+    const n = cars.filter(c => c.police).length || 1;
+    for (const t in TYPES) { TYPES[t].geo.computeBoundingBox(); TYPES[t].h = TYPES[t].geo.boundingBox.max.y; }
+    const g = new THREE.BoxGeometry(0.55, 0.16, 0.36);
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    barR = new THREE.InstancedMesh(g, mat, n); barB = new THREE.InstancedMesh(g, mat, n);
+    for (const m of [barR, barB]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.setColorAt(0, COL_OFF); scene.add(m); }
+  }
+  const _bo = new THREE.Vector3();
+  function drawBar(c) {
+    const h = TYPES[c.type].h || 1.5;
+    const fast = c.siren > 0;
+    const ph = (time * (fast ? 7 : 2.2) + c.len) % 2;
+    const on = ph < 1;
+    for (const [m, side, col, lit] of [[barR, -0.3, COL_ON_R, on], [barB, 0.3, COL_ON_B, !on]]) {
+      _bo.set(side, h + 0.06, -0.1).applyQuaternion(_q);
+      _p.set(c.x + _bo.x, _bo.y, c.z + _bo.z);
+      _m.compose(_p, _q, _s);
+      const i = m.count++;
+      m.setMatrixAt(i, _m); m.setColorAt(i, lit ? col : COL_OFF);
+    }
   }
 
   function setDensity(nCars, nPeds) {
@@ -468,6 +497,7 @@ const Traffic = (() => {
       if (opts.length) {
         const e = pick(opts);
         p.mode = 'wait';
+        p.jay = Math.random() < 0.3;   // ışığı beklemeden karşıya geçen
         p.crossTo = [bi + e[0], bj + e[1], e[2]];
         p.crossNode = [e[3], e[4], e[5]];
         p.target = cornerPos(bi + e[0], bj + e[1], e[2]);
@@ -494,6 +524,7 @@ const Traffic = (() => {
     updateLights();
     const nC = activeCars, nP = activePeds;
     for (const t in meshes) meshes[t].count = 0;
+    if (barR) { barR.count = 0; barB.count = 0; }
 
     // komşu araç araması için kaba ızgara
     carGrid.clear();
@@ -515,7 +546,8 @@ const Traffic = (() => {
         const dStop = dn - (hc + 4.5);
         const axis = c.dir % 2;
         const ls = lightState(node[0], node[1], axis);
-        if (ls !== 'g' && dStop > -0.8) {
+        if (c.runner === undefined) c.runner = !c.police && Math.random() < 0.18;   // sarıda/kırmızının başında basıp geçenler
+        if (ls !== 'g' && dStop > -0.8 && !(c.runner && dStop < 14 && c.speed > 6 && (phaseT(node[0], node[1]) - (axis ? 22 : 10) + CYCLE) % CYCLE < 3.2)) {
           if (ls === 'r' || dStop > 5) {
             target = Math.min(target, Math.sqrt(Math.max(0, 2 * 4.5 * (dStop - 0.2))));
             if (dStop < 0.3) target = 0;
@@ -535,7 +567,7 @@ const Traffic = (() => {
         if (ba < 14) target = Math.min(target, 3.2 + Math.max(0, ba - c.len / 2) * 0.5);
         // dolmuş / otobüs aniden sağa yanaşıp durur
         if (c.stopT > 0) { c.stopT -= dt; target = 0; }
-        else if ((c.type === 'dolmus' || c.type === 'bus') && c.stopCool <= 0 && dn > 30 && c.laneOff === lanes[lanes.length - 1] && Math.random() < dt * 0.25) {
+        else if ((c.type === 'dolmus' || c.type === 'bus' || c.type === 'taxi') && c.stopCool <= 0 && dn > 30 && (c.type === 'taxi' || c.laneOff === lanes[lanes.length - 1]) && Math.random() < dt * (c.type === 'taxi' ? 0.12 : 0.3)) {
           c.stopT = 2.5 + Math.random() * 4; c.stopCool = 18 + Math.random() * 25;
         }
         // önünde duran varsa sollamaya çalış; ara sıra durduk yere şerit değiştir (taksiler daha sık)
@@ -643,7 +675,9 @@ const Traffic = (() => {
         const ddx = c.x - view.x, ddz = c.z - view.z;
         const ms = ddx * ddx + ddz * ddz < LOD_DIST * LOD_DIST ? meshes[c.type] : meshes[c.type + '_far'], i = ms.count++;
         ms.setMatrixAt(i, _m); ms.setColorAt(i, c.color);
+        if (c.police) drawBar(c);
       }
+      if (c.police && c.siren > 0) c.siren -= dt;
     }
     // park etmiş araçlar
     for (const c of parkedCars) {
@@ -653,6 +687,7 @@ const Traffic = (() => {
       ms.setMatrixAt(i, c.m); ms.setColorAt(i, c.color);
     }
     for (const t in meshes) { const ms = meshes[t]; ms.instanceMatrix.needsUpdate = true; ms.instanceColor.needsUpdate = true; ms.visible = ms.count > 0; }
+    if (barR) for (const m of [barR, barB]) { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; m.visible = m.count > 0; }
 
     // yayalar
     for (const set of pedMeshes) for (const m of set) m.count = 0;
@@ -666,12 +701,12 @@ const Traffic = (() => {
       } else {
         if (p.mode === 'wait') {
           const [ni, nj, ax] = p.crossNode;
-          if (pedCanCross(ni, nj, ax)) p.mode = 'cross';
+          if (pedCanCross(ni, nj, ax) || p.jay) p.mode = 'cross';
         }
         if (p.mode !== 'wait') {
           const dx = p.target[0] - p.x, dz = p.target[1] - p.z;
           const d = Math.hypot(dx, dz);
-          const sp = p.mode === 'cross' ? 1.9 : p.speed;
+          const sp = p.mode === 'cross' ? (p.jay ? 2.7 : 1.9) : p.speed;
           if (d < 0.3) pedArrive(p);
           else {
             const st = Math.min(d, sp * dt);
@@ -700,6 +735,7 @@ const Traffic = (() => {
   return {
     init, update, setDensity, setView, knockPed, lightState,
     get cars() { return cars; }, get peds() { return peds; }, parkedCars,
+    get police() { return cars.filter((c, k) => c.police && k < activeCars); },
     get activeCars() { return activeCars; }, get activePeds() { return activePeds; },
     poleColliders,
   };

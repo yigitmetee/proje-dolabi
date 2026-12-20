@@ -125,6 +125,12 @@ const UI = (() => {
     setTimeout(() => { d.style.transition = 'opacity .3s'; d.style.opacity = '0'; setTimeout(() => d.remove(), 300); }, dur);
   }
 
+  function camFlash() {
+    let el = $('camFlash');
+    if (!el) { el = document.createElement('div'); el.id = 'camFlash'; el.style.cssText = 'position:fixed;inset:0;background:#fff;pointer-events:none;opacity:0;z-index:30;transition:opacity .5s'; document.body.appendChild(el); }
+    el.style.transition = 'none'; el.style.opacity = 0.85;
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = 'opacity .6s'; el.style.opacity = 0; }));
+  }
   function flash(strength) {
     const el = $('shakeFx');
     el.style.boxShadow = `inset 0 0 ${80 + strength * 3}px rgba(255,0,0,${Math.min(0.7, strength / 50)})`;
@@ -157,18 +163,19 @@ const UI = (() => {
       ob.classList.remove('hidden');
       $('obIcon').textContent = a.food.icon;
       if (a.phase === 'pickup') {
-        $('obStep').textContent = '① Restorana git';
+        $('obStep').textContent = (a.urgent ? '⚡ ACİL · ' : '') + '① Restorana git';
         $('obTarget').textContent = a.restaurant.name;
         $('obMeters').style.opacity = 0.35;
       } else {
-        $('obStep').textContent = '② Müşteriye teslim et';
+        $('obStep').textContent = (a.urgent ? '⚡ ACİL · ' : '') + '② Müşteriye teslim et';
         $('obTarget').textContent = a.name + ' — ' + a.food.name;
         $('obMeters').style.opacity = 1;
       }
-      $('obDist').textContent = fmtDist(a.dist || 0) + ' uzaklıkta' + (a.incidents ? ` · ⚠ ${Math.ceil(a.incidents)} olay` : '');
+      const sk = Orders.state.streak || 0;
+      $('obDist').textContent = fmtDist(a.dist || 0) + ' uzaklıkta' + (a.incidents ? ` · ⚠ ${Math.ceil(a.incidents)} olay` : '') + (sk > 0 ? ` · 🔥 ${sk} seri` : '');
       const tm = $('obTimer');
       tm.textContent = fmtTime(a.timeLeft);
-      tm.className = 'timer' + (a.timeLeft < 0 ? ' late' : a.timeLeft < 25 ? ' warn' : '');
+      tm.className = 'timer' + (a.timeLeft < 0 ? ' late' : a.timeLeft < 12 ? ' late' : a.timeLeft < 25 ? ' warn' : '');
       $('obTempL').textContent = (a.food.kind === 'hot' ? 'Sıcaklık ' : 'Soğukluk ') + tempDeg(a);
       const tEl = $('obTemp');
       tEl.style.width = a.temp + '%';
@@ -271,7 +278,7 @@ const UI = (() => {
         const o = st.offer;
         h = `
           <div class="card" style="border:3px solid var(--co)">
-            <div style="font-size:12px;font-weight:800;color:var(--co);letter-spacing:1px">🔔 YENİ SİPARİŞ</div>
+            <div style="font-size:12px;font-weight:800;color:${o.urgent ? 'var(--bad)' : 'var(--co)'};letter-spacing:1px">${o.urgent ? '⚡ ACİL SİPARİŞ · ×1.6 ücret' : '🔔 YENİ SİPARİŞ'}</div>
             <div class="offer-food" style="margin-top:8px"><div class="fi">${o.food.icon}</div><div><div style="font-weight:900;font-size:17px">${o.food.name}</div><div style="font-size:13px;color:var(--ink2)">${o.restaurant.name}</div></div></div>
             <div class="offer-pay" style="margin-top:8px">${fmtMoney(o.pay)}</div>
             <div><span class="pill">📍 Restoran ${fmtDist(o.d1)}</span><span class="pill">🏠 Teslimat ${fmtDist(o.d2)}</span><span class="pill">⏱ ${fmtTime(o.timeLimit)}</span><span class="pill">${o.food.kind === 'hot' ? '🔥 Sıcak' : '❄️ Soğuk'}</span>${o.food.sens > 1.2 ? '<span class="pill">⚠️ Hassas</span>' : ''}</div>
@@ -288,7 +295,7 @@ const UI = (() => {
       } else {
         h = `<div class="card" style="text-align:center"><div style="font-size:48px">🛵</div><div style="font-weight:900;font-size:18px;margin:6px 0">Merhaba ${escapeHtml(p.name)}!</div><div style="font-size:13px;color:#777;margin-bottom:14px">Mesaiye başla, siparişler telefonuna düşsün.</div>
              <button class="bigbtn" data-act="online">Sipariş Al — Mesaiye Başla</button></div>
-             <div class="card" style="font-size:12px;color:var(--ink2);line-height:1.5">💡 <b>İpucu:</b> Restoranın önünde dur, paket hazırsa alırsın. Kaldırıma çıkmak, çarpmak ve sert fren paketi sarsar. Sıcak yemek zamanla soğur!</div>`;
+             <div class="card" style="font-size:12px;color:var(--ink2);line-height:1.5">💡 <b>İpucu:</b> Süreler sıkı! Kurallara uyarak yetişmek zor: kırmızıda geçmek, ters yön ya da kaldırım zaman kazandırır. Ama 🚓 polis yakındaysa ya da 📸 EDS kamerası olan kavşaktaysan ceza yersin. Üst üste zamanında teslim et, 🔥 seri kazancını artırır.</div>`;
       }
     } else if (tab === 'earn') {
       const r = Profile.rating();
@@ -334,6 +341,9 @@ const UI = (() => {
         <div><span>Sıcaklık</span><b>%${Math.round(r.temp)}</b></div>
         <div><span>Paket durumu</span><b>%${Math.round(r.integrity)}</b></div>
         ${r.incidents ? `<div><span>Olaylar (kaza/yaya)</span><b style="color:var(--bad)">${Math.ceil(r.incidents)}</b></div>` : ''}
+        ${r.close ? `<div><span>⏱ Kıl payı yetiştirdin!</span><b style="color:var(--good)">+${fmtMoney(r.close)}</b></div>` : ''}
+        ${r.streakMul > 1 ? `<div><span>🔥 ${r.streak} seri teslimat</span><b style="color:var(--good)">×${r.streakMul.toFixed(1)}</b></div>` : ''}
+        ${Rules.state.sessionFines ? `<div><span>🚓 Bu mesaideki cezalar</span><b style="color:var(--bad)">−${fmtMoney(Rules.state.sessionFines)}</b></div>` : ''}
       </div>
       <button class="btn" id="resOk" style="width:100%">Devam (Enter)</button></div>`;
     el.classList.remove('hidden');
@@ -441,7 +451,7 @@ const UI = (() => {
   }
 
   return {
-    showMenu, startHud, updateHud, toast, flash, togglePhone, renderPhone, showResult, resultOpen, closeResult,
+    showMenu, startHud, updateHud, toast, flash, camFlash, togglePhone, renderPhone, showResult, resultOpen, closeResult,
     showPause, drawMinimap, routePoints, setTheme,
     get phoneOpen() { return phoneOpen; },
   };

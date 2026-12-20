@@ -50,7 +50,7 @@ if ( ! isOrthographic ) {
   gl_Position = projectionMatrix * mvPosition;
 }
 `;
-  SC.common = '#define TOON_CURVE 0.00028\n' + SC.common;
+  SC.common = '#define TOON_CURVE 0.00045\n' + SC.common;
   SC.color_fragment += `
 ${PAINT_GUARD}
 {

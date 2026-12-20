@@ -68,11 +68,11 @@ const LAYOUT = (() => {
 CFG.bounds = { minX: LAYOUT.xs[0] - LAYOUT.hwX(0) - 3.5, maxX: CFG.seaX - 1.5, minZ: LAYOUT.zs[0] - LAYOUT.hwZ(0) - 3.5, maxZ: LAYOUT.zs[CFG.N] + LAYOUT.hwZ(CFG.N) + 3.5 };
 
 const QUALITY = {
-  low:    { label: 'Düşük',  pixelRatio: 0.85, maxDpr: 1,    shadows: false, fogNear: 50, fogFar: 230, far: 260, cars: 110, peds: 60,  antialias: false },
-  medium: { label: 'Orta',   pixelRatio: 1,    maxDpr: 1.25, shadows: false, fogNear: 70, fogFar: 330, far: 380, cars: 160, peds: 90,  antialias: false },
-  high:   { label: 'Yüksek', pixelRatio: 1,    maxDpr: 2,    shadows: true,  fogNear: 90, fogFar: 450, far: 600, cars: 210, peds: 120, antialias: true },
+  low:    { label: 'Düşük',  pixelRatio: 0.85, maxDpr: 1,    shadows: false, fogNear: 50, fogFar: 230, far: 260, cars: 150, peds: 90,  antialias: false },
+  medium: { label: 'Orta',   pixelRatio: 1,    maxDpr: 1.25, shadows: false, fogNear: 70, fogFar: 330, far: 380, cars: 220, peds: 130,  antialias: false },
+  high:   { label: 'Yüksek', pixelRatio: 1,    maxDpr: 2,    shadows: true,  fogNear: 90, fogFar: 450, far: 600, cars: 280, peds: 170, antialias: true },
 };
-const MAX_CARS = 220, MAX_PEDS = 120;
+const MAX_CARS = 290, MAX_PEDS = 180;
 
 const COMPANIES = {
   azik: {

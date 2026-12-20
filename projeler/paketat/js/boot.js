@@ -209,7 +209,7 @@ function loadScript(src) {
   try {
     setProgress(0.05, 'Modeller indiriliyor...');
     window.ASSETS = await loadModels();
-    const scripts = ['config', 'toon', 'city', 'traffic', 'player', 'orders', 'audio', 'ui', 'main'];
+    const scripts = ['config', 'toon', 'city', 'traffic', 'player', 'orders', 'rules', 'audio', 'ui', 'main'];
     for (let i = 0; i < scripts.length; i++) {
       setProgress(0.7 + 0.3 * i / scripts.length, 'İstanbul inşa ediliyor...');
       await loadScript(`js/${scripts[i]}.js?v=${/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? Date.now() : (window.PAKETAT_VERSION || 1)}`);
