@@ -33,6 +33,10 @@ RENK UYUMU
   Koyu videoda koyu, yeşil videoda yeşil, açık renkli videoda açık tonlu olur.
 - Hesap yükleme anında bir kez yapılır; yeni sekme açılırken ek bir iş yoktur.
 
+ÖRNEK ARKA PLAN
+- ornek-arkaplanlar klasöründe deneme için bir video var (kara-delik.mp4).
+- Paneli aç, videoyu sürükleyip bırak; ya da kendi videonu yükle.
+
 KULLANIM
 - Simgeye tıkla: yükleme paneli açılır.
 - Dosyayı doğrudan yeni sekme sayfasına da sürükleyebilirsin.

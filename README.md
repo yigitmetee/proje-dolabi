@@ -23,7 +23,7 @@
 
 | Proje | Ne? | İndir |
 |:---|:---|:---:|
-| **livepaper** | Chrome yeni sekmesine hareketli video/GIF arka plan. 7 tema, renk uyumu, canlı önizlemeli yönetim ekranı. | [livepaper.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/livepaper.zip) |
+| **livepaper** | Chrome yeni sekmesine hareketli video/GIF arka plan. 7 tema, renk uyumu, canlı önizlemeli yönetim ekranı. Zip'te denemek için örnek bir arka plan videosu var. | [livepaper.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/livepaper.zip) |
 | **snatris** | Her sayfanın üstünde açılan, taşınıp boyutlandırılabilen mini oyun penceresi: blok düşürme, yılan ve tuğla kırma. Kısayol: `Alt+Shift+G`. | [snatris.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/snatris.zip) |
 | **yt-grab** | Açık YouTube videosunu MP4 ya da MP3 olarak indirir. <mark>**Bilgisayarda çalışan küçük bir köprü programı ve birkaç kurulum gerektirir.**</mark> **[Kurulum rehberi →](projeler/yt-grab/README.md)** | [yt-grab.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/yt-grab.zip) |
 
