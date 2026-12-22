@@ -47,7 +47,7 @@ Kargo gemisini dengesini bozmadan yükleme bulmacası. 24 sefer ve sonsuz mod.
 **[aç ↗](https://balastgame.netlify.app/)** · [balast.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/balast.zip)
 </td>
 <td width="50%" valign="top">
-<a href="https://makasgame.netlify.app/"><img src="assets/ekran/makas.jpg" alt="makas"></a>
+<a href="https://makasgame.netlify.app/"><img src="assets/gif/makas.gif" alt="makas oynanış"></a>
 
 ### makas
 Demiryolu bulmacası: makasları çevir, trenleri kendi istasyonlarına ulaştır. 30 sefer ve kendi haritanı yaptığın atölye.
