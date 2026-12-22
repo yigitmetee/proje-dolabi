@@ -57,7 +57,7 @@ Demiryolu bulmacası: makasları çevir, trenleri kendi istasyonlarına ulaştı
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://batirim.netlify.app/"><img src="assets/ekran/batirim.jpg" alt="batırım"></a>
+<a href="https://batirim.netlify.app/"><img src="assets/gif/batirim.gif" alt="batırım oynanış"></a>
 
 ### batırım
 İki kişilik, çevrimiçi amiral battı. Oda kur, kodu arkadaşına gönder, filonu diz ve ilk batıran sen ol.
