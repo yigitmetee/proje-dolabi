@@ -1823,7 +1823,7 @@ function render(){const W=cv.width,H=cv.height;ctx.setTransform(1,0,0,1,0,0);ctx
     else if(ty===3)drawChar(ctx,psx,psy,S.me.look,{fx:pl.fx,fy:pl.fy,face:pl.face,fyS:pl.fyS,tilt:pl.tilt,walk:pl.walk,moving:pl.moving,act:pl.act,tool:pl.tool,hold:holding()});
     else if(ty===6)drawFox();
     else if(ty===5)(o.type==='deer'?drawDeer:drawRabbit)(o)}
-  if(inGame&&mode!=='ending'&&!(IW&&IW.k==='walk')){ctx.globalAlpha=.38;drawChar(ctx,psx,psy,S.me.look,{fx:pl.fx,fy:pl.fy,face:pl.face,fyS:pl.fyS,tilt:pl.tilt,walk:pl.walk,moving:pl.moving,act:pl.act,tool:pl.tool,hold:holding(),portrait:1});ctx.globalAlpha=1}
+  if(inGame&&mode!=='ending'&&!(IW&&IW.k==='walk'))drawVeil(psx,psy,z,W,H)
   if(pl.fish)drawFishing(psx,psy);
   if(ghost)drawGhost();
   // particles (normal)
@@ -1861,6 +1861,12 @@ function render(){const W=cv.width,H=cv.height;ctx.setTransform(1,0,0,1,0,0);ctx
   if(mode==='panel'&&panelB){drawLinks(panelB);footprint(panelB,'#ffd65a')}
   if(mode==='play'&&target)drawPrompt(target);
   if(mode==='play'||mode==='place')drawMarker(vx0,vx1,vy0,vy1)}
+// the player stays faintly visible behind trees and houses. The figure is drawn solid on its own small canvas first and
+// only then laid over the scene, so no part (hair under a hat, a body under a cloak) shows through another
+let VEIL=null;
+function drawVeil(px,py,z,W,H){const w=Math.ceil(96*z),h=Math.ceil(92*z);if(!VEIL||VEIL[0].width!==w||VEIL[0].height!==h)VEIL=mk(w,h);const[c,g]=VEIL,tx=W/2-cam.x*z,ty=H/2-cam.y*z,ox=Math.floor(px*z+tx-48*z),oy=Math.floor(py*z+ty-76*z);
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);g.setTransform(z,0,0,z,tx-ox,ty-oy);drawChar(g,px,py,S.me.look,{fx:pl.fx,fy:pl.fy,face:pl.face,fyS:pl.fyS,tilt:pl.tilt,walk:pl.walk,moving:pl.moving,act:pl.act,tool:pl.tool,hold:holding(),portrait:1});
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.38;ctx.drawImage(c,ox,oy);ctx.restore()}
 function drawObj(o,psx,psy,pd){const x=(o.i-o.j)*HW+o.ox,y=(o.i+o.j+1)*HH+o.oy;
   if(o.t==='tree'){if(o.st===1){const s=SP.stump;ctx.drawImage(s.c,x-s.ax,y-s.ay);return}if(o.st===2){const s=SP.sapling;ctx.drawImage(s.c,x-s.ax,y-s.ay);return}
     const s=SP.tree[o.k][o.v];const sk=Math.sin(T*1.3+o.i*.7+o.j*.3)*.025+Math.sin(T*28)*o.sh*.05;ctx.save();ctx.translate(x,y);
