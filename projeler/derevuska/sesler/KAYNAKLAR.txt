@@ -1,0 +1,17 @@
+Derevuşka - ses kaynakları
+Bütün kayıtlar CC0 (serbest kullanım) lisanslıdır ve OpenGameArt.org'dan alınmıştır.
+Kırpılmış, karıştırılmış ve seviyeleri ayarlanmıştır.
+
+balta, tas, cevher, ors, cekic, koy : https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+                                      https://opengameart.org/content/100-cc0-sfx-2
+                                      https://opengameart.org/content/50-rpg-sound-effects (Kenney, www.kenney.nl)
+devrilme : https://opengameart.org/content/tree-chop-fall-thud
+cimen    : https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud + Kenney
+toprak   : https://opengameart.org/content/50-rpg-sound-effects (Kenney)
+ahsap    : https://opengameart.org/content/100-cc0-sfx-2
+cup, su  : https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+nehir    : https://opengameart.org/content/100-cc0-sfx-2 + https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+yagmur   : https://opengameart.org/content/rain-loopable
+kuslar   : https://opengameart.org/content/ambient-bird-sounds
+circir   : https://opengameart.org/content/crickets-ambient-noise-loopable
+ates     : https://opengameart.org/content/fireplace-sound-loop

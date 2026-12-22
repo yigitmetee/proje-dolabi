@@ -1,10 +1,13 @@
 // Derevuşka service worker: the game opens fast and works offline once loaded.
 // The page itself is fetched from the network first, so a new Netlify deploy shows up on the next launch.
-const CACHE = 'derevuska-v2';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const CACHE = 'derevuska-v4';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=2', './icons/icon-512.png?v=2', './icons/apple-touch-icon.png?v=2'];
+
+// recorded sounds, stored for offline play. If one is ever replaced, raise the number in CACHE
+const SOUNDS = ['balta1', 'balta2', 'balta3', 'balta4', 'tas1', 'tas2', 'tas3', 'cevher1', 'cevher2', 'cevher3', 'ors1', 'ors2', 'ors3', 'devrilme', 'cekic1', 'cekic2', 'koy1', 'koy2', 'cimen1', 'cimen2', 'cimen3', 'cimen4', 'toprak1', 'toprak2', 'toprak3', 'toprak4', 'ahsap1', 'ahsap2', 'ahsap3', 'ahsap4', 'cup1', 'cup2', 'su1', 'su2', 'su3', 'nehir', 'yagmur', 'kuslar', 'circir', 'ates'].map(f => './sesler/' + f + '.mp3');
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => Promise.all(SOUNDS.map(u => c.add(u).catch(() => {}))))).catch(() => {}));
   self.skipWaiting();
 });
 
