@@ -65,7 +65,7 @@ Demiryolu bulmacası: makasları çevir, trenleri kendi istasyonlarına ulaştı
 **[aç ↗](https://batirim.netlify.app/)** · [batirim.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/batirim.zip)
 </td>
 <td width="50%" valign="top">
-<a href="https://dokurum.netlify.app/"><img src="assets/ekran/dokurum.jpg" alt="dokurum"></a>
+<a href="https://dokurum.netlify.app/"><img src="assets/gif/dokurum.gif" alt="dokurum oynanış"></a>
 
 ### dokurum
 İki kişilik sudoku düellosu: aynı anda başla, doğru kareleri kap, alanı kendi rengine boya.
