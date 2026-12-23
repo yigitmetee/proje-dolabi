@@ -21,7 +21,7 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://paketat-66v.pages.dev/"><img src="assets/ekran/paketat.jpg" alt="paketat"></a>
+<a href="https://paketat-66v.pages.dev/"><img src="assets/gif/paketat-kart.gif" alt="paketat oynanış"></a>
 
 ### paketat
 3D motokurye oyunu. İstanbul trafiğinde siparişi kap, yemeği sıcak ve sağlam yetiştir; polis, EDS cezaları, sahil yolu ve Kız Kulesi seni bekliyor.
