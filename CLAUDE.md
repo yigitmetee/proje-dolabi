@@ -6,7 +6,7 @@ Kullanıcı GitHub ile uğraşmak istemiyor: "github'a ekle" ya da "github'da g�
 ## Yapı
 - `projeler/<ad>/` → projenin kaynak dosyaları. Klasör adı ASCII ve küçük harf (derevuşka → `derevuska`, batırım → `batirim`).
 - `indir/<ad>.zip` → `projeler/<ad>` klasörünün tamamı, tek zip. README'deki "İndir" bağlantısı buraya gider.
-- `README.md` → bölümlere ayrılmış liste: **Oyunlar**, **Uygulamalar**, **Eklentiler**. Her satır: ad, tek cümlelik Türkçe açıklama, Netlify "aç ↗" bağlantısı (varsa), zip bağlantısı.
+- `README.md` → bölümler: **Oyunlar**, **Uygulamalar**, **Eklentiler**. Projeler alt alta (tablo yok, telefonda da düzgün görünsün diye): `### ad` → `width="640"` görsel/GIF (aç linkine bağlı) → tek paragraf Türkçe açıklama → `**[aç ↗](...)** · [indir](zip)`. Projeler arasında `<br>`.
 - `assets/ekran/<ad>.jpg` → README'deki ekran görüntüsü (1200 px genişlik, JPG). `assets/gif/` → kısa oynanış GIF'leri.
 - README'nin sonunda **Son güncellemeler** listesi var: her güncellemede en üste `**<proje>** · <ne değişti>` satırı ekle, en fazla 5 satır tut.
 - Ek kurulum isteyen projeler (ör. `yt-grab`) kendi `projeler/<ad>/README.md` rehberine sahip; ana README oradaki rehbere bağlanır.
