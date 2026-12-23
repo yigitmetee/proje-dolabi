@@ -100,12 +100,12 @@ Yolda.
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="assets/ekran/livepaper.jpg" alt="livepaper yeni sekme">
+<img src="assets/ekran/livepaper.jpg" alt="livepaper yönetim ekranı ve canlı önizleme">
 
 ### livepaper
 Chrome yeni sekmesine hareketli video ya da GIF arka plan. 7 tema, arka plana göre renk uyumu ve canlı önizlemeli yönetim ekranı. Zip'te denemek için örnek bir video var.
 
-[livepaper.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/livepaper.zip) · [yönetim ekranını gör](assets/ekran/livepaper-panel.jpg)
+[livepaper.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/livepaper.zip)
 </td>
 <td width="50%" valign="top">
 <img src="assets/ekran/snatris.jpg" alt="snatris">
