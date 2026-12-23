@@ -10,7 +10,7 @@
 
 <br>
 
-<img src="assets/gif/paketat.gif" width="100%" alt="paketat oynanış">
+<img src="assets/gif/vitrin.gif" width="100%" alt="paketat, derevuşka, balast, makas, batırım, dokurum ve slovo">
 
 <br>
 
