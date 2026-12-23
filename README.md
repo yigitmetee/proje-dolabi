@@ -29,7 +29,7 @@
 **[aç ↗](https://paketat-66v.pages.dev/)** · [paketat.zip](https://github.com/yigitmetee/proje-dolabi/raw/main/indir/paketat.zip) · [nasıl çalıştırılır](projeler/paketat/README.md)
 </td>
 <td width="50%" valign="top">
-<a href="https://derevuska.netlify.app/"><img src="assets/gif/derevuska.gif" alt="derevuşka karakter oluşturma"></a>
+<a href="https://derevuska.netlify.app/"><img src="assets/gif/derevuska.gif" alt="derevuşka oynanış"></a>
 
 ### derevuşka
 Ormanda köy kurma ve keşif oyunu. Karakterini oluştur, yürü, topla, inşa et, binaları birbirine bağla ve köyü yeniden canlandır.
