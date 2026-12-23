@@ -80,6 +80,7 @@ Demiryolu bulmacası: makasları çevir, trenleri kendi istasyonlarına ulaştı
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://slovoapp.netlify.app/"><img src="assets/gif/slovo.gif" alt="slovo kullanım"></a>
 
 ### slovo
 Rusça–Türkçe kişisel kelime kartları. Kart ekle, desteyle çalış, öğrendiklerini ve günlük serini takip et. Veriler telefonunda kalır.
