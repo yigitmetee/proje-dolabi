@@ -39,7 +39,7 @@ Ormanda köy kurma ve keşif oyunu. Karakterini oluştur, yürü, topla, inşa e
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://balastgame.netlify.app/"><img src="assets/ekran/balast.jpg" alt="balast"></a>
+<a href="https://balastgame.netlify.app/"><img src="assets/gif/balast.gif" alt="balast oynanış"></a>
 
 ### balast
 Kargo gemisini dengesini bozmadan yükleme bulmacası. 24 sefer ve sonsuz mod.
